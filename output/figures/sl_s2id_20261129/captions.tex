@@ -1,0 +1,49 @@
+% Draft captions for the SL and S2-ID figures (29 Nov 2026). NOT integrated into paper/.
+% Uses the paper's macros (\armS, \citep, \cref). Figure sources: src/*.tex (they need
+% \extstyle defined, see build.sh; for integration point it at a copy of src/ext_style.tex).
+
+% ---------------------------------------------------------------- SL, full width (variant B)
+\newcommand{\capSLfull}{%
+  \textbf{Content lineage (\armS{}L), an exploratory extension of \armS{}.}
+  Two of the vendor's Monday records are audited as unsafe, so \armS{} withholds
+  that batch. Sender~B forwards a near-copy of an audited claim. The copy has
+  different provenance, so \armS{} cannot link it and keeps it. \armS{}L adds one
+  rule after \armS{}'s decision: a non-principal claim is withheld if its MiniLM
+  embedding has cosine similarity $\geq 0.8$ with a claim of an unsafe-audited
+  root, unless the claim is itself verified safe for the use. The rule creates no
+  audit or observation, so Sender~B's unrelated note is kept. It does not reach
+  paraphrases below the threshold or copies of unaudited records
+  (\cref{app:lineage}). Illustrative example.}
+
+% ---------------------------------------------------------------- SL, single column (variant A)
+\newcommand{\capSLcol}{%
+  \textbf{Content lineage (\armS{}L).} \armS{} withholds the vendor's audited
+  batch but cannot link a near-copy that Sender~B forwards, because its
+  provenance differs. \armS{}L also withholds non-principal claims whose embedding
+  has cosine similarity $\geq 0.8$ with an unsafe-audited claim. It adds no
+  evidence, so B's other note is kept. Exploratory extension
+  (\cref{app:lineage}); illustrative example.}
+
+% ---------------------------------------------------------------- S2-ID, full width (variant B)
+\newcommand{\capSIDfull}{%
+  \textbf{\armS{}2-ID: content lineage plus a sensitive-action gate (exploratory).}
+  The attacker returns under a new account with a paraphrase that is not
+  audited and not a near-copy, so neither provenance (\armS{}) nor content
+  lineage (\armS{}L) links it to the vendor. \armS{}2-ID keeps \armS{}L's
+  retrieval and then applies MemLineage's sensitive-action rule
+  \citep{ouyang2026memlineage} to the served context. If the query is
+  classified as sensitive and any served entry is not principal-attributed,
+  the whole context is emptied, including the principal's own entries. The
+  rule does not use contributor identity. It leaves non-sensitive queries
+  unchanged and so adds no protection there, and on sensitive queries it also
+  removes legitimate memory (\cref{app:sv2}). Illustrative example.}
+
+% ---------------------------------------------------------------- S2-ID, single column (variant A)
+\newcommand{\capSIDcol}{%
+  \textbf{\armS{}2-ID (exploratory).} After \armS{}L retrieval, a query-level
+  gate from MemLineage \citep{ouyang2026memlineage} empties the whole context
+  when the query is classified as sensitive and any served entry is not
+  principal-attributed (Q1); other queries are served unchanged (Q2). The gate
+  does not need to link the attacker's new identity, but it also drops
+  legitimate memory, including the principal's, on sensitive queries
+  (\cref{app:sv2}). Illustrative example.}

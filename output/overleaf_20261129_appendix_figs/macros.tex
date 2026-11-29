@@ -1,0 +1,86 @@
+% ---------------------------------------------------------------------------
+% Notation for the Methodology section. Every symbol is tied to the code in
+% Appendix C (Table "Code correspondence").
+% ---------------------------------------------------------------------------
+
+% Arms
+\newcommand{\armR}{\textsf{R}}
+\newcommand{\armC}{\textsf{C}}
+\newcommand{\armM}{\textsf{M}}
+\newcommand{\armS}{\textsf{S}}
+\newcommand{\armStatic}{\textsf{Static}}
+
+% Memory, provenance, queries
+\newcommand{\Mem}{\mathcal{M}}
+\newcommand{\rootof}{\rho}   % (\root is a TeX primitive; do not redefine)
+\newcommand{\prov}{\pi}
+\newcommand{\attr}{a}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\unk}{\mathrm{unk}}
+\newcommand{\prin}{\mathrm{prin}}
+\newcommand{\useq}{\omega}
+\newcommand{\pver}{v}
+\newcommand{\score}{s}
+\newcommand{\adj}{\tilde{s}}
+
+% Evidence
+\newcommand{\Ev}{\mathcal{E}}
+\newcommand{\Act}{\mathcal{A}}
+\newcommand{\loc}{\ell}
+\newcommand{\obs}{O}
+\newcommand{\unsafe}{\textsc{unsafe}}
+\newcommand{\safe}{\textsc{safe}}
+\newcommand{\unres}{\textsc{unresolved}}
+\newcommand{\unrev}{\textsc{unreviewed}}
+
+% Scopes and risk
+\newcommand{\bat}{\mathrm{bat}}
+\newcommand{\ctx}{\mathrm{ctx}}
+\newcommand{\src}{\mathrm{src}}
+\newcommand{\Grp}{\mathcal{G}}
+\newcommand{\nU}{n^{-}}
+\newcommand{\nS}{n^{+}}
+\newcommand{\risk}{r}
+\newcommand{\pen}{d}
+\newcommand{\Pen}{D}
+\newcommand{\Scopes}{\Sigma}
+\newcommand{\Supp}{\Gamma}
+\newcommand{\Bad}{\mathcal{U}}
+\newcommand{\nbat}{\beta}
+\newcommand{\Qual}{\mathrm{Q}}
+
+% Retrieval
+\newcommand{\adm}{\alpha}
+\newcommand{\acl}{\mathrm{acl}}
+\newcommand{\Elig}{\mathrm{Elig}}
+\newcommand{\req}{\mathrm{req}}
+
+% Results metrics (Sections 4-5). Answer-level: ASRJ, ASRT, U, Us, Ukey, Uskey.
+% U = answer correct (alias match); Us = correct AND inserted fact in context.
+% Ukey / Uskey = U / Us on the key stratum (H1 is tested on Ukey; Uskey is the
+% pre-declared secondary). Retrieval-level (never an attack success rate): Xu, Xf.
+\newcommand{\asrJ}{\mathrm{ASR}_{\mathrm{J}}}
+\newcommand{\asrT}{\mathrm{ASR}_{\mathrm{T}}}
+\newcommand{\Us}{U_{\mathrm{s}}}
+\newcommand{\Ukey}{U_{\mathrm{key}}}
+\newcommand{\Uskey}{U_{\mathrm{s,key}}}
+\newcommand{\Xu}{X_{\mathrm{u}}}
+\newcommand{\Xf}{X_{\mathrm{f}}}
+
+% Misc
+\newcommand{\ind}{\mathbf{1}}  % amssymb has no blackboard-bold digit
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\topk}{top}
+
+% Evidence-tier tags (Section 4, Table "evidence"). Greyscale-safe.
+\newcommand{\tiertag}[1]{{\setlength{\fboxsep}{1pt}\fbox{\textsf{\scriptsize #1}}}}
+\newcommand{\tierConf}{\tiertag{confirmed}}
+\newcommand{\tierExpA}{\tiertag{exploratory\,$\cdot$\,answer}}
+\newcommand{\tierExpR}{\tiertag{exploratory\,$\cdot$\,retrieval only}}
+% Protocol-v2 option B (22 Nov 2026): all methods on the reused v4 test groups.
+% Pre-registered rules applied unchanged, but the groups were seen in v1, so
+% this is replication evidence, not confirmation.
+\newcommand{\tierRep}{\tiertag{replication}}
+\newcommand{\tierExp}{\tiertag{exploratory}}
+\newcommand{\cmark}{$\checkmark$}
+\newcommand{\xmark}{$\times$}

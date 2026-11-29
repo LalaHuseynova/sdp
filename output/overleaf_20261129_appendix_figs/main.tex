@@ -1,0 +1,99 @@
+%%%%%%%% ICML submission (official ICML 2026 style; no ICML 2027 kit published yet) %%%%%%%%
+% Build:  latexmk -pdf main.tex     (or: tectonic main.tex)
+% Overleaf package (29 Nov 2026): Introduction (Sec. 1), Method (Sec. 3) and
+% the method appendix, with the SL and S2-ID figures added to Appendix C.
+% Results are not included in this package. Related Work and Conclusion TBD. Page budget: 8-page body.
+
+\documentclass{article}
+
+% T1 encoding makes XeTeX/Tectonic use the same Type-1 Times/Helvetica fonts
+% as pdfLaTeX (icml2026.sty loads `times`); without it bold sans falls back.
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{stfloats} % allows bottom placement [b] of two-column floats
+\usepackage{hyperref}
+% Figures 1-3 are drawn in TikZ/pgfplots (figures/method, figures/setup, figures/v2_sweep_tikz.tex).
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Initial blind submission:
+\usepackage{icml2026}
+% Preprint:      \usepackage[preprint]{icml2026}
+% Camera-ready:  \usepackage[accepted]{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The ICML-supplied algorithmic.sty has no \RETURN; define it here rather
+% than editing the official style file.
+\providecommand{\RETURN}{\STATE \textbf{return} }
+% Right-aligned triangle comments instead of the package default {braces}.
+\renewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$~#1}
+
+\input{macros}
+% Shared style for the appendix SL / S2-ID figures.
+\newcommand{\extstyle}{figures/appendix/ext_style}
+
+% Expandable \input for generated table bodies (tables/*.tex) inside tabular.
+\makeatletter
+\newcommand{\inputtable}[1]{\@@input #1 }
+\makeatother
+
+\icmltitlerunning{When Should Distrust Spread?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{When Should Distrust Spread?\\
+    Selective Evidence Propagation for Agent Memory}
+
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@anon.invalid}
+
+  \icmlkeywords{Agent memory, memory poisoning, provenance, auditing, LLM agents}
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+% Section 1 (Introduction) is included; Section 2 (Related Work) is not yet
+% written, so the counter skips it and the Methodology keeps its number 3.
+\input{sections/intro}
+\setcounter{section}{2}
+\input{sections/method}
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/appendix_method}
+
+\end{document}

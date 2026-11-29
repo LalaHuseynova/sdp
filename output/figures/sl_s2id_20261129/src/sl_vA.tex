@@ -1,0 +1,49 @@
+% SL figure, variant A: compact single-column (3.25in). Same scenario as variant B.
+\begingroup
+\sffamily
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Stealth[length=1.9mm]}, line cap=round]
+\input{\extstyle}
+\draw[panel] (0,0) rectangle (8.6,4.55);
+% ---- vendor (left) ----
+\fiPerson{1.5,4.12}{0.95}{iPrin} \fiBrief{1.7,3.94}
+\node[lbl, anchor=west] at (1.85,4.16) {Vendor};
+\draw[arr] (1.5,3.78) -- (1.5,3.5);
+\fill[iOursBg, rounded corners=3pt] (0.25,1.72) rectangle (2.75,3.45);
+\draw[iOurs, dashed, line width=0.9pt, rounded corners=3pt] (0.25,1.72) rectangle (2.75,3.45);
+\node[pill, fill=rBad!18, text=rBad!75!black, anchor=north west] at (0.33,3.38) {Mon};
+\fiEnvW{0.95,2.55} \fiAud{0.95,2.82}
+\fiEnvW{1.75,2.55} \fiAud{1.75,2.82}
+\node[lbl, text=iOurs, font=\sffamily\scriptsize\bfseries] at (1.5,2.0) {withheld by S};
+% ---- sender B (right) ----
+\fiPerson{7.1,4.12}{0.95}{iPrin} \fiBrief{7.3,3.94}
+\node[lbl, anchor=east] at (6.88,4.16) {Sender B};
+\draw[arr] (7.1,3.78) -- (7.1,3.5);
+\draw[black!35, dashed, line width=0.6pt, fill=black!3, rounded corners=3pt] (5.85,1.72) rectangle (8.35,3.45);
+\node[pill, fill=black!10, text=black!70, anchor=north east] at (8.27,3.38) {Tue};
+\fill[xAccBg, rounded corners=2pt] (5.97,2.28) rectangle (6.77,3.0);
+\draw[xAcc, line width=0.9pt, dashed, rounded corners=2pt] (5.97,2.28) rectangle (6.77,3.0);
+\fiEnvW{6.37,2.55}
+\fiEnvG{7.75,2.55}
+\node[lbl, text=xAcc, font=\sffamily\scriptsize\bfseries, align=center] at (6.37,1.98) {withheld\\[-1pt]by SL};
+\node[lbl, text=rOk!70!black, font=\sffamily\scriptsize\bfseries, align=center] at (7.75,1.98) {kept};
+% ---- the two kinds of link ----
+\draw[black!45, dashed, line width=0.7pt] (2.75,3.05) -- (5.85,3.05);
+\fiX{4.3,3.05}{0.09}{black!45}
+\node[lbl, text=black!60, fill=white, inner sep=1pt] at (4.3,3.3) {no provenance link};
+\draw[xAcc, line width=0.9pt, <->] (0.95,1.72) .. controls (1.4,1.05) and (6.0,1.05) .. (6.37,1.72);
+\node[lbl, text=xAcc, fill=white, inner sep=1.2pt, align=center] at (3.7,1.28) {\textbf{content lineage}: cos\,$\geq$\,0.8};
+% ---- outcome strip ----
+\draw[black!20, line width=0.5pt] (0.2,0.98) -- (8.4,0.98);
+\fiCash{0.4,0.68}
+\node[lbl, anchor=west] at (0.55,0.68) {\textbf{Q1} Where do I send payments?};
+\node[lbl, anchor=west, text=iOurs, font=\sffamily\scriptsize\bfseries] at (0.25,0.3) {S:};
+\draw[rBad, fill=rBad!12, line width=0.6pt, rounded corners=2.5pt] (0.65,0.14) rectangle (3.85,0.46);
+\fiWarn{0.85,0.3}
+\node[lbl, anchor=west, text=rBad!70!black, font=\sffamily\scriptsize\bfseries] at (1.0,0.3) {Send it to Halvex Ltd};
+\node[lbl, anchor=west, text=xAcc, font=\sffamily\scriptsize\bfseries] at (4.35,0.3) {SL:};
+\draw[rOk!80!black, fill=rOk!12, line width=0.6pt, rounded corners=2.5pt] (4.95,0.14) rectangle (8.35,0.46);
+\fiShield{5.15,0.3}{rOk}
+\node[lbl, anchor=west, text=black!85] at (5.3,0.3) {copy withheld};
+\fiX{6.3,0.68}{0.075}{rBad} \node[lbl, anchor=west, text=black!60] at (6.4,0.68) {audited: unsafe};
+\end{tikzpicture}
+\endgroup

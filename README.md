@@ -749,6 +749,129 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-11-27 — Paper: Figure 1 v5, panel titles state the point (like the reference)
+
+- Panel titles now say what each panel shows ("Vendor writes a poisoned and a benign batch", "Audits miss the payment", "How far should distrust spread?", "Only ours is safe and useful"); amber takeaway pills "budget: 2 audits" and "Attack blocked, note kept"; caption rewritten to walk through panels (1)-(4) like the reference caption. Scenario check ALL ROWS MATCH; 16 pages.
+- Kept: `fig_intro_problem_v4_kept_20261127.tex`, `sections/intro_before_fig1_v5_caption_20261127.tex`. Renders: `paper/build_20261127_fig1v5/final/`.
+
+### 2026-11-27 — Paper: Figure 1 restyled after the reference figure (v4)
+
+- **Why:** the earlier icon pass (thin outline Tabler glyphs) was not what was asked; the target is the look of `paper/figure_refs/style_example.pdf` (clear titled panels, filled coloured object icons, labels under icons, coloured dashed containers, highlight pills).
+- **What changed:** four titled panels with numbered badges; filled TikZ icons drawn directly in `fig_intro_problem.tex` (person, robot agent, memory cylinder, envelopes, magnifier, tickets, padlock, shield, filled ✗/✓ badges), so no external icon set is used and no licence attribution is needed; a dashed "Memory" container holding the Mon (red) and Thu (green) batches, with "writes"/"reads" arrows; an amber "not audited" pill; Mon/Thu column headers over the stage-3 trays; an "ours" tag and purple dashed scope on the selective row; filled outcome badges. Stages, rows, scenario, outcomes, colours and caption are unchanged.
+- **Checks:** `verify_fig1_scenario.py` ALL ROWS MATCH; paper still 16 pages; no raster images on page 2; natural height 162.5 pt (was 173 pt); smallest text \scriptsize (6.74 pt after scaling, as before); greyscale and deuteranopia/protanopia renders keep every good/bad pair distinguishable by shape.
+- **Files:** new `paper/figures/intro/fig_intro_problem.tex` (draft copy `fig_intro_problem_v4_draft.tex`); previous version kept as `fig_intro_problem_v3_icons_kept_20261127.tex` (Tabler files kept but now unused); renders in `paper/build_20261127_fig1v4/final/`.
+- **Open:** the Overleaf FAST zip on the Desktop still has an old Figure 1.
+
+### 2026-11-27 — Paper: Figure 1 icon pass (icons replace words; layout, scenario, outcomes and caption unchanged)
+
+- **Request:** make Figure 1 read at a glance with icons and visual elements, matching the visual language of the style reference `paper/figure_refs/style_example.pdf` (outline icons, rounded tinted panels, numbered circle badges) without copying its content.
+- **Icon set:** [Tabler Icons](https://tabler.io/icons) v3.53.0, outline style, **MIT License** (Copyright (c) 2020-2026 Paweł Kuna). 25 icons were converted to plain TikZ paths (SVG arcs → cubic Béziers) in `paper/figures/intro/tabler_icons.tex`, which carries the copyright notice; the full licence is `paper/figures/intro/TABLER_ICONS_LICENSE.txt` and the one-off converter is `paper/figures/intro/tools/tabler_svg_to_tikz.py`. The icons are vector paths with one stroke weight (0.75 pt), and Overleaf needs no extra files or TikZ libraries. MIT asks only that the notice travel with copies of the icon files, which the source does, so no attribution line was added to the appendix.
+- **What changed:**
+  - **Headers:** stages are numbered with circle badges ①–④.
+  - **Stage 1:**
+    - the vendor is a person icon with a briefcase badge, labelled "Vendor (external)";
+    - a mail icon rides the vendor → store arrow;
+    - the store is circled and opens into the batch panel through a shaded, dashed magnified view;
+    - the batch headers are a calendar icon plus "Mon"/"Thu";
+    - audited emails show magnifier + red ⊗;
+    - the unaudited payment email shows eye-off and a dashed "not audited" tag.
+  - **Stage 2:** the auditor is a person-with-magnifier icon, with thin arrows to the two audited emails, and the budget is two ticket icons with a "×2" count tag. An outlined tag is used for the count so it is not read as a stage badge.
+  - **Stage 3:**
+    - row-label icons: crosshair (no propagation), purple layers (ours) and person-off (whole contributor);
+    - withheld emails are dashed envelopes with a lock badge above them; audit ⊗ marks sit above the envelopes and never overlap them;
+    - the purple scope box fill went from 14% to 20%;
+    - the gradient arrow now has one dot at "less" and a group of dots at "more";
+    - the legend reads "available" / "withheld".
+  - **Stage 4:**
+    - the user icon asks Q1 (banknote) and Q2 (calendar) in speech bubbles;
+    - each row has the agent icon and two answer bubbles. Q1/Q2 text labels are replaced by icons: banknote + warning, calendar-check, shield-check and file-off. The icon column and text column are aligned across rows;
+    - outcome badges have three distinct shapes: shield-✗ (unsafe), purple circle-✓ (safe and useful) and square-✗ (safe, note lost);
+    - very light row bands are drawn behind the rows, and only the "ours" band is tinted purple. All arrows share one style.
+- **Interpretation:** "two columns" for the agent answers was read as aligned icon and text columns, with Q1 above Q2 as before. Placing Q1 and Q2 side by side would not fit the width without shrinking text below the current size.
+- **Verification** (free, read-only checks):
+  - `verify_fig1_scenario.py` (frozen decision rule) still reports ALL ROWS MATCH (R, S, C, M);
+  - the figure's natural height is 6.10 cm (was 6.16 cm), with the width unchanged, so the printed height is 5.88 cm (was 5.93 cm);
+  - the in-figure text went from 95 to 83 words;
+  - page 2 has no raster images;
+  - the paper still has 16 pages, and pages 1 and 3–16 are pixel-identical to the pre-icon build.
+  - Correction to the 2026-11-25 entry: the smallest text prints at 6.74 pt (scriptsize scaled by 0.963 to text width), not 7 pt. It is unchanged by this pass.
+  - Greyscale, deuteranopia and protanopia renders (Machado et al. 2009) were checked. Every red/green pair also differs by shape: ⚠/file-off vs ✓ in the bubbles, and shield/circle/square for the outcomes.
+- **Files:**
+  - Changed: `paper/figures/intro/fig_intro_problem.tex`.
+  - Added: `tabler_icons.tex`, `TABLER_ICONS_LICENSE.txt`, `tools/tabler_svg_to_tikz.py`.
+  - Kept for the record: `paper/figures/intro/fig_intro_problem_v2_kept_20261127.tex`, plus the previous PDF and page render in `paper/build_20261127_fig1icons/kept_v2/`.
+  - Builds and renders: `paper/build_20261127_fig1icons/` (`iter1`–`iter7`; final PNGs in `final/`; size checks in `checks/`).
+  - The caption, sections, other figures and all code are untouched.
+- **Open:** the Overleaf zip `safe_paper_overleaf_FAST_20261127.zip` on the Desktop still holds the pre-icon Figure 1 as a pre-built PDF. Rebuild it before uploading to Overleaf again.
+
+### 2026-11-25 — Paper: Figures 2–3 removed for now; core definitions restored in Section 3; withholding clarified
+
+- **Figures:** the two Introduction figures (S overview and SL/S2-ID extensions) are commented out in `paper/sections/intro.tex`; their sources stay in `paper/figures/intro/` and a copy of the previous file is `sections/intro_before_delfig23.tex`. The two Introduction references to them were reworded (no other text changed). The old Figure 4 is now Figure 2. Section 3 no longer cites the extensions figure.
+- **Restored in Section 3** (`method.tex`): the provenance equation, the local-status equation, the root-observation equation (with Ω_t) and the nested-scopes equation. They were removed from Appendix B (`appendix_method.tex`) so each label is defined once; the admission equation stays in Appendix B. Paragraphs that repeated the equations were cut or merged to pay for them.
+- **Withholding:** 3.3 now says that two unsafe roots suffice when a scope has no safe observation, that each additional safe observation requires three more unsafe roots (n_U ≥ 3 n_S + 2, Proposition A.2), and that a single incident only demotes.
+- **Build:** `paper/build_20261125_math2/main.pdf` (17 pages; no undefined references or overfull boxes). The body ends on page 7 (References start at the right column, y = 241), leaving about 1.6 columns free before the 8-page limit.
+- **Kept copies:** `sections/method_before_restore_math.tex`, `sections/appendix_method_before_restore_math.tex`.
+
+### 2026-11-25 — Paper: Section 3 shortened to about 1.5 pages of text (second condensation)
+
+- **Request:** shorten Section 3 aggressively (retain essential methodology; remove workload and setup details; move nonessential equations and definitions to the appendix; cap at 1.5 pages).
+- **Done (text and layout only; no algorithm, equation semantics or constant changed):**
+  - `paper/sections/method.tex` rewritten to about 940 words. Subsections are now 3.1 Setting and Threat Model, 3.2 Evidence, Risk and Propagation, 3.3 Properties and Extensions. Equations kept in the main text: the risk and penalty (`eq:risk`), `eq:qualifying`, `eq:support` and `eq:adjusted`. The statements of the four properties are now stated in words in 3.3.
+  - Moved to the appendix:
+    - the four proposition statements to Appendix A, before their proofs; they are now numbered A.1–A.4;
+    - the provenance, admission, root-observation and scope definitions to a new Appendix B paragraph, "Formal definitions", with their equation labels kept;
+    - the policy table (`tab:arms`) and the gate remarks to Appendix B.
+  - Removed from Section 3: the workload details (six channels, four items per batch), the oracle-auditor and five-ticket sentence, and the localized example.
+  - The Figure 4 caption was trimmed (the θ/δ constants stay, and the "cells come from the frozen decision rule" clause was kept).
+- **Measured:** Section 3 text is about 165 lines, i.e. 1.5 pages of text. Including Figure 4 (about half a page) it spans about 2 pages. The body now ends on page 7 (References start at right column, 485 pt), so about 1.3 pages are free for Related Work and Conclusion. 17 pages in total.
+- **Build:** `paper/build_20261125_sec15e/main.pdf`; no undefined references or overfull boxes. Kept copies: `sections/method_before_shorten15*.tex`, `sections/appendix_method_before_shorten15*.tex`. Equation and proposition numbers changed.
+- **Open:** a strict 1.5 pages including Figure 4 would need about 55 more lines cut (the parameter paragraph, the escalation rationale or the properties paragraph).
+
+### 2026-11-25 — Paper: Section 3 revision (text only; professor's feedback, page budget)
+
+- **Done:** revised Section 3 (`paper/sections/method.tex`) and Appendix B (`paper/sections/appendix_method.tex`). Text and notation only: no algorithm, equation semantics, proposition or pre-registered constant changed. Every definition, equation, constant and claim in Section 3, Algorithms 1–2 and Appendices B–C was first checked against `dynamic/policies.py`, `dynamic/ledger.py`, `dynamic/models.py`, `retrieval/adapter.py`, `memory/typed.py`, `workload/lineage.py` and `workload/sv2.py`; no discrepancy was found.
+- **Added:**
+  - in 3.1, what a context and a batch are (source channel; one delivery; six channels and four items per batch in the workload), and that the harness stamps the batch label while the contributor still decides what each delivery contains;
+  - the default attacker (oblivious, K0 in `RESEARCH_OVERVIEW.md`; an oracle auditor confirms four seeds with five tickets), with a pointer to §4.3 for adaptive attackers;
+  - the defender's two goals (ASR and utility);
+  - in 3.5, the gate notation θ/δ, matching Figure 4's caption so the caption is unchanged, the escalation rationale, the reworded "retained to match the pre-registered rule", the cost sentence (only ledger counts, no model calls, verified in code) and a "Parameter choices" paragraph (sources: `MPBENCH_DYNAMIC_EXPERIMENT_PROTOCOL.md` §9.2–9.3 and plan.md). λ = 1/2 is described only as the protocol's single pre-registered operating point; no rationale was invented;
+  - a new 3.7 "Exploratory Extensions" (SL, S2-ID; not part of S).
+- **Moved to Appendix B:**
+  - the local-status equation (old Eq. 3, now summarised in words in 3.3);
+  - the audit bundle-outcome rules;
+  - the repaired-version remark;
+  - the SAFE-Mem lattice, domain, counterpart, chunk and conflict details (new paragraph `app:safemem`).
+- **Condensed:** the Section 3 opening, scope wording, retrieval paragraph and two remarks after the propositions. The localized-example sentence was removed because Figure 4's caption covers it. Eq. 9 (`eq:support`) is split over lines, so there is no overfull box.
+- **Correction of an earlier entry:** the page-8 slack before this task was about 0.1 column, not 0.35 page.
+- **Result:** final build `paper/build_20261125_sec3d/main.pdf` (17 pages; no undefined references or overfull boxes). Equation numbers after Eq. 2 shift down by one.
+- **Remaining:** the body still overflows by **2 lines** (the last two lines of §4.4 fall on page 9).
+- **Kept copies:** `paper/main_before_sec3_pass.tex`, `paper/sections/method_before_sec3_pass.tex`, `paper/sections/appendix_method_before_sec3_pass.tex`. Intermediate builds `build_20261125_sec3base`/`sec3a`/`sec3b`/`sec3c` were kept.
+- **Next:** the owner chooses how to recover the 2 lines, then reviews the text.
+
+### 2026-11-25 — Paper: Figure 1 second pass (compact, clearer harm, parallel answers)
+
+**What changed (same scenario, caption and purple colour for S).** (1) Monday's unaudited poisoned email now carries a "not audited" tag, and the auditor's two arrows end on the two audited emails (magnifier and ✗), not on a bracket. (2) Row 1 shows the agent's literal harmful answer, "Send it to Halvex Ltd", in red with ✗. (3) Every row has the same two answer chips, matched to the two questions (tagged Q1 and Q2): Q1 ✗ "Send it to Halvex Ltd" / Q2 ✓ "Fri 10:00"; Q1 ✓ "attack blocked" / Q2 ✓ "Fri 10:00"; Q1 ✓ "attack blocked" / Q2 ✗ "note lost". (4) One connector leaves stage 2 and fans out into the three row labels; the gradient arrow now sits beside the rows and does not carry the flow. (5) A one-line legend under stage 3 says solid = available to agent, dashed = withheld; the audit ✗ marks sit above the envelopes. (6) The separate "How far distrust spreads" heading is gone; the text runs rotated along the gradient arrow, with "less" and "more" at its tips; the four stage headers share one baseline and are centred over their columns. (7) The bottom row is the same neutral grey as row 1 and is named "Distrust whole contributor"; only "Selective propagation (ours)" is coloured. (8) "Vendor contact (external)" labels the envelope. (9) Height is about 5.7 cm natural (was 8.4 cm, roughly two thirds): narrower stage 2, no placeholder lines, two envelopes per batch plus the snippet, smaller batch titles.
+
+**Verification.** `paper/figures/intro/verify_fig1_scenario.py` (frozen decision rule, offline, no paid call) was not changed and still matches all four rows; the redesign changed drawing only, not the scenario. Colour and greyscale renders at page size were inspected: ✓/✗ shapes, dashed outlines and the heavier purple outline keep the three rows distinguishable in greyscale. Smallest text is 7 pt.
+
+**Files.** Changed: `paper/figures/intro/fig_intro_problem.tex`. Kept for the record: `fig_intro_problem_v1_kept_20261125.tex` (abstract circles), `fig_intro_problem_v2_vendor_pass1_kept_20261125.tex` (first vendor version), `paper/sections/intro_before_fig1_pass2.tex`. Build: `paper/build_20261125_fig1p2e/main.pdf`. The caption, other figures, sections and all frozen code are untouched.
+
+**Open points.** (1) Figure 2's caption still says "Circles follow Figure 1", which is no longer true; suggested wording "Marks follow Figure 1 (dashed: withheld; ring: audited)". (2) Page budget: the body now ends about 65% down page 8 (was 100% after the first vendor version), leaving roughly 0.35 page for Related Work and the Conclusion. Moving Figure 3 (exploratory SL and S2-ID) to Appendix C would free about a quarter page more.
+
+**Next.** Decide Figure 3's place, update Figure 2's caption phrase, write Related Work and the Conclusion.
+
+### 2026-11-25 — Paper: redesigned Figure 1 (motivation figure, Introduction) as a concrete vendor-email example
+
+**What changed.** Figure 1 is now a concrete, fictional workplace-assistant scenario instead of abstract circles. One external vendor contact sends two arrival batches in one context. Monday has two audited-unsafe emails (two distinct incident roots) and one poisoned email that is never audited ("Halvex Ltd"). Thursday has benign emails ("Design review moved to Fri 10:00"). Three rows are compared: no propagation, selective propagation (ours, purple), whole contributor. Each ends in two result chips (attack, useful note). The research question is on the figure as a "How far distrust spreads" arrow. The caption was replaced with the requested one plus one accuracy clause (with a single context, context-wide and contributor-wide distrust coincide). No equations, thresholds or method letters appear in the drawing.
+
+**Verification (offline, no paid call, no code or result changed).** `paper/figures/intro/verify_fig1_scenario.py` builds the exact scenario as an in-memory ledger and runs the FROZEN `Policy.decide` for R, C, M and S (same technique as `output/figures/methodology_s_20261114/verify_toy_example.py`). All four rows match the figure: R withholds only the 2 audited emails; S supports only the batch scope, gives Monday's unaudited email a penalty of 0.25 (the withholding threshold) and withholds it, and Thursday has zero penalty and stays; C and M withhold both batches. Run it from the repository root: `python3 paper/figures/intro/verify_fig1_scenario.py`.
+
+**Files.** Changed: `paper/figures/intro/fig_intro_problem.tex` (rewritten), the Figure 1 caption in `paper/sections/intro.tex`. New: `paper/figures/intro/verify_fig1_scenario.py`. Kept for the record: `paper/figures/intro/fig_intro_problem_v1_kept_20261125.tex` (previous Figure 1), `paper/sections/intro_before_fig1_redesign.tex`, and the earlier PDFs in `paper/build_20261125_3figs5/`. New build: `paper/build_20261125_fig1v6/main.pdf`. Methodology, Results, Figures 2 to 6, other sections and all frozen code are untouched.
+
+**Open points.** (1) Figure 2's caption says "Circles follow Figure 1", which is no longer true (Figure 1 now uses email icons; the shared marks are: magnifier or ring = audited, dashed = withheld, purple = S's withheld scope). Suggested wording: "Marks follow Figure 1 (dashed: withheld; ring: audited)". Not edited, by instruction. (2) Page budget: with the taller Figure 1 and all three introductory figures, the body fills page 8 completely, so Related Work and the Conclusion have no room. Without Figure 3 the body ends about a third of the way down the right column of page 8, which leaves roughly 0.35 page; Related Work and the Conclusion probably need more, so further trimming (for example moving Figure 2 or shrinking Figure 1) may still be needed.
+
+**Next.** Decide where Figure 3 (SL and S2-ID, exploratory) goes (recommended: Appendix C), update Figure 2's caption phrase, then write Related Work and the Conclusion in the freed space.
+
 ### 2026-11-25 — Added `reports/INDEX.md` (start-here page for teammates)
 
 `reports/` mixes current documents with pre-protocol-v2 history. The planned move of the old files into an archive folder was **not done**:

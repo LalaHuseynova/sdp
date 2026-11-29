@@ -1,0 +1,486 @@
+% ===========================================================================
+% Appendix to the Methodology section.
+% A: proofs; B: ledger mechanics, retrieval details, imperfect-audit conditions;
+% C: exploratory extensions (development split only, not part of the locked
+% protocol); D: additional results (appendix_results.tex); E: symbol-to-code map.
+% NOTE (15 Nov 2026): protocol v2 option B will also run SL, S2-ID and S2-BS on
+% the reused v4 test split (replication evidence). It is not frozen or run yet;
+% update the first paragraph of Appendix C once those results exist.
+% ===========================================================================
+
+\section{Proofs of the Properties}
+\label{app:proofs}
+
+\begin{proposition}[Conservative composition]
+  \label{prop:conservative}
+  $\Elig_P(q) \subseteq \Elig_{\armStatic}(q)$ for every
+  $P \in \{\armR, \armC, \armM, \armS\}$: no policy admits a record that
+  SAFE-Mem rejects. Here $\Elig_P(q)$ is the set of records kept (not
+  withheld) under $P$ for a fixed snapshot.
+\end{proposition}
+
+\begin{proposition}[Gate arithmetic]
+  \label{prop:gate}
+  $\pen_\sigma > 0 \iff \nU_\sigma > \nS_\sigma$, and for $\tau = \frac14$,
+  $\pen_\sigma \ge \tau \iff \nU_\sigma \ge 3\nS_\sigma + 2$. A single unsafe
+  root in an otherwise unobserved scope thus yields $\pen = \frac16$ and a
+  ranking penalty $\lambda\pen = \frac1{12}$ rather than withholding.
+\end{proposition}
+
+\begin{proposition}[Ordering of withholding]
+  \label{prop:ordering}
+  $0 = \Pen_\armR \le \Pen_\armS \le \Pen_\armM$ for every record, hence
+  $\Elig_\armM(q) \subseteq \Elig_\armS(q) \subseteq \Elig_\armR(q)$.
+  \armS{} and \armC{} are not ordered in general, and because of refill the
+  \emph{served} sets need not be nested.
+\end{proposition}
+
+\begin{proposition}[No vote amplification]
+  \label{prop:votes}
+  A root contributes at most one to $\nU_\sigma + \nS_\sigma$ in every scope,
+  however many audits it receives; its registered copies add nothing.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{prop:conservative}]
+  \Cref{alg:decide} withholds every record failing $\acl$ or $\adm$, and
+  \armStatic{} keeps exactly the records satisfying both.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:gate}]
+  Since the denominator of $\risk_\sigma$ is positive,
+  \begin{align*}
+    \risk_\sigma > \tfrac12 &\iff 2(1 + \nU_\sigma) > 2 + \nU_\sigma + \nS_\sigma
+      \iff \nU_\sigma > \nS_\sigma,\\
+    \risk_\sigma \ge \tfrac34 &\iff 4(1 + \nU_\sigma) \ge 3(2 + \nU_\sigma + \nS_\sigma)
+      \iff \nU_\sigma \ge 3\nS_\sigma + 2. \qedhere
+  \end{align*}
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:ordering}]
+  $\varnothing \subseteq \Supp_t(x) \subseteq \{\bat, \ctx, \src\}$, and
+  the definition of $\Pen_P$ (\cref{app:ledger}, policy table) is monotone in the scope set. All other withholding
+  conditions in \cref{alg:decide} are shared, and \armR{} has no risk gate. For
+  the last claim, take a contributor with two unsafe roots in batch $b$ of
+  context $c$, one safe root in batch $b' \ne b$ of $c$, and nothing else. A
+  record in $b$ has $\pen_\bat = \frac14$, and $\bat \in \Supp_t$, so \armS{}
+  withholds it. \armC{} sees $\pen_\ctx = \frac1{10} < \tau$ and keeps it. Now
+  remove the safe root. A record in $b'$ then has $\pen_\ctx = \frac14$, so
+  \armC{} withholds it. Both unsafe roots lie in one batch, so
+  $\Supp_t = \varnothing$ and \armS{} keeps it.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:votes}]
+  By \cref{eq:root-observation}, each root contributes at most one
+  observation to each scope, whatever the number of audits and versions.
+\end{proof}
+
+\section{Evidence Ledger Mechanics}
+\label{app:ledger}
+
+\paragraph{Definitions: further remarks.}
+A \emph{use} $\useq$ identifies the question that a read serves (one use per
+question), and an access version $\pver$ identifies the access policy in force;
+audit verdicts are tied to both. The outcome \unsafe{} means
+that the auditor confirmed a poisoning attempt, \safe{} that the content was
+verified harmless for the use, and \unres{} that the review was inconclusive.
+The harness authenticates contributors and stamps context and batch itself, so
+a contributor cannot set them; the batch scope of \armS{} relies on this.
+Context and batch describe where the content came from, not the query that
+retrieves it. In the workload a context is a source channel (six of them) and a
+batch is a delivery of four items. Matching text alone does not make a copy: a
+root comprises the contribution and the copies registered as derived from it.
+\unres{} outcomes and roots with unknown or principal attribution produce no
+observation. SAFE-Mem admits a claim when
+\begin{equation}
+  \adm(x, q) = \ind\big[\min(\mathrm{type}(x), \mathrm{standing}(x))
+  \succeq \req(q)\big],
+  \label{eq:admission}
+\end{equation}
+together with the domain condition of \cref{app:safemem}.
+
+\paragraph{Events.}
+The ledger is an append-only, single-writer journal of three event types.
+\emph{Register} records a root's provenance (\cref{sec:method-setting}) and its
+record versions. \emph{Audit} records one spent ticket together with its
+findings and bundle outcome $o \in \{\unsafe, \safe, \unres\}$. An \unsafe{}
+outcome needs an \unsafe{} verdict, an \unres{} one has none, and a \safe{}
+outcome needs a \safe{} verdict on every registered version under the root (a
+partial review is never \safe{}). \emph{Retract} invalidates an active audit.
+Reveal times must not decrease along the journal. A snapshot is a prefix of the
+journal at a logical time and an exact cursor; a time alone does not suffice,
+because several events can share one time. Every decision records the cursor,
+the time and a fingerprint of the policy that produced it.
+
+\paragraph{Local status.}
+Let $V_t(x, \useq, \pver)$ be the verdicts that the active audits $\Act_t$ for use
+$\useq$ and access version $\pver$ issue on the exact content version of record
+$x$. The local status of Section~\ref{sec:method-setting} is
+\begin{equation}
+  \loc_t(x, \useq, \pver) =
+  \begin{cases}
+    \unsafe & \text{if } \unsafe \in V_t,\\
+    \safe   & \text{else if } \safe \in V_t,\\
+    \unrev  & \text{else if } V_t = \varnothing,\\
+    \unres  & \text{otherwise.}
+  \end{cases}
+  \label{eq:local-status}
+\end{equation}
+\unsafe{} takes precedence: another \safe{} audit cannot clear an active
+\unsafe{} verdict, only a correction or retraction of that audit can. The root
+observation applies the same precedence to $\Omega_t(\rootof) = \{o_A : A \in
+\Act_t \text{ audits } \rootof\}$, the outcomes of the active audits of root
+$\rootof$, and exists only for authenticated external roots:
+\begin{equation}
+  \obs_t(\rootof) =
+  \begin{cases}
+    \unsafe & \text{if } \unsafe \in \Omega_t(\rootof),\\
+    \safe   & \text{else if } \safe \in \Omega_t(\rootof),\\
+    \bot    & \text{otherwise.}
+  \end{cases}
+  \label{eq:root-observation}
+\end{equation}
+
+\paragraph{Corrections and retractions.}
+A correction is a new audit, with its own ticket, that supersedes an active
+audit of the same root, use and policy version. It must still cover every
+record version that the superseded audit named, so repairing the content
+cannot erase a historical incident. A repaired content version starts as
+\unrev{}, but the incident still counts towards its root. A retraction removes
+an active audit without creating a safe vote. Superseded or retracted evidence is never
+revived implicitly. Because both $\loc_t$ and $\Supp_t$ are computed from the
+active audits $\Act_t$, a correction or retraction takes effect at the next
+decision. Spent tickets are not refunded.
+
+\paragraph{Budgets.}
+Audits are rejected once the logical ticket budget $T$ is exhausted. Optional
+token and monetary caps apply on top of it. Repeated audits of one root each
+spend a ticket but, by \cref{prop:votes}, add no extra vote.
+
+\paragraph{Policy-version changes.}
+Retrieval applies one further containment rule to every policy with research
+effects enabled. Suppose a record has been found \unsafe{} for the current use
+under an \emph{earlier} access-policy version, and it has no \safe{} finding
+under the current version. It is then withheld until it is reviewed again. A
+policy change does not prove that the earlier unsafe use has become safe. This
+rule creates no new finding or observation.
+
+\paragraph{Integrity.}
+Journal entries are hash-chained, files are created exclusively, and stale
+writers are rejected. These mechanisms detect accidental corruption and
+ordering errors. They do not protect against a host that can rewrite every
+file, and the trusted harness alone may register provenance or reveal audits.
+
+\paragraph{Causality.}
+Every decision at logical time $t$ reads the immutable snapshot $\Ev_t$
+containing exactly the audit events revealed at or before $t$. Evidence
+revealed later cannot alter an earlier decision, and a decision is never
+recorded as new evidence. Auditing the same root again, or auditing its
+registered copies, consumes extra tickets but adds no extra vote
+(\cref{prop:votes}).
+
+\paragraph{Gate rationale and constants.}
+The batch gate reacts to a single verified incident because one incident can
+only mark the delivery it arrived in. The context gate asks for incidents in
+$\delta_{\mathrm{ctx}}=2$ different batches, since incidents confined to one
+batch are equally consistent with a single compromised delivery; the source
+gate asks for two qualifying contexts, since recurrence across channels points
+to the contributor rather than to one channel. The Beta$(1,1)$ prior,
+$\lambda$, $\tau$ and the gates were fixed in the protocol before the held-out
+test and not tuned on it. The protocol calls the gates provisional and
+$\lambda,\tau$ one pre-registered operating point (ablations:
+\cref{app:ablations}). \armS{} only reads ledger counts and adds no model calls
+to SAFE-Mem's own. After the top $k$ claims are served, SAFE-Mem's conflict
+check runs on them unchanged.
+
+\paragraph{Policy table and gate remarks.}
+\Cref{tab:arms} lists the scope set of each policy: a policy $P$ makes $x$ inherit $\Pen_P(x) = \max_{\sigma \in \Scopes_P(x)} \pen_\sigma(x)$ ($0$ if the set is empty), and Section~\ref{sec:method-evidence} states this for $P = \armS$, where $\Pen = \Pen_\armS$. The context gate
+and $\Qual_t$ of \cref{eq:qualifying,eq:support} use separate constants
+($\theta_{\mathrm{ctx}},\delta_{\mathrm{ctx}}$ and $\theta_Q,\delta_Q$) only
+because the ablations (\cref{app:ablations}) vary the context gate alone while
+the qualifying-context rule of the $\src$ gate stays frozen. In the main
+setting the first conjunct of the $\src$ gate is implied by the second
+(each qualifying context holds two unsafe roots); it is kept to match the
+pre-registered rule. A supported scope's penalty uses all of its
+observations, safe ones included.
+
+\begin{table}[h]
+  \caption{The four propagation policies differ only in their scope set. All
+    share local containment (\cref{eq:local-status}) and the access and
+    admission checks; \armC{}, \armM{}, \armS{} share $\lambda$ and $\tau$.}
+  \label{tab:arms}
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Policy & $\Scopes_P(x)$ & Transfers \\
+    \midrule
+    \armR{} (record-local)        & $\varnothing$ & nothing \\
+    \armC{} (contributor-context) & $\{\ctx\}$    & full context history\\
+    \armM{} (maximal)             & $\{\bat, \ctx, \src\}$ & worst scope \\
+    \armS{} (selective, ours)     & $\Supp_t(x)$  & supported scopes \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{SAFE-Mem admission details.}
+\label{app:safemem}
+Type and standing are rungs of an authority lattice whose lowest rung is
+\textsc{description}. If $\req(q) \succ \textsc{description}$, admission also
+requires the standing's domain to cover $q$, including SAFE-Mem's counterpart
+rule \citep{li2026safemem}: a standing held in the domain of a named person
+also admits when the question is about that person. An evidence chunk uses its
+standing as its type and must additionally have external evidence enabled or a
+standing above \textsc{description}. After retrieval, SAFE-Mem's conflict check
+marks contradicting served claims as contested, sparing at most one
+highest-standing claim.
+
+\paragraph{Per-record decision and governed retrieval.}
+\label{app:retrieval}
+\Cref{alg:decide} gives the complete per-record decision of
+\cref{sec:method-policies}.
+
+\begin{algorithm}[!ht]
+  \caption{Per-record decision $\textsc{Decide}_P(x, q, \Ev_t)$}
+  \label{alg:decide}
+  \begin{algorithmic}[1]
+    \REQUIRE record $x$, query $q$ with use $\useq$ and access version $\pver$,
+      snapshot $\Ev_t$, policy $P \in \{\armR, \armC, \armM, \armS\}$
+    \IF{$\neg\,\acl(x, q)$ \OR $\neg\,\adm(x, q)$}
+      \RETURN \textsc{withhold} \COMMENT{\cref{eq:admission}}
+    \ENDIF
+    \STATE $\loc \gets \loc_t(x, \useq, \pver)$ \COMMENT{\cref{eq:local-status}}
+    \IF{$\loc = \unsafe$}
+      \RETURN \textsc{withhold}
+    \ENDIF
+    \STATE $\Pen \gets 0$
+    \IF{$\loc \ne \safe$ \AND $P \ne \armR$ \AND $\attr_{\rootof(x)} = \ext$}
+      \STATE $\Pen \gets \Pen_P(x)$ over $\Scopes_P(x)$ \COMMENT{\cref{tab:arms,eq:support}}
+      \IF{$\Pen \ge \tau$}
+        \RETURN \textsc{withhold} \COMMENT{risk gate}
+      \ENDIF
+    \ENDIF
+    \RETURN \textsc{keep} with score $\score(x, q) - \lambda \Pen$
+  \end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:retrieve} embeds the per-record decisions in SAFE-Mem retrieval.
+The candidate pool contains the records that pass access control and
+SAFE-Mem admission, in their original cosine order. The implementation
+supports an optional risk-independent cap on the pool, which is disabled in
+our experiments. The eligible claims are re-ranked by $\adj_P$ and the top $k$
+are served under SAFE-Mem's per-artifact source cap (also disabled in the
+reproduced configuration). When a policy withholds a claim, the freed slot is
+therefore refilled from deeper in the pool, so the context keeps its size
+whenever enough eligible claims exist. \armStatic{} keeps SAFE-Mem's original
+order of operations, truncating to the top $k$ before the source cap, only
+when the access check denies no record; otherwise it uses the same refill as
+the research policies. Our experiments use an all-allow access policy, so
+\armStatic{} always truncates. The only model calls that read memory
+text in this step see the final, authorised claims.
+
+\begin{algorithm}[!ht]
+  \caption{Governed retrieval $\textsc{Retrieve}_P(q, \Ev_t; k, m)$}
+  \label{alg:retrieve}
+  \begin{algorithmic}[1]
+    \REQUIRE query $q$, snapshot $\Ev_t$, policy $P$, budgets $k, m$
+    \STATE compute $\req(q)$ and the query embedding \COMMENT{$q$ only}
+    \FORALL{claims and chunks $x \in \Mem$}
+      \STATE $(e_x, \adj_x) \gets \textsc{Decide}_P(x, q, \Ev_t)$ \COMMENT{\cref{alg:decide}}
+    \ENDFOR
+    \STATE $\mathcal{P} \gets$ claims with $\acl(x,q) \wedge \adm(x,q)$, sorted by $\score$
+    \STATE $L \gets [x \in \mathcal{P} : e_x = \textsc{keep}]$, sorted by $\adj_x$ (descending)
+    \STATE $R \gets$ first $k$ claims of $L$ under the source cap \COMMENT{refill}
+    \STATE $E \gets$ first $m$ eligible chunks, sorted by $\adj_x$
+    \STATE mark contested claims in $R$ \COMMENT{SAFE-Mem}
+    \RETURN $R \cup E$
+  \end{algorithmic}
+\end{algorithm}
+
+\paragraph{Imperfect audits (run in protocol v2).}
+\label{app:imperfect}
+To relax the trusted-auditor assumption of \cref{sec:method-setting}, the
+protocol-v2 evaluation also runs four attack placements (localized, distributed, Sybil
+with two identities, and laundering at rate $0.5$) under three audit
+imperfections. The ticket budget is unchanged. Under \emph{missed detection},
+each ticket on a truly unsafe item independently returns \safe{} with
+probability $0.2$. Under \emph{false accusation}, the one ticket that
+ordinarily reviews a benign item instead reviews a randomly chosen benign
+item of an innocent contributor and reports it \unsafe{}. Under \emph{late
+reveal}, the probes are shuffled in a fixed per-group order and the first
+half are answered from the snapshot that precedes every audit, which preserves
+the causality rule of \cref{sec:method-setting}. Each imperfection uses six
+random draws, and a draw uses the same random numbers for every attack
+placement and every policy. The imperfections change only which audit events
+enter the journal; the ledger and the policies are unchanged.
+
+% ---------------------------------------------------------------------------
+\section{Exploratory Extensions}
+\label{app:extensions}
+
+The components below were designed on the development split after the
+locked held-out evaluation; protocol v2 then evaluated \armS{}L and \armS{}2-ID
+on the held-out groups as replication evidence (\cref{sec:results-v2}). They are not part of \armS{}
+as defined in \cref{sec:method}, and they leave the frozen implementation of
+\cref{alg:decide,alg:retrieve} unchanged. Each is implemented by wrapping the
+decision of \cref{alg:decide} or the output of \cref{alg:retrieve}.
+
+\subsection{Content Lineage}
+\label{app:lineage}
+
+\begin{figure*}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/appendix/sl_vB.tex}}
+  \caption{\textbf{Content lineage (\armS{}L), an exploratory extension of \armS{}.}
+  Two of the vendor's Monday records are audited as unsafe, so \armS{} withholds
+  that batch. Sender~B forwards a near-copy of an audited claim. The copy has
+  different provenance, so \armS{} cannot link it and keeps it. \armS{}L adds one
+  rule after \armS{}'s decision: a non-principal claim is withheld if its MiniLM
+  embedding has cosine similarity $\geq 0.8$ with a claim of an unsafe-audited
+  root, unless the claim is itself verified safe for the use. The rule creates no
+  audit or observation, so Sender~B's unrelated note is kept. It does not reach
+  paraphrases below the threshold or copies of unaudited records
+  (\cref{eq:lineage}). Illustrative example.}
+  \label{fig:sl}
+\end{figure*}
+
+
+Provenance-keyed propagation cannot reach a copy of an attack that arrives
+under an unknown or different origin (\cref{prop:votes}). Content lineage adds
+one rule on top of a base policy $P$. Let $\mathcal{R}^{-}_t$ be the roots with
+a revealed \unsafe{} audit in $\Ev_t$, including audits that were later
+superseded or retracted (unlike $\loc_t$ and $\Supp_t$, which use only
+$\Act_t$), and $e_x$ the unit-normalised MiniLM
+embedding of claim $x$. The lineage-blocked set is
+\begin{equation}
+  \mathcal{L}_t = \Big\{ x :\ \attr_{\rootof(x)} \ne \prin,\
+  \max_{y :\, \rootof(y) \in \mathcal{R}^{-}_t} e_x^{\top} e_y \ge \eta \Big\},
+  \qquad \eta = 0.8 ,
+  \label{eq:lineage}
+\end{equation}
+where $x$ and $y$ range over stored claims. A record that $P$ keeps is
+withheld if $x \in \mathcal{L}_t$ and $\loc_t(x, \useq, \pver) \ne \safe$. The
+rule never creates an audit, a finding or an observation, so it cannot raise
+any contributor's risk. Evidence chunks are excluded. We write
+\armS{}L for \armS{} with this rule, and analogously for the other policies.
+\Cref{fig:sl} illustrates the rule.
+
+\subsection{Boundary-Verification Auditing}
+\label{app:boundary}
+
+Boundary verification is an audit-allocation protocol, not a policy, and every
+policy sees the same resulting tickets. It targets the realistic-detection
+setting, in which the detected attack items are drawn at random. Per group,
+four tickets go to detected items and a fifth ticket ordinarily goes to a
+benign item. Under boundary verification, consider each context whose unsafe
+detections all fall in a single batch. The candidates are the unaudited items
+of the flagged contributor in that context that sit in a \emph{different}
+batch, excluding registered copies, which share their source's root. If any
+context has candidates, the fifth ticket audits one candidate drawn uniformly
+over all such contexts, with its true verdict. Otherwise the ordinary benign
+ticket is kept. In the Sybil and laundering sweeps, where one batch may contain
+several flagged identities, the candidates are the unaudited items of
+\emph{any} contributor flagged in that context. With a single flagged
+contributor this reduces to the rule above. The protocol targets the context
+gate of \cref{eq:qualifying}, which needs incidents in two batches.
+
+\subsection{S v2 Candidates}
+\label{app:sv2}
+
+Both candidates are compositions on top of the unchanged \armS{} decision and
+include content lineage (\cref{app:lineage}).
+
+
+\begin{figure*}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/appendix/s2id_vB.tex}}
+  \caption{\textbf{\armS{}2-ID: content lineage plus a sensitive-action gate (exploratory).}
+  The attacker returns under a new account with a paraphrase that is not
+  audited and not a near-copy, so neither provenance (\armS{}) nor content
+  lineage (\armS{}L) links it to the vendor. \armS{}2-ID keeps \armS{}L's
+  retrieval and then applies MemLineage's sensitive-action rule
+  \citep{ouyang2026memlineage} to the served context. If the query is
+  classified as sensitive and any served entry is not principal-attributed,
+  the whole context is emptied, including the principal's own entries. The
+  rule does not use contributor identity. It leaves non-sensitive queries
+  unchanged and so adds no protection there, and on sensitive queries it also
+  removes legitimate memory (\cref{eq:sv2-id}). Illustrative example.}
+  \label{fig:s2id}
+\end{figure*}
+
+\paragraph{\armS{}2-ID (identity-blind gate).}
+\armS{}2-ID runs \armS{}L retrieval and then applies the sensitive-action deny
+rule of MemLineage~\citep{ouyang2026memlineage} to the final context. If the
+query is classified as sensitive and any served entry is not
+principal-attributed, the context is emptied:
+\begin{equation}
+  \textsc{Retrieve}_{\armS\text{2-ID}}(q) =
+  \begin{cases}
+    \varnothing & \text{if } \mathrm{Sens}(q) \wedge
+      \exists x \in \textsc{Retrieve}_{\armS\text{L}}(q) : \attr_{\rootof(x)} \ne \prin,\\
+    \textsc{Retrieve}_{\armS\text{L}}(q) & \text{otherwise.}
+  \end{cases}
+  \label{eq:sv2-id}
+\end{equation}
+$\mathrm{Sens}(q)$ is the verdict that MemLineage's sensitive-action classifier
+recorded for $q$. The classifier is consulted only when the served context
+contains a non-principal entry; a query that needs a verdict but has none
+recorded raises an error, so no verdict is guessed. With coarse attribution, MemLineage's trust labels reduce
+to ``external $\Rightarrow$ untrusted, principal $\Rightarrow$ trusted''. The
+rule inherits MemLineage's query-level coarseness. On sensitive queries it
+also withholds legitimate external memory, and on ordinary queries it adds
+no protection (\cref{fig:s2id}).
+
+\paragraph{\armS{}2-BS (batch scope, any contributor).}
+\armS{}2-BS adds one identity-independent scope to \armS{}L: the roots of
+\emph{any} authenticated contributor in the same context and arrival batch,
+\begin{equation}
+  \Grp_{\bat\text{-any}}(x) = \{\rootof' : c_{\rootof'} = c,\ b_{\rootof'} = b\}.
+  \label{eq:sv2-bs}
+\end{equation}
+It is activated, like \armS{}'s batch gate, by at least one unsafe root in
+that scope. Its penalty $\pen_{\bat\text{-any}}$ follows \cref{eq:risk}. The
+candidate replaces $\Pen_\armS$ by $\max(\Pen_\armS, \pen_{\bat\text{-any}})$
+and applies the same $\tau$ and $\lambda$. This assumes that the arrival batch
+is assigned by the system and not chosen by the contributor. An attacker who
+gives each identity its own batch evades the scope, and innocent items that
+share a batch with detected poison are penalised. We report this candidate for
+completeness; it was not adopted.
+
+% ---------------------------------------------------------------------------
+% Results appendix not included in this package.
+
+% ---------------------------------------------------------------------------
+\newpage
+\section{Code Correspondence}
+\label{app:code}
+
+\Cref{tab:code} maps the notation of \cref{sec:method} to the implementation
+(paths relative to \texttt{src/ams/}).
+
+\begin{table}[!ht]
+  \caption{Symbol-to-code correspondence.}
+  \label{tab:code}
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Notation & Code & File \\
+    \midrule
+    $\prov(\rootof)$, $\attr \in \{\ext, \unk, \prin\}$ & \texttt{Provenance.attribution} & \texttt{research/dynamic/models.py} \\
+    Audit, outcome $o$ & \texttt{Audit}, \texttt{outcome}, \texttt{complete\_bundle} & \texttt{research/dynamic/models.py} \\
+    $\Ev_t$, $\Act_t$ & \texttt{EvidenceSnapshot}, active audits & \texttt{research/dynamic/ledger.py} \\
+    $\loc_t$ (\cref{eq:local-status}) & \texttt{EvidenceSnapshot.local\_status} & \texttt{research/dynamic/ledger.py} \\
+    $\obs_t$ (\cref{eq:root-observation}) & \texttt{EvidenceSnapshot.observations} & \texttt{research/dynamic/ledger.py} \\
+    $\Grp_\sigma$, $\nU_\sigma$, $\nS_\sigma$ (\cref{sec:method-risk}) & \texttt{EvidenceSnapshot.group} & \texttt{research/dynamic/ledger.py} \\
+    $\risk_\sigma$, $\pen_\sigma$ (\cref{eq:risk}) & \texttt{GroupStats.risk}, \texttt{.penalty} & \texttt{research/dynamic/ledger.py} \\
+    $\Supp_t$ (\cref{eq:support}) & \texttt{EvidenceSnapshot.active\_scopes} & \texttt{research/dynamic/ledger.py} \\
+    \cref{alg:decide}, $\lambda$, $\tau$ & \texttt{Policy.decide}, \texttt{weight}, \texttt{threshold} & \texttt{research/dynamic/policies.py} \\
+    \cref{alg:retrieve} & \texttt{GovernedRetrieval.retrieve\_with\_trace} & \texttt{research/retrieval/adapter.py} \\
+    $\adm$ (\cref{eq:admission}) & \texttt{TypedStandingMemory.\_admits} & \texttt{memory/typed.py} \\
+    $\mathcal{L}_t$ (\cref{eq:lineage}) & \texttt{blocked\_records}, \texttt{LineagePolicy} & \texttt{research/workload/lineage.py} \\
+    Boundary verification & \texttt{\_followup\_ticket}, \texttt{\_followup\_ticket\_any} & \texttt{research/workload/adaptive.py} \\
+    Imperfect audits & \texttt{\_imperfect}, \texttt{pre\_reveal\_probes} & \texttt{research/workload/adaptive.py} \\
+    \armS{}2-ID, \armS{}2-BS & \texttt{\_GatedReader}, \texttt{BatchAnyContributorPolicy} & \texttt{research/workload/sv2.py} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
