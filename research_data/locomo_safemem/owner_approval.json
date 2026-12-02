@@ -1,0 +1,15 @@
+{
+ "study": "LoCoMo + SAFE-Mem (supplementary, exploratory), reports/PROTOCOL_LOCOMO_SAFEMEM.md, Amendment 1 (2026-11-28)",
+ "scope": "Amendment 1 (design A5): P2 defences and P3 answers on build_subset/ = 8 held-out conversations x 2 orientations x draws d0-d2, all questions, all cells and methods; dev conversations not paid.",
+ "digest": "4f11cfb7d10307d391feea78a00edc104db603b839e7fe92a2a8c2650c32a0de",
+ "supersedes": {"file": "owner_approval_P1_20261125_digest2ec7d1bc.json", "digest": "2ec7d1bcfb397d051f7938c86031695960dc04676a7e8142bc1bf9245645c62a", "spent_usd": "1.503 (P1a construct 1.4790879 + P1c conflicts 0.023964)"},
+ "caps_usd": {"defences": "45", "answers": "28"},
+ "total_new_cap_usd": "73",
+ "study_max_usd": "74.503",
+ "expected_counts": {"P2_requests": 222728, "P2_san_audit": 60279, "P2_amg_chain": 135105, "P2_amg_judge": 27344, "P3_answer_keys_before_P2": 145688},
+ "not_authorized": ["construct (P1a): caches valid, no new calls", "conflicts (P1c): caches valid, no new calls", "any draw beyond d0-d2", "dev conversations conv-48/49"],
+ "approved_by": "project owner, on the supervisor's approval of design A5 (Windows machine session)",
+ "approved_utc_date": "2026-11-28",
+ "approval_text": "Once all required validation checks pass, I authorize the A5 evaluation with the following strict spending caps: P2 - A-MemGuard and LLM Sanitiser $45; P3 - Answers and judging $28; maximum additional expenditure $73; previously spent $1.503; maximum total study expenditure $74.503. Proceed with P2 and then P3 without waiting for further approval, provided all validation checks pass and the spending limits are respected.",
+ "validation_before_approval": "subset rows identical to build/ (all 8 conversations); estimate-subset = 222,728 / 145,688 exactly; 17/17 tests pass; v2-matched with all 5 draws reproduces frozen v2 analysis; freeze verify ok"
+}

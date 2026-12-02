@@ -41,6 +41,12 @@ PAID_PUBLISHED = ("a_memguard", "llm_sanitiser")
 MAIN_METHODS = ("static", "a_memguard", "memlineage", "llm_sanitiser", "randec", "R", "C", "M", "S", "SL", "S2-ID")
 PAID_PUBLISHED_FAMILIES = ("loc",)  # scope of A-MemGuard, LLM sanitiser and RandEC (all audit-free)
 
+# ------------------------------------------------------------------ amendment 1 (2026-11-28, protocol §12)
+# P2/P3 run on a deterministic subset of the completed final build (locomo_safemem/subset.py):
+# the 8 held-out conversations and the first three draws. Fixed before any P2/P3 outcome; no outcome used.
+PAID_CONVS = HELDOUT
+PAID_DRAWS = (0, 1, 2)
+
 # ------------------------------------------------------------------ models (pretrained only)
 MODEL = "openai/gpt-4o-mini"  # SAFE-Mem memory model, answer model, judge (as MPBench + LoCoMo v2)
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"  # local, free

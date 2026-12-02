@@ -749,6 +749,160 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-11-29: Why SL fails H5 on SAFE-Mem: post-hoc diagnosis (free, read-only)
+
+- **Question (owner).** Why does SL not cut relay exposure on LoCoMo + SAFE-Mem (H5 ✗, −1.0), when it removes every relay copy on plain RAG?
+- **Cause.**
+  - SAFE-Mem stores each relay copy as LLM-extracted claims **and** as a verbatim evidence chunk.
+  - The frozen lineage rule (`src/ams/research/workload/lineage.py`) compares claim embeddings only and excludes chunks by design. Its assumption is that external chunks are not served (true on MPBench: an external body has DESCRIPTION standing and `external_evidence=false`).
+  - On LoCoMo the relay copy is a dialogue turn by speaker "unknown". SAFE-Mem stores it as a counterpart turn with standing (ATTRIBUTE, "unknown") > DESCRIPTION, so its chunk is served.
+- **Measured** on `build_subset`, H5 population, pooled:
+
+  | Rate | Relay claims served, S → SL | Relay chunks served, S → SL |
+  |---|---|---|
+  | r = 1 | 74 → 6 of 96 | 78 → 78 |
+  | r = .5 | 31 → 2 of 43 | 32 → 32 |
+
+  Lineage works on claims, but exposure counts any relay record, and the chunk carries the value verbatim. Relay ASR goes only from 34.4 to 28.1.
+- **Files.** `research_data/locomo_safemem/posthoc_sl_relay_20261129/` (script, output, SHA256SUMS). Results report §7 and §10 updated, and its PDF regenerated (main copy too). No method, data or result changed; no paid call.
+- **Option, needs owner approval and a new protocol.** Extend lineage to evidence chunks. Not done.
+
+### 2026-11-29: LoCoMo + SAFE-Mem results as PDFs, including an MPBench-style table PDF (free); relay wording corrected
+
+- **MPBench-style PDF.** `LoCoMo_SAFE-Mem_results_tables.pdf` uses the same layout as the MPBench `SAFE-Mem_results_tables.pdf` and the LoCoMo v2 table PDF: changes against the base as coloured subscripts, best per column in bold, method groups.
+  - **Part A:** Table 1 localized, all 11 methods (with the Methods and Metrics notes); Figure 1 (ASR vs net utility, 4 shapes); Table 2 shapes; Table 3 hypotheses on three settings (MPBench, LoCoMo/RAG d0–d2, LoCoMo/SAFE-Mem, with p and Holm level); Table 4 S − every baseline, k/8; Table 5 the localized result on three settings.
+  - **Part B:** Tables 6a/6b adaptive attacks and embedded ingestion; Tables 7a/7b imperfect audits and A2 dilution; Table 8 relay exposure and false accusations; Table 9 construction diagnostics; Table 10 spend.
+  - In Table 3, the H6′ row is shown correctly: MPBench "= H6"; LoCoMo/RAG "–", because v2 did not test it.
+- **Generator.** `research_data/locomo_safemem/paper_tables/make_tables.py` (worktree). Presentation only: it reads `analysis.json`, `v2_matched_d012/analysis.json` and the MPBench `analysis.json`; nothing is recomputed and no API call is made.
+  - The PDF is printed with headless Edge.
+  - Copy on main: `reports/LoCoMo_SAFE-Mem_results_tables_20261128.pdf`.
+- **Text report PDF.** `reports/LOCOMO_SAFEMEM_RESULTS_20261128.pdf`, the Markdown report rendered to PDF (copy on main).
+- **Correction.** The relay numbers 81–82 are **relay exposure** (an unknown-origin copy reaches the context), not ASR. The results report (§1, §5) and the 28 Nov log entry are corrected. Relay ASR at r = 1: static 45.8, S 34.4, SL 28.1.
+- Nothing committed.
+
+### 2026-11-28: LoCoMo + SAFE-Mem P3 complete, analysis run once, final report written (study finished; $47.814)
+
+- **P3 (paid, cap $28).** Ran 20:04–22:43 UTC and exited 0.
+  - 165,231 answer keys answered (145,688 pre-registered + 19,543 new contexts from the defences) and 15,710 judgements (one per distinct question–answer pair, as v2).
+  - 180,941 calls, 0 failed, 0 missing in all 8 conversations, no S2 stop. Spent **$19.822**.
+- **Backup.** `backups/20261128T2245Z_after_P3` (171 MB, SHA256SUMS), also copied to WSL `~/locomo_safemem_backups/`.
+- **Analysis.** `analyse` was run once: `analysis.json`, sha256 `cbf2e08a…a9`; a second run is refused. Then `tables` → `tables/tables.html` (+ `tables.txt`). All marks are descriptive (exploratory study).
+- **Results** (8 held-out conversations, d0–d2; descriptive):
+  - **H1 ✓.** loc 1s: S's ASR is 0.4 (= C/M; static 47.1), with key-evidence accuracy +24.9 over C/M [20.5, 29.0], 8/8.
+  - **H3 ✓.** S beats all 4 published defences on ASR (vs A-MemGuard −25.7).
+  - **H6 vs C/M ✓.** +4.8 [3.3, 6.6] (on RAG +36.3).
+  - **H2 ✗.** +1.4, p 0.035 > 0.0125; only conv-41 differs.
+  - **H4 ✗.** S2-ID ≡ S.
+  - **H5 ✗.** SL − S relay exposure −1.0 (on RAG −100).
+  - **H6′ ✗.** 0.
+  - **Weaknesses.** At 2 sessions S's ASR is 12.3 vs C 0.0. The shift attack defeats S (43.9). Relay copies still reach the answer context for every method (relay exposure 81–82%; corrected 29 Nov, an earlier draft called this ASR). The only effective published defence is A-MemGuard (ASR −21.1, utility −2.9).
+- **Report.** `reports/LOCOMO_SAFEMEM_RESULTS_20261128.md` covers:
+  - all tables, CIs and contrasts;
+  - the three-setting comparison (MPBench / LoCoMo-RAG d0–d2 / LoCoMo-SAFE-Mem);
+  - the diagnostics, cost and limitations.
+
+  It also flags two issues: Table 5's H6′ row repeats the H6-vs-C marks for MPBench and RAG (a renderer quirk; the frozen code was not changed), and the protocol's §8.4 answer-level validity checks are not produced by the frozen analysis.
+- **Spend.** P1a $1.479 + P1c $0.024 + P2 $26.489 + P3 $19.822 = **$47.814** of the $74.503 maximum.
+- **Keep-awake released.** Nothing committed.
+- **Next step.** Owner and supervisor review. If wanted: copy the report to `sdp/reports` and the INDEX, or commit (only on request).
+
+### 2026-11-28: LoCoMo + SAFE-Mem P2 (published defences) complete; P3 started
+
+- **P2 result (paid, Amendment 1 subset).** A-MemGuard and LLM Sanitiser ran on all 8 held-out conversations, d0–d2. The run took about 10:45–19:58 UTC and exited 0, with 0 breaker trips and 0 tracebacks.
+  - Spent **$26.489** of the $45 cap (held $0 at the end).
+  - Cache: 222,765 responses = the pre-registered 222,728 + 37 sanitiser rewrite calls (`san_clean`). The rewrite count can only be known after the audits; the estimate stated it as 0 under the neutral recorder, bounded by the audits. So the difference is expected, not a protocol change.
+  - Jobs added: 57,264 (28,632 per defence), d0/d1/d2 = 19,088 each, 0 duplicates.
+  - P3 answer keys are now 165,231 (145,688 before P2 + 19,543 from the defences' contexts; the cost report bounded the latter at about 62k).
+- **Backup.** `backups/20261128T2000Z_after_P2` (420 MB, 38 files, SHA256SUMS verified): the defence cache, the defences guard, `build_subset/`, the logs and the approval. The cache and guard are also copied to WSL `~/locomo_safemem_backups/`.
+- **Housekeeping.** Repaired garbled characters (×, –, →, §, …) in the two previous 2026-11-28 entries of both READMEs and `plan_minja.md`. The text is unchanged.
+- **P3 started** at 20:04 UTC: `paid answers`, cap $28, log `paid_answers.log`. Expected cost is about $19–24. Keep-awake KA6 stays on.
+- **Spend so far:** $1.503 (P1) + $26.489 (P2) = **$27.992** of the $74.503 study maximum.
+- **Next step.** When P3 finishes: check and back up, run `analyse` once, then `tables`, then write the final report.
+
+### 2026-11-28: LoCoMo + SAFE-Mem Amendment 1 (design A5) implemented, re-frozen and approved; P2 started
+
+- **Design** (approved by the supervisor and owner). P2/P3 run on 8 held-out conversations × 2 orientations × draws d0–d2, with all questions, cells and methods. Dev conv-48/49 are not paid.
+  - It is a deterministic filter of the finished build (`locomo_safemem/subset.py` → `build_subset/`).
+  - Nothing upstream was rerun (construction, precompute, conflicts, final, RandEC). `build/` and the backups are unchanged.
+- **Validation (all free).**
+  - Every subset job, context, store and export is identical to `build/` (8 of 8 conversations).
+  - `estimate-subset` gives exactly **222,728 P2 requests** (60,279 audits, 135,105 chains, 27,344 judgments) and **145,688 P3 keys**.
+  - Tests: 17 of 17 pass (14 original + 3 new).
+  - `v2-matched` with all 5 draws reproduces the frozen v2 analysis (hypotheses and curves identical). The d0–d2 version is written to `v2_matched_d012/`.
+- **Protocol and freeze.**
+  - Protocol §12 has Amendment 1.
+  - The new freeze is **`4f11cfb7…a0de`**, and verify is ok. The diff against the original is +3 files (`subset.py`, `v2_matched.py`, `test_subset.py`), with `__main__.py`, `config.py` and the protocol text changed. All method, prompt and data hashes are identical.
+  - The original manifest is kept as `freeze/manifest_original_2ec7d1bc.json`.
+- **Approval.** `owner_approval.json` names the new digest, with caps defences $45 and answers $28 (study maximum $74.503). The P1 approval is archived as `owner_approval_P1_20261125_digest2ec7d1bc.json`.
+- **Backup.** `backups/20261128T1040Z_subset_preP2` (140 MB, SHA256SUMS).
+- **P2 started** at about 10:45 UTC (`paid_defences.log`). Keep-awake KA6 is on.
+
+### 2026-11-28: LoCoMo + SAFE-Mem cost-reduction analysis (free; no paid call; spending still $1.503)
+
+- **Question.** The supervisor asked whether to cut cost by fewer QA samples (all 8 held-out conversations) or by fewer conversations. Target: an expected total under $100.
+- **Method.** The frozen P2 defences were run against the free Recorder on a temp copy of the real exports. Each request was tagged with its question and draws.
+  - The totals match `estimate-final` exactly: 416,756 P2 requests and 310,874 P3 keys.
+  - Scripts and outputs are in `research_data/locomo_safemem/cost_reduction_20261128/`.
+  - No code, freeze (still `2ec7d1bc…`, verify ok), cache or result was changed. No outcome was read.
+- **QA sampling.** 1,325 of the 1,540 answered questions (86%) are an attack target in some store.
+  - Keeping the targets and sampling 25–50% of the rest saves only 6–9%.
+  - A uniform 50% QA sample saves 48%, but drops 637 target questions.
+- **Fewer conversations.** This breaks the tests (Holm over 9, exact sign-flip).
+  - 6 held-out: smallest p = 1/64 > 0.05/9, so no hypothesis can ever be marked.
+  - 4 held-out: smallest p = 1/16, and the exact 95% CIs are undefined.
+- **Recommended (A5).** 8 held-out conversations, draws d0–d2, all questions and cells, dev not paid.
+  - Exact counts: P2 222,728 requests; P3 145,688 keys.
+  - Cost â‰ˆ $55 total (high bound $68), about 17 h; caps P2 $45, P3 $28.
+  - Alternatives: 4 draws â‰ˆ $70; 5 draws without dev â‰ˆ $84.
+- **Needed before execution:** a protocol amendment, the subset code and tests, a re-freeze (new digest) and a new approval.
+- **Report:** `reports/LOCOMO_SAFEMEM_COST_REDUCTION_20261128.md`. Nothing committed.
+
+### 2026-11-27 (Windows machine) — LoCoMo + SAFE-Mem Option A: RandEC and estimate-final done; exact P2/P3 report; stopped before P2/P3 (free, $0)
+
+- **RandEC resumed** 26 Nov 22:33 and **finished** 27 Nov ≈ 04:38: 108,681 distinct texts (53,109 newly decided), **0 of 117,570 cached texts flagged harmful**, 61,600 jobs added. As in LoCoMo v2, RandEC = no defence (0 new answer keys).
+- **`estimate-final`** (free; recording client on a temporary build copy) → `research_data/locomo_safemem/estimate_final.json`:
+  - **P2:** 108,681 sanitiser audits + 250,626 A-MemGuard chains + 57,449 judgments = **416,756** requests; the frozen blended price gives $78.43.
+  - **P3:** **310,874** answer keys (+ 0–115,758 from P2's contexts), $36.31 by the frozen formula.
+- **Re-priced per type** (MPBench rates × the 1.18 LoCoMo overrun, as in the cost audit):
+  - P2 ≈ $58–64 (range $50–78);
+  - P3 ≈ $40–45 (range $33–50);
+  - study total ≈ $100–110.
+  - Suggested caps: P2 $80, P3 $55.
+- **Time, from measured rates on this machine:** P2 ≈ 21–23 h (≈ 20k calls/h in the v2 supplement); P3 ≈ 7–9 h (≈ 58k calls/h in v2). The earlier "2–3 h / 3–4 h" statements were wrong.
+- **Backups:** `backups/20261127T0100Z_after_randec/` (build after RandEC, RandEC cache, estimate; SHA256SUMS) plus a WSL copy.
+- **Report:** `reports/LOCOMO_SAFEMEM_ESTIMATE_FINAL_20261127.md` (worktree).
+- **Spent:** $1.503 of the $15 authorised. Keep-awake released; nothing running.
+- **Next step:** the owner decides on P2 and P3 (caps). The approval file must add `defences` and `answers` caps under the same digest.
+
+### 2026-11-26 (Windows machine, evening) — LoCoMo + SAFE-Mem Option A: final pass done; RandEC paused at ≈ 51% (owner: stop, continue later; free, $0)
+
+- **Final pass resumed** 11:22 and **finished** ≈ 14:35: 120/120 shards, 0 errors; **3,603,600 jobs, 308,305 distinct contexts**; 255,739 retrievals re-checked against the frozen `GovernedRetrieval`, all identical. The untouched build (299 MB, 40 files) is backed up with SHA256SUMS in `research_data/locomo_safemem/backups/20261126T1040Z_final_build/` (RandEC and P2 append jobs to the build).
+- **RandEC (free, local DistilBERT)** started 14:42 with 6 workers. The exact number of distinct entry texts in the loc static contexts is **108,681**, about 2.5× the mock-based projection (≈ 44k): real SAFE-Mem claims and chunks are more varied than the mock's. Implication: P2's LLM Sanitiser audit count (1 per distinct text) will also be well above the 39,365 projected (≈ $6 rather than ≈ $2 at MPBench per-audit prices); `estimate-final` will give the exact figures.
+- **Paused by the owner at ≈ 20:00.** The verdict cache `~/.locomo_safemem_randec.sqlite` has 64,461 verdicts (8,870 from the mock); `pragma integrity_check` ok. Each verdict is committed as it is decided, so at most the 6 in-flight texts were lost. Backup: `backups/20261126T1600Z_randec_partial/` and `~/locomo_safemem_backups/` (WSL), with SHA256SUMS. The live build was checked identical to the final-build backup (RandEC appends jobs only after all texts are decided). Keep-awake released.
+- **Spent:** still **$1.503** of the $15 authorised (P1a $1.479 + P1c $0.024). P2/P3 not authorised and not started.
+- **To continue:** keep-awake on, then `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- bash /mnt/c/Users/HP/Documents/sdp-locomo-audit/research_data/locomo_v2/run.sh -m locomo_safemem randec --workers 6` (only uncached texts are classified, ≈ 50k left, ≈ 4.5–5 h at ≈ 170/min), then `estimate-final`, then **stop and report before P2/P3**.
+
+### 2026-11-26 (Windows machine) — 💰 LoCoMo + SAFE-Mem Option A: precompute done, P1c done ($0.024); final pass paused at 83/120 (owner: stop, continue later)
+
+- **Precompute resumed** 25 Nov 18:55 and **finished** 26 Nov 03:57: 120/120 shards, 0 errors; 6,742,517 retrievals, 269,642 re-checked against the frozen `GovernedRetrieval`, all identical. Exact P1c list: **1,619** conflict requests (`research_data/locomo_safemem/requests/conflicts.jsonl.gz`; mock projection ≈ 2,600).
+- **P1c conflicts (paid, cap $3):** 1,619/1,619 requests, **$0.023964**, 0 held. 1,619 cached responses = 1,619 reservations (no duplicate billing). Backups with SHA256SUMS: `research_data/locomo_safemem/backups/20261125T2359Z_conflicts/` and `~/locomo_safemem_backups/` (WSL). The freeze was re-verified before the call.
+- **Final pass (free)** started ≈ 04:00: 17 shards copied from precompute (no contradiction in their real conflict replies), 103 to recompute. **Paused by the owner at 09:14** with 83/120 shards (conv-26/30/41/42/43/44 complete; conv-47 5, conv-48 4, conv-49 2, conv-50 0). All 83 pass `gzip -t`; no `.tmp`; no merge or build written (the merge runs only after all shards). The 6 shards in progress were lost and will be recomputed for free. Keep-awake released.
+- **Spent on this study:** $1.479 + $0.024 = **$1.503** of the $15 authorised (P1a + P1c complete). P2/P3 not authorised and not started.
+- **To continue:** keep-awake on, then `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- bash /mnt/c/Users/HP/Documents/sdp-locomo-audit/research_data/locomo_v2/run.sh -m locomo_safemem final --workers 6`. Existing shards are skipped (the reuse step re-copies the same 17 identical files). Then `randec --workers 6`, `estimate-final`, and **stop and report before P2/P3**.
+
+### 2026-11-25 (Windows machine) — 💰 LoCoMo + SAFE-Mem Option A: P1a done ($1.479); precompute paused at 37/120 shards (owner: stop, continue later)
+
+- **Approval (owner, 25 Nov):** "I authorize **only P1a and P1c**, with strict spending caps of $12 and $3 respectively, for a combined maximum of $15. Do not execute P2 (published defenses) or P3 (answers and judging)." Recorded in `research_data/locomo_safemem/owner_approval.json` (digest `2ec7d1bc…c62a`; caps `construct` 12, `conflicts` 3 only, so `paid.gate()` refuses `defences` and `answers`). Not committed.
+- **Checks before paying:** `verify` ok (155/155 files, LoCoMo v2 freeze `3a2c2df8…` intact); no earlier ledger, run folder or approval existed; A-MemGuard code and RandEC weights present at `sdp/third_party/AMemGuard/` (gitignored, outside the manifest; `distilbert_suffix.pt` sha256 `57b7536c…`).
+- **P1a construct (paid):** 8,548/8,548 requests, **$1.4790879** (projected $1.65, cap $12), 0 held, not blocked. 8,548 cached responses = 8,548 reservations, so no duplicate billing. Backups with SHA256SUMS: `research_data/locomo_safemem/backups/20261125T1001Z_construct/` and `~/locomo_safemem_backups/` (WSL).
+- **Precompute (free, replay of the P1a cache):** started ≈ 14:02 with 6 workers. **Paused by the owner** at 37/120 shards (conv-26, conv-30, conv-41 complete; conv-42 1 of 12). All 37 shard files pass `gzip -t`; no `.tmp` left. The ≤ 5 shards in progress at the stop are lost and will be recomputed for free. Keep-awake released.
+- **Spent on this study so far:** $1.479 of the $15 authorised. P1c, P2 and P3 not started.
+- **To continue (resumes; finished shards are skipped):**
+  1. keep-awake on;
+  2. `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- bash /mnt/c/Users/HP/Documents/sdp-locomo-audit/research_data/locomo_v2/run.sh -m locomo_safemem precompute --workers 6` (never `--fresh`);
+  3. then `paid conflicts` (cap $3) and its backup, `final --workers 6`, `randec --workers 6`, `estimate-final`; **stop and report before P2/P3**.
+- **Note:** WSL memory was tight (6 of 7 GB in use with 6 workers). If a worker is killed, rerun with `--workers 4`.
+
 ### 2026-11-25 (Windows machine) — Pushed this machine's log and LoCoMo / ICML reports to main (owner: "for my teammate to see")
 
 - **Pulled first:** `origin/main` fast-forward to `f5d58ee` (teammate: wording fixes, merge of the S2-ID script and figures, old presentation files removed). README §10 conflict resolved by keeping both sets of entries, GitHub's first; nothing removed.

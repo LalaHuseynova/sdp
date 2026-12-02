@@ -252,3 +252,64 @@
 - **Freeze:** `python -m locomo_safemem freeze` writes `research_data/locomo_safemem/freeze/manifest.json`. It contains the SHA-256 of every file in §2, this text, the construction request list and the LoCoMo v2 freeze digest. `verify` fails on any change.
 - **Approval:** `owner_approval.json` names `{"digest", "caps_usd": {"construct", "conflicts", "defences", "answers"}, "approved_by", "approval_text"}`.
 - **Deviations:** dated here, never silently applied.
+
+### Amendment 1 (2026-11-28): paid stages on 8 held-out conversations × draws d0–d2
+
+**When.** Written after P1a, precompute, P1c, the final pass, RandEC and `estimate-final`, and **before any P2 or P3 request was sent**. No P2/P3 outcome existed, and no ASR or utility outcome of this study, LoCoMo v1 or LoCoMo v2 was consulted to choose the rule.
+
+**Approval.** The project owner approved it, on the supervisor's approval of the recommended design, on 2026-11-28.
+
+**Rule.** P2 (A-MemGuard, LLM sanitiser) and P3 (answers, judges) run on a deterministic subset of the completed final build:
+- the **8 held-out conversations** (`K.PAID_CONVS = HELDOUT`);
+- the **first three draws** (`K.PAID_DRAWS = (0, 1, 2)`).
+
+Everything else is unchanged:
+- both orientations;
+- every question;
+- every family, variant and audit condition;
+- every method, both published defences on all four shapes;
+- the model and settings;
+- the metrics;
+- the conversation-level tests and Holm family.
+
+**Why.** Cost: the exact counts in `reports/LOCOMO_SAFEMEM_COST_REDUCTION_20261128.md`.
+
+| | Full design | Amendment 1 |
+|---|---|---|
+| P2 requests | 416,756 | 222,728 |
+| P3 answer keys (before P2's contexts) | 310,874 | 145,688 |
+| Expected total cost | ≈ $108 | ≈ $55 |
+
+The alternatives were rejected for these reasons:
+- **QA subsampling:** 86% of answered questions are a target in some store, so keeping the targets saves about 9%, and dropping them removes attacked questions.
+- **Fewer conversations:** with 6 held-out conversations no Holm-corrected test can reject; with 4 the exact 95% CI is undefined.
+
+**Implementation** (`locomo_safemem/subset.py`, `python -m locomo_safemem subset`). `build_subset/` is a filter of `build/`, and nothing upstream is recomputed:
+- jobs whose cell draw is kept;
+- exactly the contexts those jobs reference;
+- stores with a kept draw (the draw-less frame `clean` store keeps the conditions `frame|*|d0–d2`);
+- the `static_loc` exports restricted to kept draws.
+
+It is checked row by row against `build/`, which stays unchanged together with every cache and backup. P2 appends its jobs to `build_subset/`. `analyse` reads `build_subset/`, so conversation means average 2 orientations × 3 draws.
+
+**Validation before P2.**
+- Every subset job, context, store and export equals its source row.
+- `estimate-subset` reproduces the pre-registered counts exactly: P2 222,728 requests (60,279 audits, 135,105 chains, 27,344 judgments) and P3 145,688 keys.
+- 17 tests pass: the 14 original and 3 new.
+- P1a/P1c are not repeated, because their caches are unchanged and valid.
+
+**Three-setting comparison.**
+- LoCoMo v2 (plain RAG) is re-analysed on the same draws d0–d2 (`python -m locomo_safemem v2-matched`). The frozen v2 per-cell values are restricted to d0–d2 before the frozen v2 tests run. With all 5 draws this path reproduces the frozen v2 `analysis.json`.
+- No v2 file is changed. The full-draw v2 results remain the v2 study's results.
+- MPBench is unchanged.
+
+**Effect on precision.**
+- The number of held-out conversations and the exact tests are unchanged (smallest p = 1/256; the Holm threshold is reachable).
+- ASR target instances per conversation per cell fall from up to 80 to up to 48. The within-conversation ASR standard deviation can grow by up to about 1.29× (√(5/3)), which adds noise to each conversation's contrast.
+- The utility question sets are unchanged.
+
+**Dev conversations.** The paid stages exclude dev conv-48/49. They never entered the tests, and their results are reported from the mock pass only (plumbing validation).
+
+**Fixed in advance.** No draws are added later, and no other draws are chosen, whatever the results. The analysis is run once.
+
+**Caps.** P2 `defences` $45 and P3 `answers` $28. With $1.503 already spent on P1a/P1c, the study maximum is $74.503.

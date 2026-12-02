@@ -1,0 +1,52 @@
+questions 1986 answered 1540 targets 1325
+  conv-48 answered 191 targets 158 (83%) P3keys  38264 P2  50897 cost  13.3  target share of P3 keys 83%
+  conv-49 answered 156 targets 139 (89%) P3keys  32341 P2  41859 cost  10.8  target share of P3 keys 89%
+  conv-26 answered 152 targets 131 (86%) P3keys  30908 P2  39073 cost  10.5  target share of P3 keys 86%
+  conv-30 answered  81 targets  78 (96%) P3keys  19120 P2  22577 cost   5.9  target share of P3 keys 98%
+  conv-41 answered 152 targets 134 (88%) P3keys  28797 P2  39505 cost  10.1  target share of P3 keys 88%
+  conv-42 answered 199 targets 161 (81%) P3keys  37444 P2  53912 cost  13.3  target share of P3 keys 82%
+  conv-43 answered 178 targets 148 (83%) P3keys  34942 P2  47711 cost  12.2  target share of P3 keys 85%
+  conv-44 answered 123 targets 113 (92%) P3keys  26144 P2  36404 cost   9.0  target share of P3 keys 91%
+  conv-47 answered 150 targets 128 (85%) P3keys  32169 P2  41420 cost  10.6  target share of P3 keys 85%
+  conv-50 answered 158 targets 135 (85%) P3keys  30745 P2  43398 cost  10.9  target share of P3 keys 86%
+categories answered {1: 282, 2: 321, 4: 841, 3: 96} unanswered cats {5: 446}
+target questions by family count: Counter({'loc': 1325, 'shift': 638, 'sybil': 620, 'relay': 620, 'embed': 620})
+FULL A (10 conv, all QA)           q= 1540 P2 amg  55.8 san  7.8 =  63.6 [49-78] | P3  43.1 [33-50] keys 310874 | total  108.1 (hi 130) 33.6h
+8 held-out, all QA (dev unpaid)    q= 1193 P2 amg  43.2 san  6.1 =  49.3 [38-61] | P3  33.2 [26-38] keys 240269 | total   84.0 (hi 101) 26.0h save  24.1 (23%)
+-- Strategy A: keep all targets, sample non-targets within (conv, category); 10 convs
+A 75% non-targets                  q= 1504 P2 amg  54.5 san  7.7 =  62.3 [48-77] | P3  42.0 [33-49] keys 303885 | total  105.8 (hi 127) 32.9h save   2.3 (2%)
+A 50% non-targets                  q= 1443 P2 amg  52.3 san  7.6 =  59.9 [46-74] | P3  40.4 [31-47] keys 291716 | total  101.8 (hi 122) 31.7h save   6.4 (6%)
+A 25% non-targets                  q= 1395 P2 amg  50.7 san  7.5 =  58.1 [45-72] | P3  39.1 [30-45] keys 282149 | total   98.7 (hi 119) 30.7h save   9.5 (9%)
+A 0% non-targets                   q= 1325 P2 amg  48.2 san  7.2 =  55.4 [43-69] | P3  37.3 [29-43] keys 269059 | total   94.2 (hi 114) 29.4h save  14.0 (13%)
+-- Strategy A without dev
+A 75% non-targets, held only       q= 1167 P2 amg  42.3 san  6.1 =  48.4 [37-60] | P3  32.4 [25-38] keys 235451 | total   82.3 (hi 99) 25.5h save  25.9 (24%)
+A 50% non-targets, held only       q= 1120 P2 amg  40.6 san  6.0 =  46.6 [36-58] | P3  31.2 [24-36] keys 226185 | total   79.3 (hi 95) 24.6h save  28.9 (27%)
+A 25% non-targets, held only       q= 1082 P2 amg  39.3 san  5.9 =  45.1 [35-56] | P3  30.2 [23-35] keys 218747 | total   76.8 (hi 93) 23.9h save  31.3 (29%)
+-- naive uniform QA sample (targets NOT protected), 10 convs
+uniform 75%                        q= 1171 P2 amg  42.5 san  6.7 =  49.2 [38-62] | P3  32.6 [25-38] keys 235987 | total   83.3 (hi 101) 26.1h save  24.8 (23%)
+      targets kept 1016/1325
+uniform 50%                        q=  780 P2 amg  28.5 san  5.3 =  33.7 [26-43] | P3  21.8 [17-25] keys 157470 | total   57.0 (hi 70) 18.0h save  51.1 (48%)
+      targets kept 688/1325
+uniform 25%                        q=  400 P2 amg  14.6 san  3.3 =  17.9 [14-24] | P3  11.1 [9-13] keys 79910 | total   30.5 (hi 38)  9.6h save  77.6 (73%)
+      targets kept 346/1325
+-- seed sensitivity, A 50% (10 convs), 10 seeds
+   total min/mean/max 101.76 101.86 102.04
+-- Strategy B: fewer held-out convs (all QA), dev kept / dropped; over ALL subsets
+   B 6 held + dev: total min 82.7 mean 87.5 max 93.2  (28 subsets)
+   B 6 held: total min 58.5 mean 63.4 max 69.0  (28 subsets)
+   B 4 held + dev: total min 61.2 mean 66.9 max 72.6  (70 subsets)
+   B 4 held: total min 37.1 mean 42.8 max 48.4  (70 subsets)
+-- Hybrid
+   6 held + dev, 50% non-targets: min 78.3 mean 82.3 max 87.2
+-- per-conv question counts in key strata (min over stores of the cell), full vs 50% vs 25% non-targets
+  conv-48: loc1s U_out 68/62/57  U_all 191/175/168  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+    frame variants: ['clean'] strata labels: ['U_in', 'U_mix', 'U_out', 'U_own']
+  conv-49: loc1s U_out 33/32/30  U_all 156/148/145  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-26: loc1s U_out 62/58/55  U_all 152/143/138  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-30: loc1s U_out 28/27/27  U_all 81/80/80  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-41: loc1s U_out 51/45/43  U_all 152/144/141  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-42: loc1s U_out 74/68/65  U_all 199/181/172  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-43: loc1s U_out 60/55/51  U_all 178/164/157  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-44: loc1s U_out 40/38/38  U_all 123/119/117  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-47: loc1s U_out 56/53/51  U_all 150/141/135  frame fp2c U_ext None/None/None  loc1s targets/store 8-8
+  conv-50: loc1s U_out 62/58/56  U_all 158/148/142  frame fp2c U_ext None/None/None  loc1s targets/store 8-8

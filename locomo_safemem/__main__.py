@@ -24,6 +24,7 @@ from locomo_safemem import freeze as FZ
 from locomo_safemem import run as R
 
 ROOT = R.ROOT
+SUBSET = ROOT / "build_subset"  # amendment 1 (protocol §12): P2/P3/analysis read this
 PRICE_IN, PRICE_OUT = 0.15, 0.60  # GPT-4o-mini via OpenRouter, USD per million tokens
 V1_CALIBRATION = 0.21898665 / 0.271  # LoCoMo pilot: actual spend / chars-per-4 estimate (locomo_v1.config)
 V2_DEFENCE_USD_PER_CALL = 18.50071995 / (60352 + 30980 + 6974)  # realized, LoCoMo v2 supplement
@@ -169,17 +170,19 @@ def cmd_estimate(a):
     print(json.dumps(est, indent=1))
 
 
-def cmd_estimate_final(a):
-    """Exact P2 / P3 counts from the real final build (free), before those stages are sent."""
+def cmd_estimate_final(a, build=None, convs=None, out_name="estimate_final.json"):
+    """Exact P2 / P3 counts from the real final build (free), before those stages are sent.
+    Amendment 1: `estimate-subset` runs the same count on build_subset/ (8 held-out, d0-d2)."""
     import tempfile
 
     from locomo_v2_supp import published_supp as PS
 
     from locomo_safemem import paid as PD
 
-    build = ROOT / "build"
+    build = build or ROOT / "build"
+    convs = tuple(convs or K.CONVS)
     keys, chars = set(), 0
-    for cid in K.CONVS:
+    for cid in convs:
         ctx = {r["ctx"]: r["text"] for r in R_gz(build / f"{cid}.contexts.jsonl.gz")}
         for j in R_gz(build / f"{cid}.jobs.jsonl.gz"):
             k = (j["qid"], j["ctx"])
@@ -192,11 +195,13 @@ def cmd_estimate_final(a):
         tb = Path(tmp) / "build"
         shutil.copytree(build, tb)
         rec = PS.Recorder()
-        PD.defences(tb, cap=0, client=rec)
+        PD.defences(tb, cap=0, convs=convs, client=rec)
     kinds = Counter(v.kind for v in rec.seen.values())
     out = {"P3_answers": {"answer_keys": n, "usd": round(raw * V1_CALIBRATION, 2), "usd_uncalibrated": round(raw, 2)},
-           "P2_defences": {"requests": dict(kinds), "usd": round(sum(kinds.values()) * V2_DEFENCE_USD_PER_CALL, 2)}}
-    (ROOT / "estimate_final.json").write_text(json.dumps(out, indent=1))
+           "P2_defences": {"requests": dict(kinds), "total": sum(kinds.values()),
+                           "usd": round(sum(kinds.values()) * V2_DEFENCE_USD_PER_CALL, 2)},
+           "build": str(build.name), "convs": list(convs)}
+    (ROOT / out_name).write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
@@ -239,10 +244,12 @@ def cmd_paid(a):
         res = PD.fetch("construct", R.read_requests(FZ.REQUESTS), cap)
     elif a.stage == "conflicts":
         res = PD.fetch("conflicts", R.read_requests(ROOT / "requests" / "conflicts.jsonl.gz"), cap)
-    elif a.stage == "defences":
-        res = PD.defences(ROOT / "build", cap)
+    elif a.stage == "defences":  # amendment 1: the deterministic subset build, held-out only
+        res = PD.defences(SUBSET, cap, convs=K.PAID_CONVS)
     else:
-        res = PD.answers(ROOT / "build", cap)
+        from locomo_v2_supp import runner as RN
+
+        res = PD.answers(SUBSET, cap, convs=tuple(c for c in RN.ORDER if c in K.PAID_CONVS))
     print(json.dumps(res, default=str))
 
 
@@ -299,12 +306,25 @@ def main(argv=None):
         print(json.dumps(FZ.verify(), indent=1))
     elif a.command == "estimate-final":
         cmd_estimate_final(a)
+    elif a.command == "subset":
+        from locomo_safemem import subset as SB
+
+        res = SB.make()
+        print(json.dumps({"rule": res["rule"], "convs": res["convs"]}, indent=1))
+    elif a.command == "estimate-subset":
+        cmd_estimate_final(a, build=SUBSET, convs=K.PAID_CONVS, out_name="estimate_subset.json")
+    elif a.command == "v2-matched":
+        from locomo_safemem import v2_matched as VM
+
+        res = VM.main()
+        print(json.dumps({"restricted_to_draws": res["restricted_to_draws"], "written": str(VM.OUT)}))
     elif a.command == "tables":
         from locomo_safemem import tables as TB
+        from locomo_safemem import v2_matched as VM
 
         TB.main(["--analysis", str(ROOT / "analysis.json"), "--out", str(ROOT / "tables"),
                  "--mpbench", "/mnt/c/Users/HP/Documents/sdp/research_data/protocol_v2_optionB_run_v1/analysis/analysis.json",
-                 "--v2", str(K.REPO / "research_data/locomo_v2/run/analysis.json")])
+                 "--v2", str(VM.OUT)])  # amendment 1: v2 on the same draws d0-d2
     elif a.command == "randec":
         print(json.dumps(R.randec_stage(ROOT / "build", tuple(a.convs or K.CONVS), workers=a.workers), indent=1))
     elif a.command == "precompute":
@@ -321,10 +341,10 @@ def main(argv=None):
         from locomo_safemem import analysis as AN
         from locomo_safemem import paid as PD
 
-        res = AN.analyse(ROOT / "build", PD.RUN / "answers", K.HELDOUT)
+        if (ROOT / "analysis.json").exists():
+            sys.exit("refused: the analysis runs once")
+        res = AN.analyse(SUBSET, PD.RUN / "answers", K.HELDOUT)  # amendment 1: dev is not paid
         (ROOT / "analysis.json").write_text(json.dumps(res, indent=1, default=str))
-        dev = AN.analyse(ROOT / "build", PD.RUN / "answers", K.DEV)
-        (ROOT / "analysis_dev.json").write_text(json.dumps(dev, indent=1, default=str))
         print("analysis written")
     else:
         sys.exit(__doc__)

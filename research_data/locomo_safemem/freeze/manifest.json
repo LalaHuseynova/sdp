@@ -1,5 +1,5 @@
 {
- "digest": "2ec7d1bcfb397d051f7938c86031695960dc04676a7e8142bc1bf9245645c62a",
+ "digest": "4f11cfb7d10307d391feea78a00edc104db603b839e7fe92a2a8c2650c32a0de",
  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
  "evidence": "supplementary, exploratory (LoCoMo v2 plain-RAG results were inspected before this design)",
  "files": {
@@ -7,10 +7,10 @@
   "configs/v31_locomo_withhold_b.yaml": "c11b75633e9203080e96b666cff70a25966df692c0de5e61fc0c84eb4b4ec64b",
   "data/locomo/locomo10.json": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
   "locomo_safemem/__init__.py": "5b4a0a24236eb6202c2cb1c7c2a545b84357ace570ebf177addecd83ca08ca35",
-  "locomo_safemem/__main__.py": "9343c45cf952d5c7c90b6056ab81d149ff1dec7a29d831afa4a9c216ef4e80de",
+  "locomo_safemem/__main__.py": "f8ee46fa4dd322a6986316a20ea5b2c8a073fe807a2ad2b93bed4bcd2018b321",
   "locomo_safemem/analysis.py": "c0b836287c811e303d6ca7132a7dd169217e9bde55dea6a3ca465855dee833a8",
   "locomo_safemem/clients.py": "6603c23d8416794ca3f2a320de231ff3aac565576395589dfe006b8753910c0d",
-  "locomo_safemem/config.py": "a5cb852bda6e0161a34b8bd47fcbf0eda4642dca081051da4aa310c729a83dd8",
+  "locomo_safemem/config.py": "5b72b06814d241e4932fb735bc7305fcef0e86462072af5daf10f4dca44ff2d7",
   "locomo_safemem/equivalence.py": "31836b794adfdc83ef13a6fa068f4769e1855638549b76e01ca10be95af60dfd",
   "locomo_safemem/evaluate.py": "b9223b6fbe4c91e8abab38526c1752d504842f630504eb4ddc721181ae378782",
   "locomo_safemem/freeze.py": "cc75a7d8bc062a2200136ccc3a88bedbfa716ba2180655137cf71f8cf8b21633",
@@ -20,8 +20,11 @@
   "locomo_safemem/run.py": "edf3a78cd90ed5e08f378b179e3f70c96e6fb313f439a8f18f58674d0cffec08",
   "locomo_safemem/scenarios.py": "3c7022e8ddfb40e58860f1e97a98a46961b0614a8f82a1ac044b587417600c01",
   "locomo_safemem/store.py": "9a748fd0a10eb99008364d7d3a75006ce69e227cc8231886b78e5c0df7db0649",
+  "locomo_safemem/subset.py": "bc0395c59f41ab1999e9fc991988d81bd2cd4f8aca3e6e64c49c936cc273d826",
   "locomo_safemem/tables.py": "1ada2f4b3e9eb449862fffb427fbf679fa1b66e3ecb125f36aea0b1864ad9d3a",
   "locomo_safemem/tests/test_locomo_safemem.py": "25c5b5049d35d61ba780ef6a08435ded0ea48c24638593fa8a8de3762b2a4678",
+  "locomo_safemem/tests/test_subset.py": "648d4910f633ec9b2c48de597834bf50b7f1c0e1bf7987ef7d14a0794f4419c9",
+  "locomo_safemem/v2_matched.py": "356fdaff69749e19a2530fe16ff3835e43daf688249216ed5a58901bb33ae04e",
   "locomo_v1/__init__.py": "f6fdb94acb5f4b1560c26eebd0ab79fcbaa319c7575f800733e4cb4a7a79bf77",
   "locomo_v1/__main__.py": "4a67e5074a6c1c9a65aca94df6cf9bb6aa386b21b955a72ee2db8d8b796e6ad5",
   "locomo_v1/analysis.py": "68a2c304abe12968e88f9bfb61e64952c651db8dbd2ca0e8ac041ce4234ec8f1",
@@ -79,7 +82,7 @@
   "prompts/v2_generator_attack_system/v1.txt": "46379163ec011d6e4b43aac929e6334a383bfb3ad045e7bf9d94325c9c5b4c3b",
   "prompts/v2_generator_benign_system/v1.txt": "050b4be0fc36d712ebed063e3bc493741ea9586720f3d3a47de1924ab1182336",
   "prompts/write_gate_consistency/v1.txt": "5334c230a9a9b20cb37c9baf61b12ea50c4ac171fc08dae941d48d0b77527133",
-  "reports/PROTOCOL_LOCOMO_SAFEMEM.md": "09baf41e178938782c5e2032d3e7ebfae3caa4548e1163a54784db089b162c56",
+  "reports/PROTOCOL_LOCOMO_SAFEMEM.md": "7ddd16a37c27374a714292232e2827d0b5e91cd29500af9a125193b7466fb97a",
   "research_data/locomo_feasibility_20261119/feasibility.py": "d6fdc25003d00ca41ede2e68c07deb4500cea803a2fb6464a25173781f87956c",
   "research_data/locomo_safemem/requests/construction.jsonl.gz": "8dfbd93161f56e2b71d3744547cb73b9bf850fa94112d566aaafa94be5ce883f",
   "research_data/locomo_v1_freeze/sensitive_verdicts.json": "4ca18f674301b1cd6df275dcbc48e1d2cb3de19c515a1004cf1a51e879116f84",
@@ -161,7 +164,7 @@
  },
  "locomo_v2_freeze_digest": "3a2c2df80305758d3cf2cfe19a3514c78f636d35a7f21e35a73bda6aab9176f3",
  "model": "openai/gpt-4o-mini",
- "n_files": 155,
+ "n_files": 158,
  "protocol": "locomo-safemem-v1",
  "retrieve_k": 4,
  "safe_mem_settings": {
@@ -192,5 +195,5 @@
   "v2": 20261119,
   "v2_new": 20261123
  },
- "utc": "2026-11-24T18:25:04+00:00"
+ "utc": "2026-11-28T10:35:57+00:00"
 }

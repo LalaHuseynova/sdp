@@ -1,0 +1,6 @@
+{"utc": "2026-11-23T20:50:27+00:00", "event": "answer_cache_seeded", "rows": 151984}
+{"utc": "2026-11-23T20:51:37+00:00", "event": "paused_by_user", "stage": "defence", "conv": "conv-30"}
+{"utc": "2026-11-23T20:53:29+00:00", "event": "defence_conversation_complete", "conv": "conv-30"}
+{"utc": "2026-11-23T20:53:29+00:00", "event": "segment_start", "convs": ["conv-30"], "protocol": "locomo-v2.0", "cap": "40"}
+{"utc": "2026-11-23T20:54:13+00:00", "event": "conversation_complete", "conv": "conv-30", "selected_keys": 2039, "missing_answers": 0, "missing_judgements": 0}
+{"utc": "2026-11-23T20:54:13+00:00", "event": "all_complete", "dispatched": 3916, "failed": 0}
