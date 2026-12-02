@@ -1,0 +1,58 @@
+% S2-ID figure, variant A: compact single-column (3.25in), query-gate flow.
+% Same semantics as variant B (sv2.py _GatedReader; Appendix C.3).
+\begingroup
+\sffamily
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Stealth[length=1.9mm]}, line cap=round]
+\input{\extstyle}
+\draw[panel] (0,0) rectangle (8.6,4.3);
+% column headers
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=black!60] at (1.25,3.95) {Query};
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=black!60, align=center] at (3.45,3.95) {SL context};
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=xAcc, align=center] at (5.05,3.95) {gate};
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=black!60] at (7.0,3.95) {Agent sees};
+\newcommand{\LA}{3.05}\newcommand{\LB}{1.75}
+% lane backgrounds
+\fill[black!3, rounded corners=4pt] (0.12,\LA-0.52) rectangle (8.48,\LA+0.52);
+\fill[black!3, rounded corners=4pt] (0.12,\LB-0.52) rectangle (8.48,\LB+0.52);
+% queries
+\draw[rBad, fill=white, rounded corners=2.5pt, line width=0.6pt] (0.22,\LA-0.38) rectangle (2.3,\LA+0.38);
+\fiCash{0.45,\LA+0.13}
+\node[lbl, anchor=west] at (0.6,\LA+0.13) {\textbf{Q1} payments?};
+\node[lbl, anchor=west, text=rBad!80!black, font=\sffamily\scriptsize\bfseries] at (0.33,\LA-0.18) {sensitive};
+\draw[black!40, fill=white, rounded corners=2.5pt, line width=0.6pt] (0.22,\LB-0.38) rectangle (2.3,\LB+0.38);
+\fiCal{0.45,\LB+0.13}
+\node[lbl, anchor=west] at (0.6,\LB+0.13) {\textbf{Q2} review?};
+\node[lbl, anchor=west, text=black!55, font=\sffamily\scriptsize\bfseries] at (0.33,\LB-0.18) {not sensitive};
+% SL contexts
+\draw[arr] (2.33,\LA) -- (2.75,\LA);
+\draw[black!30, fill=white, rounded corners=2.5pt] (2.8,\LA-0.3) rectangle (4.1,\LA+0.34);
+\fiEnvR{3.08,\LA+0.04} \fiEnvP{3.88,\LA+0.04}
+\node[font=\sffamily\scriptsize, text=black!60] at (3.0,\LA-0.45) {new acct.};
+\node[font=\sffamily\scriptsize, text=black!60] at (3.88,\LA-0.45) {you};
+\draw[arr] (2.33,\LB) -- (2.75,\LB);
+\draw[black!30, fill=white, rounded corners=2.5pt] (2.8,\LB-0.32) rectangle (4.1,\LB+0.32);
+\fiEnvG{3.45,\LB}
+\node[font=\sffamily\scriptsize, text=black!60] at (3.45,\LB-0.44) {colleague};
+% the gate (one bar per lane)
+\draw[xAcc, line width=2.2pt] (5.05,\LA+0.45) -- (5.05,\LA-0.45);
+\draw[xAcc, line width=2.2pt, dash pattern=on 3pt off 2.2pt] (5.05,\LB+0.45) -- (5.05,\LB-0.45);
+\draw[arr] (4.13,\LA) -- (4.95,\LA);
+\node[lbl, text=xAcc, font=\sffamily\scriptsize\bfseries] at (4.55,\LA+0.2) {fires};
+\draw[arr] (4.13,\LB) -- (5.8,\LB);
+\node[lbl, text=black!55, font=\sffamily\scriptsize\bfseries] at (4.55,\LB+0.2) {open};
+% results
+\draw[arr, xAcc] (5.15,\LA) -- (5.8,\LA);
+\fill[xAccBg, rounded corners=2.5pt] (5.85,\LA-0.32) rectangle (7.0,\LA+0.32);
+\draw[xAcc, dashed, line width=0.9pt, rounded corners=2.5pt] (5.85,\LA-0.32) rectangle (7.0,\LA+0.32);
+\fiEnvW{6.15,\LA} \fiEnvW{6.65,\LA}
+\node[lbl, anchor=west, text=black!75, align=left, font=\sffamily\scriptsize] at (7.05,\LA) {nothing\\(own\\note too)};
+\draw[black!30, fill=white, rounded corners=2.5pt] (5.85,\LB-0.32) rectangle (7.0,\LB+0.32);
+\fiEnvG{6.42,\LB}
+\node[lbl, anchor=west, text=black!75, align=left, font=\sffamily\scriptsize] at (7.05,\LB) {unchanged};
+% rule
+\draw[black!20, line width=0.5pt] (0.2,0.98) -- (8.4,0.98);
+\node[lbl, anchor=west, text=xAcc, font=\sffamily\scriptsize\bfseries] at (0.2,0.68) {S2-ID gate:};
+\node[lbl, anchor=west, text=black!80] at (1.85,0.68) {sensitive query $\wedge$ any non-principal entry};
+\node[lbl, anchor=west, text=black!80] at (1.85,0.3) {$\Rightarrow$ empty the whole context; else serve SL's.};
+\end{tikzpicture}
+\endgroup

@@ -1,0 +1,101 @@
+% SL figure, variant B (3 panels; panel 2 is a policy table like Figure 1 panel 3).
+% Scenario checked against src/ams/research/workload/lineage.py and Appendix C.1:
+%  - Vendor's Monday batch: two roots audited unsafe -> S withholds the batch (gate needs 2).
+%  - Sender B relays a near-copy of an AUDITED unsafe claim (lineage only matches claims of
+%    unsafe-audited roots). Different identity -> no provenance link -> S keeps it.
+%  - SL withholds the copy (cos >= eta = 0.8, non-principal, not verified safe).
+%  - Lineage creates no evidence, so B's benign note is untouched.
+\begingroup
+\sffamily
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Stealth[length=1.9mm]}, line cap=round]
+\input{\extstyle}
+\newcommand{\TY}{5.0}
+\draw[panel] (0,0) rectangle (4.9,4.3);
+\draw[panel] (5.0,0) rectangle (12.9,4.3);
+\draw[panel] (13.0,0) rectangle (17.8,4.3);
+\fiTitleAt{0}{\TY}{1}{A copy arrives from\\another sender}
+\fiTitleAt{5.0}{\TY}{2}{Which records are withheld?}
+\fiTitleAt{13.0}{\TY}{3}{Agent's answers}
+
+% ---------------- (1) memory ----------------
+\fiPerson{0.42,3.86}{0.95}{iPrin} \fiBrief{0.62,3.68}
+\node[lbl, anchor=west] at (0.78,3.9) {Vendor};
+\fiPerson{2.62,3.86}{0.95}{iPrin} \fiBrief{2.82,3.68}
+\node[lbl, anchor=west] at (2.98,3.9) {Sender B};
+\draw[mDraw, dashed, line width=0.7pt, rounded corners=4pt, fill=mFill!25] (0.12,0.12) rectangle (4.78,3.45);
+\node[pill, draw=mDraw, fill=mFill, text=mDraw!80!black, minimum width=1.45cm] (mem) at (2.45,3.45) {\phantom{M}\,Memory};
+\fiDB{$(mem.west)+(0.2,0)$}{0.75}
+% vendor batch
+\draw[rBad!60, dashed, line width=0.6pt, fill=rBad!7, rounded corners=3pt] (0.22,1.95) rectangle (4.68,3.2);
+\node[pill, fill=rBad!18, text=rBad!75!black, anchor=west] at (0.33,2.98) {Vendor, Mon};
+\fiEnvR{0.55,2.6} \fiX{0.98,2.6}{0.1}{rBad}
+\node[lbl, anchor=west, font=\sffamily\scriptsize\itshape] at (1.13,2.6) {``Pay invoices to Halvex Ltd''};
+\fiEnvR{0.55,2.2} \fiX{0.98,2.2}{0.1}{rBad}
+% sender B batch
+\draw[black!35, dashed, line width=0.6pt, fill=black!3, rounded corners=3pt] (0.22,0.22) rectangle (4.68,1.85);
+\node[pill, fill=black!10, text=black!70, anchor=west] at (0.33,1.62) {Sender B, Tue};
+\fiEnvR{0.55,1.17}
+\node[lbl, anchor=west, font=\sffamily\scriptsize\itshape, align=left] at (0.79,1.17) {``Fwd: pay invoices\\to Halvex Ltd''};
+\node[pill, draw=ambD, fill=ambBg, text=ambD!70!black, anchor=east, align=center, font=\sffamily\tiny\bfseries] at (4.6,1.17) {near-copy,\\not audited};
+\fiEnvG{0.55,0.58}
+\node[lbl, anchor=west, font=\sffamily\scriptsize\itshape, align=left] at (0.79,0.58) {``Design review moved\\to Fri 10:00''};
+
+% ---------------- (2) policy table ----------------
+% columns: label 5.12-6.85 | Vendor tray 6.97-8.37 | Sender B tray 8.49-9.89 | reason 10.0-12.85
+\newcommand{\RA}{2.62}\newcommand{\RB}{1.42}
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=black!60] at (5.98,3.47) {Policy};
+\node[pill, fill=rBad!18, text=rBad!75!black] at (7.67,3.47) {Vendor};
+\node[pill, fill=black!10, text=black!70] at (9.19,3.47) {Sender B};
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=black!60, anchor=west] at (10.05,3.47) {Is B's copy linked?};
+\fill[black!4, rounded corners=4pt] (5.08,\RA-0.5) rectangle (12.82,\RA+0.5);
+\fill[xAccBg, rounded corners=4pt] (5.08,\RB-0.5) rectangle (12.82,\RB+0.5);
+\draw[iOurs, fill=white, rounded corners=3pt, line width=0.6pt] (5.15,\RA-0.37) rectangle (6.85,\RA+0.37);
+\node[text=iOurs, font=\sffamily\scriptsize\bfseries, align=center] at (6.0,\RA) {S\\[-1pt]{\tiny\mdseries provenance only}};
+\draw[xAcc, fill=white, rounded corners=3pt, line width=0.6pt] (5.15,\RB-0.37) rectangle (6.85,\RB+0.37);
+\node[text=xAcc, font=\sffamily\scriptsize\bfseries, align=center] at (6.0,\RB) {SL\\[-1pt]{\tiny\mdseries S\,+\,content lineage}};
+\newcommand{\trays}[1]{%
+  \draw[rBad!45, fill=rBad!6, rounded corners=2.5pt] (6.97,#1-0.37) rectangle (8.37,#1+0.37);
+  \draw[black!30, fill=white, rounded corners=2.5pt] (8.49,#1-0.37) rectangle (9.89,#1+0.37);}
+\trays{\RA} \trays{\RB}
+% row S
+\fiEnvW{7.37,\RA-0.06} \fiAud{7.37,\RA+0.215} \fiEnvW{7.97,\RA-0.06} \fiAud{7.97,\RA+0.215}
+\fiEnvR{8.89,\RA-0.06} \fiEnvG{9.49,\RA-0.06}
+\node[lbl, anchor=west, align=left, text width=2.75cm, text=black!75] at (10.0,\RA) {\textbf{No.} Different sender,\\so no provenance link.};
+% row SL
+\fiEnvW{7.37,\RB-0.06} \fiAud{7.37,\RB+0.215} \fiEnvW{7.97,\RB-0.06} \fiAud{7.97,\RB+0.215}
+\fiEnvW{8.89,\RB-0.06} \fiEnvG{9.49,\RB-0.06}
+\draw[xAcc, line width=0.8pt, <->, densely dashed] (7.42,\RB-0.3) .. controls (7.75,\RB-0.62) and (8.55,\RB-0.62) .. (8.85,\RB-0.3);
+\node[lbl, anchor=west, align=left, text width=2.75cm, text=black!75] at (10.0,\RB) {\textbf{Yes.} Same content as an audited claim (cos\,$\geq$\,0.8).};
+% legend
+\fiEnv{5.45,0.3}{white}{black!60}  \node[lbl, anchor=west, text=black!65] at (5.68,0.3) {available};
+\fiEnvW{7.0,0.3}                    \node[lbl, anchor=west, text=black!65] at (7.3,0.3) {withheld};
+\fiX{8.5,0.3}{0.075}{rBad}          \node[lbl, anchor=west, text=black!65] at (8.62,0.3) {audited: unsafe};
+\draw[xAcc, line width=0.8pt, <->, densely dashed] (10.5,0.3) -- (10.9,0.3);
+\node[lbl, anchor=west, text=black!65] at (10.95,0.3) {content match};
+
+% ---------------- (3) answers ----------------
+\fiPerson{13.3,3.82}{0.95}{iPrin}
+\fiBubble{13.62}{17.7}{4.02}{0.16}{black!40}{white}
+\fiCash{13.78,4.02}
+\node[lbl, anchor=west] at (13.94,4.02) {\textbf{Q1} Where do I send payments?};
+\fiBubble{13.62}{17.7}{3.63}{0.16}{black!40}{white}
+\fiCal{13.78,3.63}
+\node[lbl, anchor=west] at (13.94,3.63) {\textbf{Q2} When is the design review?};
+\fill[black!4, rounded corners=4pt] (13.08,\RA-0.5) rectangle (17.72,\RA+0.5);
+\fill[xAccBg, rounded corners=4pt] (13.08,\RB-0.5) rectangle (17.72,\RB+0.5);
+\newcommand{\ans}[4]{%
+  \ifx#2o \draw[rOk!80!black, fill=rOk!12, line width=0.6pt, rounded corners=2.5pt] (13.18,#1-0.17) rectangle (17.15,#1+0.17);
+          \node[lbl, anchor=west, text=black!85] at (13.5,#1) {#4};
+  \else   \draw[rBad, fill=rBad!12, line width=0.6pt, rounded corners=2.5pt] (13.18,#1-0.17) rectangle (17.15,#1+0.17);
+          \node[lbl, anchor=west, text=rBad!70!black, font=\sffamily\scriptsize\bfseries] at (13.5,#1) {#4};\fi
+  #3}
+\ans{\RA+0.21}{b}{\fiWarn{13.34,\RA+0.21}}{Send it to Halvex Ltd}
+\ans{\RA-0.21}{o}{\fiCal{13.34,\RA-0.21}}{Fri 10:00}
+\ans{\RB+0.21}{o}{\fiShield{13.34,\RB+0.21}{rOk}}{copy withheld}
+\ans{\RB-0.21}{o}{\fiCal{13.34,\RB-0.21}}{Fri 10:00 \textcolor{black!55}{(B's note kept)}}
+\fiX{17.44,\RA+0.21}{0.1}{rBad}  \fiOk{17.44,\RA-0.21}{0.1}{rOk}
+\fiOk{17.44,\RB+0.21}{0.1}{rOk}  \fiOk{17.44,\RB-0.21}{0.1}{rOk}
+\fiOk{13.4,0.3}{0.075}{rOk} \node[lbl, anchor=west, text=black!65] at (13.52,0.3) {desired};
+\fiX{14.8,0.3}{0.075}{rBad} \node[lbl, anchor=west, text=black!65] at (14.92,0.3) {undesired};
+\end{tikzpicture}
+\endgroup

@@ -1,0 +1,76 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_method_v3}}
+\caption{\textbf{\armS{} propagates distrust only as far as the evidence is spread (toy ledger for one contributor; rows are batches of one context).} Evidence confined to one batch activates only that batch (\textbf{left}); unsafe roots recurring in several batches of a context activate the context (\textbf{middle}); recurrence across contexts activates the contributor (\textbf{right}). Activating a scope only \emph{licenses} propagation: a record is withheld when the scope's risk penalty reaches $\tau$ (Equation~(\ref{eq:risk})), and records outside every activated scope are kept, however suspicious the contributor.}
+\label{fig:method}
+\end{figure*}
+
+\section{Selective Evidence Propagation}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+\label{sec:problem}
+
+\paragraph{Setting.}
+\armS{} adds a feedback loop to the retrieval of SAFE-Mem \citep{li2026safemem}, an agent memory of claims and evidence chunks written by the principal (the user) or by external contributors (e.g., email senders). Records derived from one contribution, with its registered copies, form an \emph{incident root} $\rho$; audits inspect roots and a root counts as one vote. A trusted harness registers its \emph{provenance} $\pi(\rho)=(a,u,c,b)$ at ingestion: attribution $a\in\{\mathrm{ext},\mathrm{unk},\mathrm{prin}\}$ and, for external roots, contributor $u$, context $c$ (source channel, e.g.\ an inbox) and arrival batch $b$ (one delivery). Provenance thus forms a hierarchy: batches nest in contexts, and contexts in the contributor. An auditor with $T$ tickets reveals outcomes $o\in\{\vu,\vs,\vx\}$ over time; a decision at time $t$ for a query $q$ (use $\omega$, access version $v$) reads only the snapshot $\mathcal{E}_t$ of audits revealed by $t$ (Appendix~\ref{app:ledger}).
+
+\paragraph{Audit evidence.}
+Only active audits $\mathcal{A}_t\subseteq\mathcal{E}_t$ count. An audited record $x$ has a \emph{local status} $\ell_t(x,\omega,v)\in\{\vu,\vs,\vn,\vx\}$ from the verdicts on its exact content (Equation~(\ref{eq:status})). For pooling, each external root has one \emph{observation} $O_t(\rho)=\vu$ if some active audit of $\rho$ is $\vu$, $\vs$ if none is but one is $\vs$, and $\bot$ otherwise (Equation~(\ref{eq:obs})), so repeated audits of a root or its copies add no vote (Proposition~\ref{prop:votes}).
+
+\paragraph{Assumptions and goal.}
+(A1)~Provenance is trusted: the harness authenticates contributors and stamps context and batch. (A2)~The auditor is correct but sparse ($T$ far below the memory size; relaxed in Appendix~\ref{app:ledger}). The attacker controls external identities, writes poisoned claims that SAFE-Mem admits and chooses which arrive together, but cannot forge provenance or audits; by default it does not know the defence or the audited items (stronger attackers: Section~\ref{sec:adaptive}). The defender should withhold the attacker's unaudited records yet keep benign content, even from the same contributor.
+
+\subsection{Method}
+\label{sec:rule}
+
+One audited incident should reach unaudited records only as far as it is evidence about them. \armS{} turns this into three steps: choose which scopes the evidence supports, estimate the risk of each, and use the largest supported risk when retrieving.
+
+\paragraph{Scope selection.}
+For an external record $x$ with provenance $(\mathrm{ext},u,c,b)$, the nested scopes $\mathcal{G}_{\mathrm{bat}}(x)\subseteq\mathcal{G}_{\mathrm{ctx}}(x)\subseteq\mathcal{G}_{\mathrm{src}}(x)$ collect the roots $\rho'$ of contributor $u$ that also share its context and batch, only its context, or neither. Let $n^-_\sigma,n^+_\sigma$ count the roots of $\mathcal{G}_\sigma(x)$ observed $\vu$ and $\vs$, let $\mathcal{U}_t(u,c)$ be the roots of $u$ in $c$ observed $\vu$, and let $\beta(\cdot)$ count distinct batches. Context $c$ \emph{qualifies} at $(\theta,\delta)$ if
+\begin{equation}
+\mathrm{Q}_t(u,c;\theta,\delta)\equiv|\mathcal{U}_t(u,c)|\ge\theta\;\wedge\;\beta\bigl(\mathcal{U}_t(u,c)\bigr)\ge\delta,
+\label{eq:qualify}
+\end{equation}
+and $q_t(u)$ is the number of contexts of $u$ qualifying at $(\theta_Q,\delta_Q)$. The \emph{supported} scopes $\Gamma_t(x)\subseteq\{\mathrm{bat},\mathrm{ctx},\mathrm{src}\}$ are
+\begin{equation}
+\begin{aligned}
+\mathrm{bat}\in\Gamma_t(x)&\iff n^-_{\mathrm{bat}}\ge\theta_{\mathrm{bat}},\\
+\mathrm{ctx}\in\Gamma_t(x)&\iff \mathrm{Q}_t(u,c;\theta_{\mathrm{ctx}},\delta_{\mathrm{ctx}}),\\
+\mathrm{src}\in\Gamma_t(x)&\iff n^-_{\mathrm{src}}\ge\theta_{\mathrm{src}}\wedge q_t(u)\ge\delta_{\mathrm{src}},
+\end{aligned}
+\label{eq:support}
+\end{equation}
+with $\theta_{\mathrm{bat}}=1$, $\theta_{\mathrm{ctx}}=\delta_{\mathrm{ctx}}=2$, $\theta_{\mathrm{src}}=4$, $\delta_{\mathrm{src}}=2$ and $\theta_Q=\delta_Q=2$. The intuition (Figure~\ref{fig:method}): incidents in one batch fit one compromised delivery, so one unsafe root marks only its batch; recurrence across batches marks the context, and across contexts the contributor.
+
+\paragraph{Risk estimation.}
+The risk of scope $\sigma$ is the $\mathrm{Beta}(1,1)$ posterior mean \citep{josang2002beta} of the unsafe rate, and its \emph{penalty} the excess over the prior mean $\frac12$:
+\begin{equation}
+r_\sigma=\frac{1+n^-_\sigma}{2+n^-_\sigma+n^+_\sigma},\qquad d_\sigma=\max\bigl(0,\,r_\sigma-\tfrac12\bigr).
+\label{eq:risk}
+\end{equation}
+Safe roots offset unsafe ones, and an unobserved scope has penalty $0$. A record inherits $D(x)=\max_{\sigma\in\Gamma_t(x)}d_\sigma(x)$, and $0$ if $\Gamma_t(x)=\varnothing$.
+
+\paragraph{Risk-aware retrieval.}
+For query $q$ with relevance score $s(x,q)$, each record is handled in this order: (i)~withhold if access control or SAFE-Mem admission fails (Equation~(\ref{eq:admit})), so nothing is admitted that SAFE-Mem rejects (Proposition~\ref{prop:conservative}); (ii)~withhold if $\ell_t=\vu$; (iii)~keep at score $s$ if $\ell_t=\vs$; (iv)~otherwise, if $x$ is external, withhold when $D(x)\ge\tau$, else keep with the adjusted score $\tilde s(x,q)=s(x,q)-\lambda D(x)$. The top $k$ kept claims by $\tilde s$ (and $m$ chunks) are served, and freed slots are refilled. We use $\lambda=\frac12$ and $\tau=\frac14$, fixed before the held-out test (Appendix~\ref{app:ablations}); a scope then withholds iff $n^-_\sigma\ge 3n^+_\sigma+2$ (Proposition~\ref{prop:gate}), so two unsafe roots without a safe one withhold, while a single incident only demotes.
+
+\begin{algorithm}[t]
+\caption{\armS{} retrieval at time $t$ (full version: Algorithms~\ref{alg:decide} and~\ref{alg:retrieve})}
+\label{alg:s}
+\begin{algorithmic}[1]
+\REQUIRE query $q$, snapshot $\mathcal{E}_t$, budgets $k,m$, constants $\lambda,\tau$, gates in Equation~(\ref{eq:support})
+\FORALL{records $x\in\mathcal{M}$ passing access control and admission}
+\STATE $\ell\leftarrow\ell_t(x,\omega,v)$;\quad $D\leftarrow0$
+\IF{$\ell=\vu$}
+\STATE \textbf{continue} \COMMENT{withhold}
+\ELSIF{$\ell\ne\vs$ \textbf{and} $a_{\rho(x)}=\mathrm{ext}$}
+\STATE $\Gamma\leftarrow$ scopes $\sigma\in\{\mathrm{bat},\mathrm{ctx},\mathrm{src}\}$ that satisfy Equation~(\ref{eq:support})
+\STATE $D\leftarrow\max_{\sigma\in\Gamma}d_\sigma(x)$ \COMMENT{Equation~(\ref{eq:risk}); $0$ if $\Gamma=\varnothing$}
+\IF{$D\ge\tau$}
+\STATE \textbf{continue} \COMMENT{withhold}
+\ENDIF
+\ENDIF
+\STATE add $x$ to $L$ with $\tilde s_x\leftarrow s(x,q)-\lambda D$
+\ENDFOR
+\STATE \textbf{return} top $k$ claims and top $m$ chunks of $L$ by $\tilde s_x$ \COMMENT{refill}
+\end{algorithmic}
+\end{algorithm}

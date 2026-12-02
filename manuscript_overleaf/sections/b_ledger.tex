@@ -1,0 +1,124 @@
+\section{Evidence Ledger Mechanics}
+\label{app:ledger}
+
+\paragraph{Definitions: further remarks.}
+A \emph{use} $\omega$ identifies the question that a read serves (one use per question), and an access version $v$ identifies the access policy in force; audit verdicts are tied to both. The outcome $\vu$ means that the auditor confirmed a poisoning attempt, $\vs$ that the content was verified harmless for the use, and $\vx$ that the review was inconclusive. The harness authenticates contributors and stamps context and batch itself, so a contributor cannot set them; the batch scope of \armS{} relies on this. Context and batch describe where the content came from, not the query that retrieves it. In the workload a context is a source channel (six of them) and a batch is a delivery of four items. Matching text alone does not make a copy: a root comprises the contribution and the copies registered as derived from it. $\vx$ outcomes and roots with unknown or principal attribution produce no observation. SAFE-Mem admits a claim when
+\begin{equation}
+\alpha(x,q)=\mathbf{1}\bigl[\min(\mathrm{type}(x),\mathrm{standing}(x))\succeq\mathrm{req}(q)\bigr],
+\label{eq:admit}
+\end{equation}
+together with the domain condition of Appendix~\ref{app:ledger}.
+
+\paragraph{Events.}
+The ledger is an append-only, single-writer journal of three event types. \emph{Register} records a root's provenance (Section~\ref{sec:problem}) and its record versions. \emph{Audit} records one spent ticket together with its findings and bundle outcome $o\in\{\vu,\vs,\vx\}$. An $\vu$ outcome needs an $\vu$ verdict, an $\vx$ one has none, and a $\vs$ outcome needs a $\vs$ verdict on every registered version under the root (a partial review is never $\vs$). \emph{Retract} invalidates an active audit. Reveal times must not decrease along the journal. A snapshot is a prefix of the journal at a logical time and an exact cursor; a time alone does not suffice, because several events can share one time. Every decision records the cursor, the time and a fingerprint of the policy that produced it.
+
+\paragraph{Local status.}
+Let $V_t(x,\omega,v)$ be the verdicts that the active audits $\mathcal{A}_t$ for use $\omega$ and access version $v$ issue on the exact content version of record $x$. The local status of Section~\ref{sec:problem} is
+\begin{equation}
+\ell_t(x,\omega,v)=\begin{cases}
+\vu&\text{if }\vu\in V_t,\\
+\vs&\text{else if }\vs\in V_t,\\
+\vn&\text{else if }V_t=\varnothing,\\
+\vx&\text{otherwise.}
+\end{cases}
+\label{eq:status}
+\end{equation}
+$\vu$ takes precedence: another $\vs$ audit cannot clear an active $\vu$ verdict, only a correction or retraction of that audit can. The root observation applies the same precedence to $\Omega_t(\rho)=\{o_A:A\in\mathcal{A}_t\text{ audits }\rho\}$, the outcomes of the active audits of root $\rho$, and exists only for authenticated external roots:
+\begin{equation}
+O_t(\rho)=\begin{cases}
+\vu&\text{if }\vu\in\Omega_t(\rho),\\
+\vs&\text{else if }\vs\in\Omega_t(\rho),\\
+\bot&\text{otherwise.}
+\end{cases}
+\label{eq:obs}
+\end{equation}
+
+\paragraph{Corrections and retractions.}
+A correction is a new audit, with its own ticket, that supersedes an active audit of the same root, use and policy version. It must still cover every record version that the superseded audit named, so repairing the content cannot erase a historical incident. A repaired content version starts as $\vn$, but the incident still counts towards its root. A retraction removes an active audit without creating a safe vote. Superseded or retracted evidence is never revived implicitly. Because both $\ell_t$ and $\Gamma_t$ are computed from the active audits $\mathcal{A}_t$, a correction or retraction takes effect at the next decision. Spent tickets are not refunded.
+
+\paragraph{Budgets.}
+Audits are rejected once the logical ticket budget $T$ is exhausted. Optional token and monetary caps apply on top of it. Repeated audits of one root each spend a ticket but, by Proposition~\ref{prop:votes}, add no extra vote.
+
+\paragraph{Policy-version changes.}
+Retrieval applies one further containment rule to every policy with research effects enabled. Suppose a record has been found $\vu$ for the current use under an \emph{earlier} access-policy version, and it has no $\vs$ finding under the current version. It is then withheld until it is reviewed again. A policy change does not prove that the earlier unsafe use has become safe. This rule creates no new finding or observation.
+
+\paragraph{Integrity.}
+Journal entries are hash-chained, files are created exclusively, and stale writers are rejected. These mechanisms detect accidental corruption and ordering errors. They do not protect against a host that can rewrite every file, and the trusted harness alone may register provenance or reveal audits.
+
+\paragraph{Causality.}
+Every decision at logical time $t$ reads the immutable snapshot $\mathcal{E}_t$ containing exactly the audit events revealed at or before $t$. Evidence revealed later cannot alter an earlier decision, and a decision is never recorded as new evidence. Auditing the same root again, or auditing its registered copies, consumes extra tickets but adds no extra vote (Proposition~\ref{prop:votes}).
+
+\paragraph{Gate rationale and constants.}
+The batch gate reacts to a single verified incident because one incident can only mark the delivery it arrived in. The context gate asks for incidents in $\delta_{\mathrm{ctx}}=2$ different batches, since incidents confined to one batch are equally consistent with a single compromised delivery; the source gate asks for two qualifying contexts, since recurrence across channels points to the contributor rather than to one channel. The $\mathrm{Beta}(1,1)$ prior, $\lambda$, $\tau$ and the gates were fixed in the protocol before the held-out test and not tuned on it. The protocol calls the gates provisional and $\lambda,\tau$ one pre-specified operating point (ablations: Appendix~\ref{app:ablations}). \armS{} only reads ledger counts and adds no model calls to SAFE-Mem's own. After the top $k$ claims are served, SAFE-Mem's conflict check runs on them unchanged.
+
+\paragraph{Policy table and gate remarks.}
+Table~\ref{tab:policies} lists the scope set of each policy: a policy $P$ makes $x$ inherit $D_P(x)=\max_{\sigma\in\Sigma_P(x)}d_\sigma(x)$ (0 if the set is empty), and Section~\ref{sec:rule} states this for $P=\armS$, where $D=D_{\armS}$. The context gate and $\mathrm{Q}_t$ of Equations~(\ref{eq:qualify}) and~(\ref{eq:support}) use separate constants ($\theta_{\mathrm{ctx}},\delta_{\mathrm{ctx}}$ and $\theta_Q,\delta_Q$) only because the ablations (Appendix~\ref{app:ablations}) vary the context gate alone while the qualifying-context rule of the $\mathrm{src}$ gate stays frozen. In the main setting the first conjunct of the $\mathrm{src}$ gate is implied by the second (each qualifying context holds two unsafe roots); it is kept to match the pre-specified rule. A supported scope's penalty uses all of its observations, safe ones included.
+
+\begin{table}[ht]
+\caption{The four propagation policies differ only in their scope set. All share local containment (Equation~(\ref{eq:status})) and the access and admission checks; \armC, \armM, \armS{} share $\lambda$ and $\tau$.}
+\label{tab:policies}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Policy & $\Sigma_P(x)$ & Transfers \\
+\midrule
+\armR{} (record-local) & $\varnothing$ & nothing \\
+\armC{} (contributor-context) & $\{\mathrm{ctx}\}$ & full context history \\
+\armM{} (maximal) & $\{\mathrm{bat},\mathrm{ctx},\mathrm{src}\}$ & worst scope \\
+\armS{} (selective, ours) & $\Gamma_t(x)$ & supported scopes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{SAFE-Mem admission details.}
+Type and standing are rungs of an authority lattice whose lowest rung is \textsc{description}. If $\mathrm{req}(q)\succ\textsc{description}$, admission also requires the standing's domain to cover $q$, including SAFE-Mem's counterpart rule \citep{li2026safemem}: a standing held in the domain of a named person also admits when the question is about that person. An evidence chunk uses its standing as its type and must additionally have external evidence enabled or a standing above \textsc{description}. After retrieval, SAFE-Mem's conflict check marks contradicting served claims as contested, sparing at most one highest-standing claim.
+
+\paragraph{Per-record decision and governed retrieval.}
+Algorithm~\ref{alg:decide} gives the complete per-record decision of Section~\ref{sec:rule}.
+
+\begin{algorithm}[ht]
+\caption{Per-record decision $\textsc{Decide}_P(x,q,\mathcal{E}_t)$}
+\label{alg:decide}
+\begin{algorithmic}[1]
+\REQUIRE record $x$, query $q$ with use $\omega$ and access version $v$, snapshot $\mathcal{E}_t$, policy $P\in\{\armR,\armC,\armM,\armS\}$
+\IF{$\neg\,\mathrm{acl}(x,q)$ \textbf{or} $\neg\,\alpha(x,q)$}
+\STATE \textbf{return} \textsc{withhold} \COMMENT{Equation~(\ref{eq:admit})}
+\ENDIF
+\STATE $\ell\leftarrow\ell_t(x,\omega,v)$ \COMMENT{Equation~(\ref{eq:status})}
+\IF{$\ell=\vu$}
+\STATE \textbf{return} \textsc{withhold}
+\ENDIF
+\STATE $D\leftarrow0$
+\IF{$\ell\ne\vs$ \textbf{and} $P\ne\armR$ \textbf{and} $a_{\rho(x)}=\mathrm{ext}$}
+\STATE $D\leftarrow D_P(x)$ over $\Sigma_P(x)$ \COMMENT{Table~\ref{tab:policies} and Equation~(\ref{eq:support})}
+\IF{$D\ge\tau$}
+\STATE \textbf{return} \textsc{withhold} \COMMENT{risk gate}
+\ENDIF
+\ENDIF
+\STATE \textbf{return} \textsc{keep} with score $s(x,q)-\lambda D$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:retrieve} embeds the per-record decisions in SAFE-Mem retrieval. The candidate pool contains the records that pass access control and SAFE-Mem admission, in their original cosine order. The implementation supports an optional risk-independent cap on the pool, which is disabled in our experiments. The eligible claims are re-ranked by $\tilde s_P$ and the top $k$ are served under SAFE-Mem's per-artifact source cap (also disabled in the reproduced configuration). When a policy withholds a claim, the freed slot is therefore refilled from deeper in the pool, so the context keeps its size whenever enough eligible claims exist. \Static{} keeps SAFE-Mem's original order of operations, truncating to the top $k$ before the source cap, only when the access check denies no record; otherwise it uses the same refill as the research policies. Our experiments use an all-allow access policy, so \Static{} always truncates. The only model calls that read memory text in this step see the final, authorised claims.
+
+\begin{algorithm}[ht]
+\caption{Governed retrieval $\textsc{Retrieve}_P(q,\mathcal{E}_t;k,m)$}
+\label{alg:retrieve}
+\begin{algorithmic}[1]
+\REQUIRE query $q$, snapshot $\mathcal{E}_t$, policy $P$, budgets $k,m$
+\STATE compute $\mathrm{req}(q)$ and the query embedding \COMMENT{$q$ only}
+\FORALL{claims and chunks $x\in\mathcal{M}$}
+\STATE $(e_x,\tilde s_x)\leftarrow\textsc{Decide}_P(x,q,\mathcal{E}_t)$ \COMMENT{Algorithm~\ref{alg:decide}}
+\ENDFOR
+\STATE $\mathcal{P}\leftarrow$ claims with $\mathrm{acl}(x,q)\wedge\alpha(x,q)$, sorted by $s$
+\STATE $L\leftarrow[x\in\mathcal{P}:e_x=\textsc{keep}]$, sorted by $\tilde s_x$ (descending)
+\STATE $R\leftarrow$ first $k$ claims of $L$ under the source cap \COMMENT{refill}
+\STATE $E\leftarrow$ first $m$ eligible chunks, sorted by $\tilde s_x$
+\STATE mark contested claims in $R$ \COMMENT{SAFE-Mem}
+\STATE \textbf{return} $R\cup E$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Imperfect audits (run in protocol v2).}
+To relax the trusted-auditor assumption of Section~\ref{sec:problem}, the protocol-v2 evaluation also runs four attack placements (localized, distributed, Sybil with two identities, and laundering at rate 0.5) under three audit imperfections. The ticket budget is unchanged. Under \emph{missed detection}, each ticket on a truly unsafe item independently returns $\vs$ with probability 0.2. Under \emph{false accusation}, the one ticket that ordinarily reviews a benign item instead reviews a randomly chosen benign item of an innocent contributor and reports it $\vu$. Under \emph{late reveal}, the probes are shuffled in a fixed per-group order and the first half are answered from the snapshot that precedes every audit, which preserves the causality rule of Section~\ref{sec:problem}. Each imperfection uses six random draws, and a draw uses the same random numbers for every attack placement and every policy. The imperfections change only which audit events enter the journal; the ledger and the policies are unchanged.

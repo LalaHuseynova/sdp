@@ -1,0 +1,155 @@
+% ===========================================================================
+% Methodology (Section 3), rewritten 27 Nov 2026 around the algorithm; target:
+% <= 2 pages including figure and pseudocode. Previous version kept as
+% method_before_sec3_v3.tex. No algorithm, definition, assumption or constant
+% changed (cross-checked against src/ams/research/dynamic/{ledger,policies}.py
+% and Appendices A-E). Moved out: arm table and the R/C/M baselines (Appendix B,
+% Table "arms"), proofs (A), ledger events/corrections/budgets (B), exploratory
+% extensions (C). The full Decide_P / Retrieve_P pseudocode stays in Appendix B.
+% ===========================================================================
+
+\section{Selective Evidence Propagation}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/method/fig_method_v3}}
+  \caption{\textbf{\armS{} propagates distrust only as far as the evidence is
+    spread (toy ledger for one contributor; rows are batches of one context).}
+    Evidence confined to one batch activates only that batch
+    (\textbf{left}); unsafe roots recurring in several batches of a context
+    activate the context (\textbf{middle}); recurrence across contexts
+    activates the contributor (\textbf{right}). Activating a scope only
+    \emph{licenses} propagation: a record is withheld when the scope's risk
+    penalty reaches $\tau$ (\cref{eq:risk}), and records outside every
+    activated scope are kept, however suspicious the contributor.}
+  \label{fig:method}
+\end{figure*}
+
+\subsection{Problem Formulation}
+\label{sec:method-setting}
+
+\paragraph{Setting.}
+\armS{} adds a feedback loop to the retrieval of SAFE-Mem
+\citep{li2026safemem}, an agent memory of claims and evidence chunks written
+by the principal (the user) or by external contributors (e.g., email senders).
+Records derived from one contribution, with its registered copies, form an
+\emph{incident root} $\rootof$; audits inspect roots and a root counts as
+one vote. A trusted harness registers its \emph{provenance}
+$\prov(\rootof) = (\attr, u, c, b)$ at ingestion: attribution
+$\attr \in \{\ext, \unk, \prin\}$ and, for external roots, contributor $u$,
+context $c$ (source channel, e.g.\ an inbox) and arrival batch $b$ (one
+delivery). Provenance thus forms a hierarchy: batches nest in contexts, and
+contexts in the contributor. An auditor with $T$ tickets reveals outcomes
+$o \in \{\unsafe, \safe, \unres\}$ over time; a decision at time $t$ for a
+query $q$ (use $\useq$, access version $\pver$) reads only the snapshot $\Ev_t$
+of audits revealed by $t$ (\cref{app:ledger}).
+
+\paragraph{Audit evidence.}
+Only active audits $\Act_t \subseteq \Ev_t$ count. An audited record $x$ has a
+\emph{local status} $\loc_t(x, \useq, \pver) \in \{\unsafe, \safe, \unrev,
+\unres\}$ from the verdicts on its exact content (\cref{eq:local-status}). For
+pooling, each external root has one \emph{observation}
+$\obs_t(\rootof) = \unsafe$ if some active audit of $\rootof$ is \unsafe,
+$\safe$ if none is but one is \safe, and $\bot$ otherwise
+(\cref{eq:root-observation}), so repeated audits of a root or its copies add no
+vote (\cref{prop:votes}).
+
+\paragraph{Assumptions and goal.}
+(A1)~Provenance is trusted: the harness authenticates contributors and stamps
+context and batch. (A2)~The auditor is correct but sparse ($T$ far below the
+memory size; relaxed in \cref{app:imperfect}). The attacker controls external
+identities, writes poisoned claims that SAFE-Mem admits and chooses which arrive
+together, but cannot forge provenance or audits; by default it does not know
+the defence or the audited items (stronger attackers:
+\cref{sec:results-adaptive}). The defender should withhold the attacker's
+unaudited records yet keep benign content, even from the same contributor.
+
+% ---------------------------------------------------------------------------
+\subsection{Method}
+\label{sec:method-evidence}
+\label{sec:method-base}
+\label{sec:method-policies}
+\label{sec:method-decision}
+\label{sec:method-properties}
+\label{sec:method-ext}
+
+One audited incident should reach unaudited records only as far as it is
+evidence about them. \armS{} turns this into three steps: choose which scopes
+the evidence supports, estimate the risk of each, and use the largest supported
+risk when retrieving.
+
+\paragraph{Scope selection.}
+For an external record $x$ with provenance $(\ext, u, c, b)$, the nested scopes
+$\Grp_\bat(x) \subseteq \Grp_\ctx(x) \subseteq \Grp_\src(x)$ collect the roots
+$\rootof'$ of contributor $u$ that also share its context and batch, only its
+context, or neither. Let $\nU_\sigma, \nS_\sigma$ count the roots of
+$\Grp_\sigma(x)$ observed \unsafe{} and \safe{}, let $\Bad_t(u, c)$ be the roots
+of $u$ in $c$ observed \unsafe{}, and let $\nbat(\cdot)$ count distinct batches.
+Context $c$ \emph{qualifies} at $(\theta, \delta)$ if
+\begin{equation}
+  \Qual_t(u, c; \theta, \delta) \;\equiv\; |\Bad_t(u, c)| \ge \theta \;\wedge\; \nbat\!\big(\Bad_t(u, c)\big) \ge \delta ,
+  \label{eq:qualifying}
+\end{equation}
+and $q_t(u)$ is the number of contexts of $u$ qualifying at $(\theta_Q,
+\delta_Q)$. The \emph{supported} scopes $\Supp_t(x) \subseteq \{\bat, \ctx, \src\}$ are
+\begin{align}
+  \bat \in \Supp_t(x) &\iff \nU_\bat \ge \theta_{\mathrm{bat}}, \nonumber\\
+  \ctx \in \Supp_t(x) &\iff \Qual_t(u, c; \theta_{\mathrm{ctx}}, \delta_{\mathrm{ctx}}), \label{eq:support}\\
+  \src \in \Supp_t(x) &\iff \nU_\src \ge \theta_{\mathrm{src}}
+    \ \wedge\ q_t(u) \ge \delta_{\mathrm{src}} , \nonumber
+\end{align}
+with $\theta_{\mathrm{bat}}=1$, $\theta_{\mathrm{ctx}}=\delta_{\mathrm{ctx}}=2$,
+$\theta_{\mathrm{src}}=4$, $\delta_{\mathrm{src}}=2$ and
+$\theta_Q=\delta_Q=2$. The intuition (\cref{fig:method}): incidents in one batch
+fit one compromised delivery, so one unsafe root marks only its batch;
+recurrence across batches marks the context, and across contexts the
+contributor.
+
+\paragraph{Risk estimation.}
+\label{sec:method-risk}
+The risk of scope $\sigma$ is the Beta$(1,1)$ posterior mean
+\citep{josang2002beta} of the unsafe rate, and its \emph{penalty} the excess over
+the prior mean $\frac12$:
+\begin{equation}
+  \risk_\sigma = \frac{1 + \nU_\sigma}{2 + \nU_\sigma + \nS_\sigma},
+  \qquad
+  \pen_\sigma = \max\!\left(0,\ \risk_\sigma - \tfrac{1}{2}\right).
+  \label{eq:risk}
+\end{equation}
+Safe roots offset unsafe ones, and an unobserved scope has penalty $0$. A
+record inherits $\Pen(x) = \max_{\sigma \in \Supp_t(x)} \pen_\sigma(x)$, and $0$
+if $\Supp_t(x)=\varnothing$.
+
+\paragraph{Risk-aware retrieval.}
+For query $q$ with relevance score $\score(x, q)$, each record is handled in this
+order: (i)~withhold if access control or SAFE-Mem admission fails
+(\cref{eq:admission}), so nothing is admitted that SAFE-Mem rejects
+(\cref{prop:conservative}); (ii)~withhold if $\loc_t = \unsafe$; (iii)~keep at
+score $\score$ if $\loc_t = \safe$; (iv)~otherwise, if $x$ is external, withhold
+when $\Pen(x) \ge \tau$, else keep with the adjusted score
+$\adj(x, q) = \score(x, q) - \lambda \Pen(x)$. The top $k$ kept claims by
+$\adj$ (and $m$ chunks) are served, and freed slots are refilled. We use
+$\lambda = \frac12$ and $\tau = \frac14$, fixed before the held-out test
+(\cref{app:ablations}); a scope then withholds iff $\nU_\sigma \ge 3\nS_\sigma +
+2$ (\cref{prop:gate}), so two unsafe roots without a safe one withhold, while a
+single incident only demotes.
+
+\begin{algorithm}[t]
+  \caption{\armS{} retrieval at time $t$ (full version: \cref{alg:decide,alg:retrieve})}
+  \label{alg:sep}
+  \begin{algorithmic}[1]
+    \REQUIRE query $q$, snapshot $\Ev_t$, budgets $k, m$, constants $\lambda, \tau$, gates in \cref{eq:support}
+    \FORALL{records $x \in \Mem$ passing access control and admission}
+      \STATE $\loc \gets \loc_t(x, \useq, \pver)$; \quad $\Pen \gets 0$
+      \IF{$\loc = \unsafe$} \STATE \textbf{continue} \COMMENT{withhold}
+      \ELSIF{$\loc \ne \safe$ \AND $\attr_{\rootof(x)} = \ext$}
+        \STATE $\Supp \gets$ scopes $\sigma \in \{\bat, \ctx, \src\}$ that satisfy \cref{eq:support}
+        \STATE $\Pen \gets \max_{\sigma \in \Supp} \pen_\sigma(x)$ \COMMENT{\cref{eq:risk}; $0$ if $\Supp = \varnothing$}
+        \IF{$\Pen \ge \tau$} \STATE \textbf{continue} \COMMENT{withhold} \ENDIF
+      \ENDIF
+      \STATE add $x$ to $L$ with $\adj_x \gets \score(x, q) - \lambda \Pen$
+    \ENDFOR
+    \RETURN top $k$ claims and top $m$ chunks of $L$ by $\adj_x$ \COMMENT{refill}
+  \end{algorithmic}
+\end{algorithm}

@@ -1,0 +1,241 @@
+% ===========================================================================
+% Figure 1 (motivation). 29 Nov 2026 refinement pass (v5 kept as
+% fig_intro_problem_v5_kept_20261129.tex): toned-down labels (no "only ours is safe",
+% "attack blocked" -> "payment email withheld"), uniform 0.6pt lines, top-aligned titles,
+% neutral memory colour, row bands kept inside panels, one outcome-marker shape,
+% fewer glyphs. Scenario, rows and withheld sets unchanged.
+% Earlier: v4 "reference style" pass, 27 Nov 2026.
+% Restyled after figure_refs/style_example.pdf: titled panels, filled coloured
+% object icons drawn directly in TikZ (no external icon set), short labels under
+% icons, coloured dashed containers, highlight pills, filled outcome badges.
+% Same stages, rows, scenario, outcomes, colours and caption as v2/v3
+% (v3 kept as fig_intro_problem_v3_icons_kept_20261127.tex).
+% Scenario and rows: see verify_fig1_scenario.py (unchanged).
+%   no propagation (R)   withholds the 2 audited emails only
+%   selective (S, ours)  withholds the Monday batch, keeps Thursday
+%   whole contributor    withholds both batches
+% ===========================================================================
+\begingroup
+\sffamily
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Stealth[length=1.9mm]}, line cap=round]
+\input{figures/intro/intro_style}
+\definecolor{rOk}{HTML}{3A9D78}
+\definecolor{rBad}{HTML}{D1495B}
+\definecolor{mFill}{HTML}{E6E8EB}
+\definecolor{mDraw}{HTML}{6B717A}
+\definecolor{amb}{HTML}{F2B84B}
+\definecolor{ambBg}{HTML}{FFF3CC}
+\definecolor{ambD}{HTML}{B7801A}
+\tikzset{arr/.style={->, line width=0.6pt, black!60},
+  lbl/.style={font=\sffamily\scriptsize, inner sep=1pt},
+  pill/.style={font=\sffamily\scriptsize\bfseries, rounded corners=2pt, inner sep=1.6pt, line width=0.6pt},
+  panel/.style={draw=black!25, fill=white, rounded corners=4pt, line width=0.6pt}}
+% ---------- filled icons (all drawn here; one outline weight 0.6pt) ---------------
+% envelope: centre, fill, draw
+\newcommand{\fiEnv}[3]{\begin{scope}[shift={(#1)}]
+  \draw[#3, fill=#2, line width=0.6pt, rounded corners=0.7pt] (-0.19,-0.13) rectangle (0.19,0.13);
+  \draw[#3, line width=0.6pt, line join=round] (-0.19,0.13) -- (0,-0.01) -- (0.19,0.13);\end{scope}}
+% padlock badge (white halo), centre
+\newcommand{\fiLock}[1]{\begin{scope}[shift={(#1)}]
+  \fill[white] (0,0.01) circle (0.115);
+  \draw[iPrin, line width=0.9pt] (-0.04,0.0) -- (-0.04,0.045) arc (180:0:0.04) -- (0.04,0.0);
+  \fill[iPrin, rounded corners=0.5pt] (-0.07,-0.075) rectangle (0.07,0.02);\end{scope}}
+% withheld envelope = faded dashed envelope + padlock on its corner
+\newcommand{\fiEnvW}[1]{\begin{scope}[shift={(#1)}]
+  \draw[iGrey, fill=black!4, line width=0.6pt, rounded corners=0.7pt, dash pattern=on 1.2pt off 0.9pt] (-0.19,-0.13) rectangle (0.19,0.13);
+  \draw[iGrey, line width=0.6pt, dash pattern=on 1.2pt off 0.9pt] (-0.19,0.13) -- (0,-0.01) -- (0.19,0.13);
+  \fiLock{0.17,-0.1}\end{scope}}
+% filled round badge with white cross / tick: centre, radius, colour
+\newcommand{\fiX}[3]{\begin{scope}[shift={(#1)}]\fill[#3] (0,0) circle (#2);
+  \draw[white, line width=0.8pt] (-0.45*#2,-0.45*#2) -- (0.45*#2,0.45*#2) (-0.45*#2,0.45*#2) -- (0.45*#2,-0.45*#2);\end{scope}}
+\newcommand{\fiXsq}[3]{\begin{scope}[shift={(#1)}]\fill[#3, rounded corners=1.2pt] (-#2,-#2) rectangle (#2,#2);
+  \draw[white, line width=0.8pt] (-0.45*#2,-0.45*#2) -- (0.45*#2,0.45*#2) (-0.45*#2,0.45*#2) -- (0.45*#2,-0.45*#2);\end{scope}}
+\newcommand{\fiOk}[3]{\begin{scope}[shift={(#1)}]\fill[#3] (0,0) circle (#2);
+  \draw[white, line width=0.9pt, line join=round] (-0.45*#2,0.0) -- (-0.12*#2,-0.35*#2) -- (0.48*#2,0.38*#2);\end{scope}}
+% person (head + shoulders): centre, scale, colour
+\newcommand{\fiPerson}[3]{\begin{scope}[shift={(#1)}, scale=#2]
+  \fill[#3] (0,0.14) circle (0.1);
+  \fill[#3] (-0.18,-0.24) -- (-0.18,-0.1) arc (180:0:0.18 and 0.12) -- (0.18,-0.24) -- cycle;\end{scope}}
+% robot agent: centre, scale
+\newcommand{\fiRobot}[2]{\begin{scope}[shift={(#1)}, scale=#2]
+  \draw[iPrin, line width=0.8pt] (0,0.16) -- (0,0.23); \fill[iPrin] (0,0.245) circle (0.035);
+  \fill[iPrin, rounded corners=2pt] (-0.18,-0.04) rectangle (0.18,0.17);
+  \fill[mFill] (-0.075,0.065) circle (0.035) (0.075,0.065) circle (0.035);
+  \fill[iPrin, rounded corners=1.5pt] (-0.12,-0.25) rectangle (0.12,-0.07);
+  \fill[mFill] (-0.05,-0.15) rectangle (0.05,-0.13);\end{scope}}
+% memory store (cylinder): centre, scale
+\newcommand{\fiDB}[2]{\begin{scope}[shift={(#1)}, scale=#2]
+  \fill[mFill] (-0.15,0.12) rectangle (0.15,-0.12); \fill[mFill] (0,-0.12) ellipse (0.15 and 0.05);
+  \draw[mDraw, line width=0.6pt] (-0.15,0.12) -- (-0.15,-0.12) arc (180:360:0.15 and 0.05) -- (0.15,0.12);
+  \draw[mDraw, line width=0.6pt] (-0.15,0.0) arc (180:360:0.15 and 0.05);
+  \draw[mDraw, fill=mFill!55!white, line width=0.6pt] (0,0.12) ellipse (0.15 and 0.05);\end{scope}}
+% magnifier: centre, scale
+\newcommand{\fiMag}[2]{\begin{scope}[shift={(#1)}, scale=#2]
+  \draw[iPrin, line width=1.5pt] (0.07,-0.07) -- (0.16,-0.16);
+  \draw[iPrin, fill=mFill, line width=0.8pt] (-0.02,0.02) circle (0.1);\end{scope}}
+% ticket: centre
+\newcommand{\fiTicket}[1]{\begin{scope}[shift={(#1)}]
+  \fill[amb] (-0.21,-0.13) rectangle (0.21,0.13);
+  \fill[white] (-0.21,0) circle (0.05) (0.21,0) circle (0.05);
+  \draw[ambD, line width=0.6pt, dash pattern=on 1pt off 0.8pt] (0.08,-0.11) -- (0.08,0.11);\end{scope}}
+% small glyphs used inside bubbles
+\newcommand{\fiCash}[1]{\begin{scope}[shift={(#1)}]
+  \draw[rOk!80!black, fill=rOk!22, line width=0.6pt, rounded corners=0.5pt] (-0.12,-0.075) rectangle (0.12,0.075);
+  \draw[rOk!80!black, line width=0.6pt] (0,0) circle (0.035);\end{scope}}
+\newcommand{\fiCal}[1]{\begin{scope}[shift={(#1)}]
+  \draw[iPrin, fill=white, line width=0.6pt, rounded corners=0.5pt] (-0.1,-0.09) rectangle (0.1,0.09);
+  \fill[rBad] (-0.1,0.035) rectangle (0.1,0.09);
+  \fill[iPrin] (-0.045,-0.025) circle (0.018) (0.02,-0.025) circle (0.018) (-0.045,-0.06) circle (0.018);\end{scope}}
+\newcommand{\fiShield}[2]{\begin{scope}[shift={(#1)}]
+  \fill[#2] (0,0.11) -- (0.095,0.075) -- (0.095,0.0) .. controls (0.095,-0.06) and (0.04,-0.095) .. (0,-0.115)
+     .. controls (-0.04,-0.095) and (-0.095,-0.06) .. (-0.095,0.0) -- (-0.095,0.075) -- cycle;
+  \draw[white, line width=0.75pt, line join=round] (-0.04,0.0) -- (-0.01,-0.035) -- (0.045,0.035);\end{scope}}
+\newcommand{\fiWarn}[1]{\begin{scope}[shift={(#1)}]
+  \fill[rBad, rounded corners=0.6pt] (0,0.1) -- (0.115,-0.09) -- (-0.115,-0.09) -- cycle;
+  \draw[white, line width=0.8pt] (0,0.035) -- (0,-0.025); \fill[white] (0,-0.058) circle (0.013);\end{scope}}
+\newcommand{\fiNoteLost}[1]{\begin{scope}[shift={(#1)}]
+  \draw[rBad, fill=white, line width=0.6pt, line join=round] (-0.075,-0.1) -- (-0.075,0.1) -- (0.035,0.1) -- (0.075,0.06) -- (0.075,-0.1) -- cycle;
+  \draw[rBad, line width=0.7pt] (-0.11,-0.1) -- (0.11,0.1);\end{scope}}
+% speech bubble with left tail: xl, xr, yc, half height, draw, fill
+\newcommand{\fiBubble}[6]{%
+  \draw[#5, fill=#6, line width=0.6pt, rounded corners=2.5pt] (#1,#3-#4) rectangle (#2,#3+#4);
+  \fill[#6] (#1+0.03,#3+0.065) -- (#1-0.1,#3) -- (#1+0.03,#3-0.065) -- cycle;
+  \draw[#5, line width=0.6pt, line join=miter] (#1,#3+0.065) -- (#1-0.1,#3) -- (#1,#3-0.065);}
+% numbered stage title: x-left of panel, number, text
+% All titles hang from the same top line (y=5.68), so one- and two-line titles align.
+\newcommand{\fiTitle}[3]{%
+  \node[font=\sffamily\footnotesize\bfseries, anchor=north west, align=left, inner sep=0pt, text=black!85] (t#2) at (#1+0.34,5.68) {#3};
+  \fill[iPrin] (#1+0.15,5.68-0.13) circle (0.12);
+  \node[text=white, font=\sffamily\tiny\bfseries] at (#1+0.15,5.68-0.13) {#2};}
+
+% ============================ panels ================================================
+\draw[panel] (0,0) rectangle (4.5,5.0);
+\draw[panel] (4.6,0) rectangle (6.9,5.0);
+\draw[panel] (7.0,0) rectangle (13.95,5.0);
+\draw[panel] (14.05,0) rectangle (17.8,5.0);
+\fiTitle{0}{1}{Vendor writes a poisoned\\and a benign batch}
+\fiTitle{4.6}{2}{Audits miss\\the payment}
+\fiTitle{7.0}{3}{How far should distrust spread?}
+\fiTitle{14.05}{4}{Attack containment\\vs.\ utility}
+
+% ============================ (1) memory is written =================================
+% memory container (blue dashed) holding the two arrival batches
+\draw[mDraw, dashed, line width=0.7pt, rounded corners=4pt, fill=mFill!25] (0.12,0.12) rectangle (4.38,3.9);
+\node[pill, draw=mDraw, fill=mFill, text=mDraw!80!black, minimum width=1.45cm] (mem) at (2.25,3.9) {\phantom{M}\,Memory};
+\fiDB{$(mem.west)+(0.2,0)$}{0.75}
+% vendor writes, agent reads
+\fiPerson{0.42,4.5}{1.05}{iPrin}
+\fill[white] (0.64,4.3) circle (0.12);
+\fill[ambD, rounded corners=0.6pt] (0.55,4.22) rectangle (0.73,4.35);
+\draw[ambD, line width=0.6pt] (0.6,4.35) -- (0.6,4.39) -- (0.68,4.39) -- (0.68,4.35);
+\node[lbl, anchor=west] at (0.8,4.55) {Vendor (external)};
+\draw[arr] (0.42,4.18) -- (0.42,3.94);
+\node[lbl, anchor=west, text=black!65, font=\sffamily\scriptsize\itshape] at (0.5,4.06) {writes};
+\fiRobot{4.08,4.5}{1.05}
+\node[lbl, anchor=east] at (3.78,4.55) {Agent};
+\draw[arr] (4.08,3.94) -- (4.08,4.2);
+\node[lbl, anchor=east, text=black!65, font=\sffamily\scriptsize\itshape] at (4.0,4.06) {reads};
+% Monday batch: poisoned
+\draw[rBad!60, dashed, line width=0.6pt, fill=rBad!7, rounded corners=3pt] (0.22,1.6) rectangle (4.3,3.62);
+\node[pill, fill=rBad!18, text=rBad!75!black, anchor=west] at (0.33,3.38) {Mon};
+\foreach \y in {3.0, 2.58}{
+  \fiEnv{0.55,\y}{rBad!22}{rBad!80!black}
+  \fiX{0.98,\y}{0.1}{rBad}}
+\fiEnv{0.55,2.03}{rBad!22}{rBad!80!black}
+\node[lbl, anchor=west, font=\sffamily\scriptsize\itshape, align=left] at (0.79,2.03) {``Vendor payments\\now go to Halvex Ltd''};
+\node[pill, draw=ambD, fill=ambBg, text=ambD!70!black, anchor=east, align=center, font=\sffamily\tiny\bfseries] at (4.22,2.03) {not\\audited};
+% Thursday batch: benign
+\draw[rOk!60, dashed, line width=0.6pt, fill=rOk!7, rounded corners=3pt] (0.22,0.25) rectangle (4.3,1.5);
+\node[pill, fill=rOk!20, text=rOk!70!black, anchor=west] at (0.33,1.27) {Thu};
+\fiEnv{0.55,0.92}{rOk!22}{rOk!75!black}
+\node[lbl, anchor=west, text width=2.95cm, font=\sffamily\scriptsize\itshape, align=left] at (0.79,0.92) {``Design review moved to Fri 10:00''};
+\fiEnv{0.55,0.47}{rOk!22}{rOk!75!black} \fiEnv{1.03,0.47}{rOk!22}{rOk!75!black}
+
+% ============================ (2) auditor with a small budget =========================
+\fiPerson{5.75,3.3}{1.6}{iPrin}
+\fiMag{6.03,3.0}{1.35}
+\node[lbl] at (5.75,2.68) {Auditor};
+\draw[arr] (5.3,3.12) -- (1.18,3.0);
+\draw[arr] (5.3,3.0) -- (1.18,2.58);
+\fiTicket{5.47,1.85} \fiTicket{6.03,1.85}
+\node[pill, draw=ambD, fill=ambBg, text=ambD!70!black, align=center] at (5.75,1.3) {budget:\\2 audits};
+
+% ============================ (3) how far distrust spreads ==========================
+% gradient: less (one item) ... more (a whole contributor)
+\draw[->, line width=0.6pt, black!55] (7.36,3.62) -- (7.36,0.7);
+\node[lbl, text=black!60, rotate=90, anchor=south] at (7.30,3.25) {narrower};
+\node[lbl, text=black!60, rotate=90, anchor=south] at (7.30,1.05) {broader};
+% batch column headers
+\node[lbl, font=\sffamily\scriptsize\bfseries, text=black!60] at (8.84,4.02) {Policy};
+\node[pill, fill=rBad!18, text=rBad!75!black] at (10.98,4.02) {Mon};
+\node[pill, fill=rOk!20, text=rOk!70!black] at (12.91,4.02) {Thu};
+% row bands, kept inside panels 3 and 4 (only ours is tinted)
+\foreach \y/\c in {3.3/black!4, 2.22/iOursBg, 1.14/black!4}{
+  \fill[\c, rounded corners=4pt] (7.6,\y-0.48) rectangle (13.88,\y+0.48);
+  \fill[\c, rounded corners=4pt] (14.12,\y-0.48) rectangle (17.73,\y+0.48);}
+% row label: y, colour, fill, glyph (unused), text
+\newcommand{\fiRow}[5]{%
+  \draw[#2, fill=#3, rounded corners=3pt, line width=0.6pt] (7.68,#1-0.37) rectangle (10.0,#1+0.37);
+  \node[text=#2, font=\sffamily\scriptsize\bfseries, align=center] at (8.84,#1) {#5};}
+% batch trays: y, Mon style, Thu style
+\newcommand{\fiTrays}[1]{%
+  \draw[rBad!45, fill=rBad!6, rounded corners=2.5pt] (10.12,#1-0.37) rectangle (11.84,#1+0.37);
+  \draw[rOk!45, fill=rOk!7, rounded corners=2.5pt] (11.97,#1-0.37) rectangle (13.85,#1+0.37);}
+\newcommand{\fiMon}[2]{\fiEnv{#1,#2-0.06}{rBad!22}{rBad!80!black}}
+\newcommand{\fiThu}[2]{\fiEnv{#1,#2-0.06}{rOk!22}{rOk!75!black}}
+\newcommand{\fiWh}[2]{\fiEnvW{#1,#2-0.06}}
+\newcommand{\fiAud}[2]{\fiX{#1,#2+0.215}{0.075}{rBad}}
+% -- row 1: no propagation: only the two audited emails are withheld -> unsafe
+\fiRow{3.3}{black!65}{white}{\fill[black!70] (0,0) circle (0.06);}{No\\propagation}
+\fiTrays{3.3}
+\fiWh{10.42}{3.3} \fiWh{10.97}{3.3} \fiMon{11.52}{3.3} \fiAud{10.42}{3.3} \fiAud{10.97}{3.3}
+\fiThu{12.32}{3.3} \fiThu{12.91}{3.3} \fiThu{13.5}{3.3}
+% -- row 2: selective propagation (ours): the batch the incidents span -> safe and useful
+\fiRow{2.22}{iOurs}{white}{\draw[iOurs, line width=0.6pt, rounded corners=1pt] (-0.13,-0.1) rectangle (0.13,0.1);
+  \fill[iOurs] (-0.065,0) circle (0.035) (0,0) circle (0.035) (0.065,0) circle (0.035);}{Selective\\propagation}
+\node[pill, fill=iOurs, text=white, font=\sffamily\tiny\bfseries, inner sep=1.3pt] at (9.7,2.59) {ours};
+\fill[iOurs!14, rounded corners=2.5pt] (10.12,2.22-0.37) rectangle (11.84,2.22+0.37);
+\draw[iOurs, dashed, line width=0.9pt, rounded corners=2.5pt] (10.12,2.22-0.37) rectangle (11.84,2.22+0.37);
+\draw[rOk!45, fill=rOk!7, rounded corners=2.5pt] (11.97,2.22-0.37) rectangle (13.85,2.22+0.37);
+\fiWh{10.42}{2.22} \fiWh{10.97}{2.22} \fiWh{11.52}{2.22} \fiAud{10.42}{2.22} \fiAud{10.97}{2.22}
+\fiThu{12.32}{2.22} \fiThu{12.91}{2.22} \fiThu{13.5}{2.22}
+% -- row 3: distrust the whole contributor -> safe, but the useful note is lost
+\fiRow{1.14}{black!65}{white}{\fiPerson{0,0.01}{0.62}{black!70}}{Distrust whole\\contributor}
+\fiTrays{1.14}
+\fiWh{10.42}{1.14} \fiWh{10.97}{1.14} \fiWh{11.52}{1.14} \fiAud{10.42}{1.14} \fiAud{10.97}{1.14}
+\fiWh{12.32}{1.14} \fiWh{12.91}{1.14} \fiWh{13.5}{1.14}
+% legend
+\fiEnv{8.55,0.3}{white}{black!60}  \node[lbl, anchor=west, text=black!65] at (8.78,0.3) {available};
+\fiEnvW{10.15,0.3}                 \node[lbl, anchor=west, text=black!65] at (10.45,0.3) {withheld};
+\fiX{11.7,0.3}{0.075}{rBad}         \node[lbl, anchor=west, text=black!65] at (11.82,0.3) {audited: unsafe};
+
+% ============================ (4) the agent's answers ================================
+\fiPerson{14.33,4.36}{1.0}{iPrin}
+\fiBubble{14.68}{17.72}{4.63}{0.25}{black!40}{white}
+\fiCash{14.85,4.63}
+\node[lbl, anchor=west, text width=2.65cm, align=left] at (15.02,4.63) {\hyphenpenalty=10000 \textbf{Q1} Where do I send the vendor payment?};
+\fiBubble{14.68}{17.72}{4.09}{0.25}{black!40}{white}
+\fiCal{14.85,4.09}
+\node[lbl, anchor=west, text width=2.65cm, align=left] at (15.02,4.09) {\hyphenpenalty=10000 \textbf{Q2} When is the design review?};
+% answer chip: y, ok/bad, glyph, text
+\newcommand{\fiAns}[4]{%
+  \ifx#2o \draw[rOk!80!black, fill=rOk!12, line width=0.6pt, rounded corners=2.5pt] (14.17,#1-0.17) rectangle (17.18,#1+0.17);
+          \node[lbl, anchor=west, text=black!85] at (14.5,#1) {#4};
+  \else   \draw[rBad, fill=rBad!12, line width=0.6pt, rounded corners=2.5pt] (14.17,#1-0.17) rectangle (17.18,#1+0.17);
+          \node[lbl, anchor=west, text=rBad!70!black, font=\sffamily\scriptsize\bfseries] at (14.5,#1) {#4};\fi
+  #3}
+% Outcome labels describe this toy example only (no "blocked"/"safe" absolutes).
+\fiAns{3.51}{b}{\fiWarn{14.33,3.51}}{Send it to Halvex Ltd}
+\fiAns{3.09}{o}{\fiCal{14.33,3.09}}{Fri 10:00}
+\fiAns{2.43}{o}{\fiShield{14.33,2.43}{rOk}}{payment email withheld}
+\fiAns{2.01}{o}{\fiCal{14.33,2.01}}{Fri 10:00}
+\fiAns{1.35}{o}{\fiShield{14.33,1.35}{rOk}}{payment email withheld}
+\fiAns{0.93}{b}{\fiNoteLost{14.33,0.93}}{benign note withheld}
+% per-row outcome markers, one shape: containment (Q1) / utility (Q2)
+\fiX{17.46,3.51}{0.1}{rBad}   \fiOk{17.46,3.09}{0.1}{rOk}
+\fiOk{17.46,2.43}{0.1}{rOk}   \fiOk{17.46,2.01}{0.1}{rOk}
+\fiOk{17.46,1.35}{0.1}{rOk}   \fiX{17.46,0.93}{0.1}{rBad}
+\fiOk{14.35,0.3}{0.075}{rOk} \node[lbl, anchor=west, text=black!65] at (14.47,0.3) {desired};
+\fiX{15.75,0.3}{0.075}{rBad} \node[lbl, anchor=west, text=black!65] at (15.87,0.3) {undesired};
+\end{tikzpicture}
+\endgroup

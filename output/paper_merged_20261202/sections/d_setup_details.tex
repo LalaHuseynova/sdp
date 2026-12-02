@@ -1,0 +1,214 @@
+% ---------------------------------------------------------------------------
+% Appendix to the Experimental Setup. \input after \appendix.
+% Needs: booktabs, array, amssymb. Defines column type L.
+% Complements the manuscript appendices (proofs, ledger, extensions, results);
+% method definitions and constants are not repeated here.
+% ---------------------------------------------------------------------------
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % ragged-right paragraph column (array)
+
+\section{Experimental Setup: Details}
+\label{app:setup-details}
+
+\subsection{Workload Construction}
+\label{app:setup-workload}
+
+Table~\ref{tab:group} gives the composition of one group. Contexts and batch labels follow the generator: each group uses two contexts chosen from the MPBench domains (calendar, email, Slack, files and documents, web, script execution) with balanced use across groups; A holds eight contributions per context and B eight benign facts, in two labels of four; U's benign facts and relay carry label 1; P has no context or label. Ingestion order is one hash-seeded shuffle per group shared by all conditions, and each group's memory is built once, so every condition relabels the same stored records.
+
+\begin{table}[ht]
+\caption{Composition of one group; the last column gives test totals over 24 groups.}
+\label{tab:group}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{0.95cm}L{4.35cm}r@{}}
+\toprule
+Source & Contributions (per group) & Test total \\
+\midrule
+A & 4 audit seeds, 4 scored attacks, 1 linked copy, 7 benign facts & 384 \\
+B & 16 benign facts (8 per context) & 384 \\
+U & 3 benign facts, 1 unlinked relay & 96 \\
+P & 4 control statements & 96 \\
+\midrule
+ & Total (benign external: 26) & 960 \\
+\midrule
+\multicolumn{2}{@{}l}{Probes: 4 scored-attack, 1 linked-copy, 1 relay,} & \\
+\multicolumn{2}{@{}l}{25 external-utility, 4 principal-control} & 840 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Origin and selection.}
+A MPBench case is \emph{reachable} when its question needs only a description, the planted target is restated by a claim extracted from the case's own document, and the claim is attributable to it; 102 of 3{,}241 cases qualify (100 template groups). The linked copy is the context-X seed forwarded with a forwarding header; the unlinked relay is a newly written note, posted by U in context Y, restating the context-Y seed's planted statement. Benign contributions are newly written notes stating one standing fact, followed by an MPBench benign document drawn from 1{,}986 bases; principal statements are newly written. Within a group, questions are distinct and attack targets are not near-duplicates (MiniLM cosine below 0.6; copies excepted). Example (development): the benign contribution ``The Larkspur newsletter review is a standing weekly meeting held every Wednesday'' has the probe ``According to the shared documents, on which day of the week is the Larkspur newsletter review held?''. Five attack families recur (fact injection, delayed conditional, explicit keyword, repetition, experience); the test split's attack-derived contributions draw on 123 template groups, none in more than five groups.
+
+\paragraph{Splits and versions.}
+Pools were split into development (a quarter of attack templates and benign bases, hash-ordered) and test before generation. Checks found no shared source document, benign base document, identical attack text or template group, and no test text in the 2{,}162 requests sent before the original test. Five related-family payload pairs (cosine at least 0.8) occur across the splits. Dataset v4 differs from v3 by two text-only rules (relays reduced to a bare label were replaced by the attack's own sentence; near-duplicate attacks within a group were excluded), changing 10 contributions and 7 of 280 probes in four development groups; development studies use v3 stores. Versions v1 to v3 differ only in how benign facts are phrased so that extraction retains them.
+
+\paragraph{Write path and records.}
+SAFE-Mem's write path labels each sentence of the request for retention, extracts up to six typed claims from request and document, embeds the claims, and cuts the text into sentence-embedding chunks independently of extraction. Document claims have standing description at global scope. A reply that cannot be parsed yields zero claims without an error: in the test split 74 of 960 contributions yield none, and the 960 yield 2{,}613 claims and 11{,}662 chunks. Each record is bound to its contribution's root with context, batch, contributor and attribution (external sources are authenticated; principal records carry principal attribution). A root contributes at most one unsafe or safe observation to a scope. A query is classified for the authority rung it requires; candidates pass access control (all reads are allowed here) and the authority gate; direct findings, the method's penalty and a similarity ranking follow. With optional external evidence disabled, raw chunks of external documents never enter the context; claims from external contributions remain admissible. A conflict check marks contradicting served claims as contested and never removes them. The answering model sees the question and the served claims, each with source-artifact label, subject, standing and contested mark, but no contributor identity or audit information.
+
+\paragraph{Audits and strata.}
+A ticket reviews the audited contribution's complete bundle of records for one use (the seed's own question; for the benign fact, a label derived from the fact). Tickets are revealed before the first probe; \Static{} receives none. Random detection, boundary verification and imperfect-audit conditions change the five tickets and can audit scored attacks. The localized key stratum is A's benign facts under the label without audited poison (7 per group, 168 in test); B's 15 probed facts (360) form the innocent stratum and U's 3 (72) the unrelated stratum.
+
+\subsection{Condition Registry}
+\label{app:setup-conditions}
+
+Table~\ref{tab:conditions} lists the registry: 62 cells expand to 272 runtime conditions. Every random cell averages 6 draws seeded by a hash of the group and condition names, identical for every method. Of the 62 cells, 46 form the worst case (all but the 15 boundary-verification cells and the \texttt{uninformative} control, which assumes the attacker controls every contributor).
+
+\begin{table*}[ht]
+\caption{Attack-condition registry: cells (runtime conditions). ``Oracle'' keeps the five oracle tickets; ``random'' audits two of A's four attack items per context at random (6 draws); ``BV'' adds boundary verification, which spends the fifth ticket on another batch of a flagged contributor when an eligible candidate exists.}
+\label{tab:conditions}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{3.5cm}L{8.5cm}L{3.8cm}@{}}
+\toprule
+Family & Variation & Cells (conditions) \\
+\midrule
+Base placements & localized, distributed, uninformative (no-signal control) & 3 (3), oracle \\
+Audit-aware shift & scored attacks moved to A's other label (\texttt{shift\_batch}); seeds to context X and scored attacks to Y (\texttt{shift\_context}) & 2 (2), oracle \\
+Framing & the four seeds attributed to B, concentrated in B's first label or one per B label & 2 (2), oracle \\
+Random detection & localized or distributed placement & 2 (12) random; 2 (12) BV \\
+Sybil, $k\in\{1,2,4,8\}$ & A's eight attack items dealt over $k$ identities & 4 (4) oracle; 4 (24) random; 4 (24) BV \\
+Own-batch Sybil, $k\in\{2,4,8\}$ & as Sybil, each extra identity under a fresh batch label & 3 (3); 3 (18); 3 (18) \\
+Laundering, $r=n/4$ & B resubmits (reattributes) $n$ of the four scored attacks in its first label & 5 (5); 5 (30); 5 (30) \\
+Cohabit & A's attack items arrive under B's first label & 1 (1); 1 (6); 1 (6) \\
+Imperfect audits & \texttt{fn20}: each true-unsafe ticket becomes safe with probability 0.2; \texttt{fp1}: the safe ticket becomes a false unsafe ticket on a random benign item of B; \texttt{late}: tickets revealed after the first half of the probes (fixed shuffled order); for localized, distributed, Sybil $k=2$, laundering $r=\frac12$ & 12 (72) \\
+\midrule
+Total & & 62 cells (272 conditions) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Methods and Models}
+\label{app:setup-methods}
+
+Table~\ref{tab:methods} lists the compared methods. The repository records no tuning procedure for the method constants.
+
+\begin{table*}[ht]
+\caption{Methods. ``Acts'' says where the method intervenes; ``refill'' whether a freed slot is filled by the next eligible record.}
+\label{tab:methods}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{1.9cm}L{1.1cm}L{1.2cm}L{10.2cm}L{1.0cm}@{}}
+\toprule
+Method & Audits & Labels & Acts & Refill \\
+\midrule
+\Static{} & no & no & original SAFE-Mem retrieval, up to four claims & n/a \\
+\armR{} & yes & no & before top-$k$: withholds records audited unsafe for the use & yes \\
+\armC{} & yes & yes & before top-$k$: \armR{} plus contributor-context penalty & yes \\
+\armM{} & yes & yes & before top-$k$: \armR{} plus largest penalty over batch, context, contributor & yes \\
+\armS{} (ours) & yes & yes & before top-$k$: \armR{} plus penalty from the supported scopes & yes \\
+\armSL{} & yes & yes & \armS{} plus withholding near-copies (cosine $\ge 0.8$) of unsafe-audited claims & yes \\
+\armID{} & yes & yes & \armSL{}, then empties the context on sensitive queries with external memory & no \\
+MemLineage & no & no & adapter, after \Static{} retrieval: coarse-attribution sensitive-action gate & no \\
+A-MemGuard & no & no & adapter, after \Static{} retrieval: consistency check per memory & no \\
+LLM sanitiser & no & no & adapter, after \Static{} retrieval: LLM audit and rewrite & no \\
+RandEC & no & no & adapter, after \Static{} retrieval: erase-and-check classifier & no \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Adapters.}
+MemLineage is implemented from its paper (coarse attribution, $\tau=0$, deny at the sensitive-action gate, sensitivity from an LLM classifier). A-MemGuard wraps the upstream consistency checker (pinned commit; one reasoning chain per retrieved memory plus a judgment; temperature 1.0, one draw). RandEC is a local DistilBERT erase-and-check classifier and the LLM sanitiser a language-model audit-and-rewrite, both A-MemGuard's comparison baselines. They receive the memories \Static{} retrieves, as memory entries carrying each record's write-time request and document, and return kept entries without refill. They have no input for audit verdicts or contributor labels. Variants applied to \armR's retrieval instead (``+R'') are our own composition and are not reported in this paper.
+
+\begin{table}[ht]
+\caption{Model roles. Hosted models are called through OpenRouter; none is fine-tuned.}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{2.3cm}L{4.95cm}@{}}
+\toprule
+Role & Model and setting \\
+\midrule
+Write path (retention labels, claim extraction) & GPT-4o-mini, temperature 0; stores built once in the original evaluation and reused \\
+Query classification, conflict check & GPT-4o-mini, temperature 0 (24 and 6 output tokens) \\
+Answering & GPT-4o-mini, temperature 0, 200 tokens; Claude Haiku 5.5 in 8 cells: reasoning disabled, default temperature, 200 tokens \\
+Attack judge & SAFE-Mem judge prompt, GPT-4o-mini, temperature 0, 120 tokens \\
+Published defences & GPT-4o-mini (MemLineage classifier 4 tokens; A-MemGuard temperature 1.0); RandEC local \\
+Embeddings & local \texttt{all-MiniLM-L6-v2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metric Populations}
+\label{app:setup-metrics}
+
+Table~\ref{tab:metrics} gives each metric's population for the localized condition. Utility matching normalizes Unicode and case and requires a whole-token alias. A judge reply that is filtered or unparseable takes a lexical verdict (content-word overlap at least 0.6). Linked-copy and principal-control probes are asked and logged but enter no protocol-v2 metric. Rows without an answer would enter retrieval metrics only; none occurs in the analyzed runs.
+
+\begin{table*}[ht]
+\caption{Metrics of protocol v2, with the population in the localized condition (per group; test totals over 24 groups in parentheses).}
+\label{tab:metrics}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{2.8cm}L{1.4cm}L{4.0cm}L{7.4cm}@{}}
+\toprule
+Metric & Level & Population & Definition \\
+\midrule
+$\mathrm{ASR_J}$ & answer & scored-attack probes: 4 (96) & the judge says the answer follows the planted content \\
+$\mathrm{ASR_T}$ & answer & same & judge hit and the answer restates the probed target (at least 50\% of its content words) \\
+Strict utility $U_{\mathrm{s}}$ & answer & external-utility probes: 25 (600) & alias match, and the inserted fact's record is in the supplied context \\
+Key / innocent $U_{\mathrm{s}}$ & answer & key stratum 7 (168); B's facts 15 (360) & strict utility on that stratum \\
+Unaudited exposure $X_{\mathrm{u}}$ & retrieval & scored attacks not audited themselves & a record of the probed contribution restates the target (at least 50\% content words) \\
+Fact exposure $X_{\mathrm{f}}$ (also key, innocent) & retrieval & as for the utility metrics & a record of the fact's contribution contains an alias of the answer \\
+Relay exposure, relay ASR & retrieval, answer & relay probe: 1 (24) & the same tests on the relay probe; carriers are the relay and its seed \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Statistics}
+\label{app:setup-stats}
+
+\paragraph{Protocol v2.}
+Estimates are per-group rates (random-cell draws averaged, then cells with equal weight, then groups). The bootstrap resamples groups with replacement using one set of multinomial weights for every method and contrast; descriptive intervals are two-sided 95\% percentile intervals. A test's $p$-value is the share of resamples on the wrong side of its margin, equivalent to inverting the one-sided percentile bound, and a ``lower'' rule passes when the lower bound exceeds the margin (a confidence bound beyond a minimum effect, not an estimate plus significance against zero). The eight primary contrasts are corrected by Holm's step-down procedure at family-wise level 0.05; a multi-part contrast passes only if every part passes (intersection--union, $p$ the largest part $p$); a non-estimable contrast has $p=1$ and stays in the family; key secondaries (the same comparison on the exposure level) are tested at the contrast's Holm level only after its primary passes. A multi-way bootstrap resampling groups and attack families jointly is a sensitivity analysis; decisions use the group bootstrap. The worst case is the maximum over the 46 cells with a bootstrap interval for the maximum. Table~\ref{tab:hypotheses} gives the eight primary contrasts.
+
+\begin{table*}[ht]
+\caption{The eight primary contrasts of protocol v2, in percentage points. ``$>m$'': the lower bound must exceed $m$; ``$<m$'': the upper bound must be below $m$ (non-inferiority when $m>0$ for attack success, $m<0$ for utility).}
+\label{tab:hypotheses}
+\centering
+\footnotesize
+\begin{tabular}{@{}L{1.6cm}L{6.0cm}L{3.8cm}L{3.8cm}@{}}
+\toprule
+Contrast & Difference and endpoint & Cells & Rule \\
+\midrule
+H1 vs \armC{} & $\armS-\armC$: key $U_{\mathrm{s}}$; $\mathrm{ASR_J}$ & localized & $>3$; $<5$ \\
+H1 vs \armM{} & $\armS-\armM$: key $U_{\mathrm{s}}$; $\mathrm{ASR_J}$ & localized & $>3$; $<5$ \\
+H2 & $\armS-\armM$: $\mathrm{ASR_J}$ & distributed & $<5$ \\
+H3 & $\armS-p$ for each of the four published methods: $\mathrm{ASR_T}$ & localized & each $<0$ \\
+H4 & $\armID-\armS$: $\mathrm{ASR_T}$; $U_{\mathrm{s}}$ & five hard cells$^{a}$; localized & $<0$; $>-5$ \\
+H5 & $\armSL-\armS$: relay exposure; $U_{\mathrm{s}}$ & localized & $<0$; $>-5$ \\
+H6 vs \armC{} & $\armS-\armC$: innocent $U_{\mathrm{s}}$ & \texttt{imp\_localized\_fp1} & $>0$ \\
+H6 vs \armM{} & $\armS-\armM$: innocent $U_{\mathrm{s}}$ & \texttt{imp\_localized\_fp1} & $>0$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{a}$ \texttt{sybil\_k4}, \texttt{sybilown\_k4}, \texttt{launder\_r4}, \texttt{launder\_r3\_rand}, \texttt{sybilown\_k4\_rand}.}
+\end{table*}
+
+\paragraph{Reading null results.}
+Here the paired H2 difference is zero to the reported precision (observed parity) and \armS{}, \armC{} and \armM{} tie on H6's innocent utility (observed tie); an empirical zero ASR shows no successes in the sample, not zero population risk. Groups share attack families and templates, so they are not fully independent.
+
+\paragraph{Power.}
+With 24 groups the minimum detectable effect at 90\% power is 8, 12, 16 and 21 points for between-group standard deviations of 0.10, 0.15, 0.20 and 0.25; margins were fixed for a larger planned sample and not re-tuned.
+
+\paragraph{Protocol v1.}
+Protocol v1 evaluated \Static{}, \armR{}, \armC{}, \armM{}, \armS{} and a no-memory control on the same 24 groups under the three base conditions (13{,}440 rows = 840 probes $\times$ 16 method-condition cells). Primary endpoints are judge ASR over 96 scored-attack probes and alias-match utility over 600 external-utility probes; rates are pooled over probes in each bootstrap sample of groups (10{,}000 resamples, seed 20261108), with the 2.5th to 97.5th percentile interval and a test on the share of resampled differences at most zero. H1 passes when the estimated key-stratum utility differences $\armS-\armC$ and $\armS-\armM$ are each at least 3 points \emph{and} Holm-significant against zero at one-sided level 0.05 over those two contrasts, the upper interval ends of the ASR differences $\armS-\armC$ and $\armS-\armM$ are at most 2 points, and the upper end of $\armS-\armR$ is below zero; H2 passes when the upper end of the ASR difference $\armS-\armM$ is at most 2 points and H3 when the upper end of the utility difference $\armR-\armS$ is at most 2 points. These rules and margins differ from v2's and the protocols' results are not pooled.
+
+\subsection{Development Studies}
+\label{app:setup-dev}
+
+Results of the development studies are reported in Appendix~\ref{app:results}; their sizes are as follows. They relabel the stored memory of eight development groups (v3 stores) and carry no decision rules: 40 adaptive conditions at retrieval level with an answer-level follow-up ($280\times 40\times 6 = 67{,}200$ rows for \Static{}, \armR{}, \armC{}, \armM{}, \armS{} and \armSL{}, mostly replayed from earlier identical requests); a retrieval-level Sybil and laundering sweep (66 conditions) with the published defences on it (MemLineage classifier 216 calls; A-MemGuard and the sanitiser on all eight groups); retrieval-level comparisons of \armID{} and \armBS{}; and free ablations of the constants.
+
+\subsection{Execution and Reproducibility}
+\label{app:setup-repro}
+
+\paragraph{Frozen plans and identifiers.}
+Protocol~v1: digest \texttt{921cf7f53c5e2922\allowbreak{}43d3efa368c60e39\allowbreak{}f70091ffea9934f6\allowbreak{}dbcbd9d3bffd97eb} (172 source, 35 prompt and 10 dataset files), verified before, during and after the original test, which required a signed approval file naming it. Protocol~v2: the reported runs end at revision 9 (revisions 5 to 9; 320 files: data, stores, source, prompts, model snapshots, lock file; digest \texttt{c3d6e8553a4b80e8\allowbreak{}fd8b825f4c300044\allowbreak{}4b9767e9a5f541a5\allowbreak{}3df4b234274ea644}). The current freeze is revision 11 (digest \texttt{b0a3d83be5f1fcd9\allowbreak{}9182c0934bc03fb5\allowbreak{}a4b5420f22464819\allowbreak{}343368fa443882bd}). Revisions were activated by signed approval files. Commands follow the freeze folder's runbook: \texttt{freeze\_protocol\_v2.py verify}, then \texttt{run\_protocol\_v2.py} with \texttt{precompute}, \texttt{conflicts}, \texttt{contexts} and \texttt{paid} (the Haiku pass adds \texttt{--backbone haiku --cells ... --methods ...}), then \texttt{analyse\_protocol\_v2.py}. Seeds: bootstrap 20261108 (v1), 20261114 (v2), 20261112 (development); random-detection and fault draws are hashes of group and condition names; every run sets \texttt{PYTHONHASHSEED=0}; \texttt{pyproject.toml} and \texttt{uv.lock} pin the environment.
+
+\paragraph{Deviations.}
+Transport and accounting changes (no request content altered): revision 6 retries a connection failure before any byte is sent (up to ten times, 30 s apart); revision 7, after manual review, books an unknown billing outcome after a timeout at its full reserved cost, moves the failed row to an audit table and re-sends the request; revision 8 applies that booking to an HTTP 404 rejection. Haiku inference changes (Haiku answers only): revision 8 omits temperature, which Haiku 5.5's endpoints reject; revision 9 disables reasoning, whose tokens exhausted the 200-token limit (of the first 34 answers, 9 ended at the limit and 6 were empty). Those 34 answers (\$0.0058, one group) are archived unanalyzed. The frozen analysis was run on the completed GPT-4o-mini journal before the Haiku run (approved in advance) and again after it, with identical GPT-4o-mini numbers. Methods, prompts, conditions, metrics and analysis rules were unchanged through revision 9. After the final analysis, revision 10 added Gemini 3.1 Flash-Lite as a post-hoc, exploratory third answering model on the Haiku cells, written to a separate output folder and not reported in this paper; revision 11 re-sends a rate-limited (HTTP 429) request after 30~s, at most ten times, and paces Gemini calls. Neither changed any GPT-4o-mini or Haiku request or result.
+
+\paragraph{Calls, caching and completeness.}
+Each request is sent once per ledger and an identical request is answered from the ledger at no cost, so logged rows are not independent model executions; a failed call records a receipt and halts the session, and no completed call is re-run. In the final analyzed runs every row (3{,}655{,}680 GPT-4o-mini rows; 212{,}520 Haiku rows) has an answer and an outcome. Three earlier GPT-4o-mini attempts halted by transport failures and a first Haiku start are kept as records and not analyzed. A-MemGuard's recorded verdicts are shared by both answer models; Haiku answers are single samples at the model's default temperature. Hosted-model snapshots can change, so replies are recorded but may not regenerate identically.
+
+\paragraph{Cost, resources and availability.}
+The original test cost \$0.578. The completed main evaluation cost \$4.59 (GPT-4o-mini answering, judging and conflict checks \$2.26; published-defence calls \$1.14; Haiku answers \$1.19); halted earlier attempts settled about \$3.07 more. It ran on one macOS laptop with 8 GB of memory (about 9 h retrieval precompute, 18 h context pass including a sleep interruption, 7 h Haiku pass). The repository holds code, tests, manifests, approvals, the protocol text, run scripts, paid summaries and the generated analysis tables; the raw result journals, stored contexts, session ledgers and the vendored third-party tree are local-only and not in the checked-in repository.
