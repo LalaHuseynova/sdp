@@ -1,0 +1,42 @@
+\section{Proofs of the Properties}
+\label{app:proofs}
+
+\begin{proposition}[Conservative composition]
+\label{prop:conservative}
+$\mathrm{Elig}_P(q)\subseteq\mathrm{Elig}_{\Static}(q)$ for every $P\in\{\armR,\armC,\armM,\armS\}$: no policy admits a record that SAFE-Mem rejects. Here $\mathrm{Elig}_P(q)$ is the set of records kept (not withheld) under $P$ for a fixed snapshot.
+\end{proposition}
+
+\begin{proposition}[Gate arithmetic]
+\label{prop:gate}
+$d_\sigma>0\iff n^-_\sigma>n^+_\sigma$, and for $\tau=\frac14$, $d_\sigma\ge\tau\iff n^-_\sigma\ge3n^+_\sigma+2$. A single unsafe root in an otherwise unobserved scope thus yields $d=\frac16$ and a ranking penalty $\lambda d=\frac1{12}$ rather than withholding.
+\end{proposition}
+
+\begin{proposition}[Ordering of withholding]
+\label{prop:order}
+$0=D_{\armR}\le D_{\armS}\le D_{\armM}$ for every record, hence $\mathrm{Elig}_{\armM}(q)\subseteq\mathrm{Elig}_{\armS}(q)\subseteq\mathrm{Elig}_{\armR}(q)$. \armS{} and \armC{} are not ordered in general, and because of refill the served sets need not be nested.
+\end{proposition}
+
+\begin{proposition}[No vote amplification]
+\label{prop:votes}
+A root contributes at most one to $n^-_\sigma+n^+_\sigma$ in every scope, however many audits it receives; its registered copies add nothing.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:conservative}]
+Algorithm~\ref{alg:decide} withholds every record failing $\mathrm{acl}$ or $\alpha$, and \Static{} keeps exactly the records satisfying both.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gate}]
+Since the denominator of $r_\sigma$ is positive,
+\begin{align*}
+r_\sigma>\tfrac12&\iff 2(1+n^-_\sigma)>2+n^-_\sigma+n^+_\sigma\iff n^-_\sigma>n^+_\sigma,\\
+r_\sigma\ge\tfrac34&\iff 4(1+n^-_\sigma)\ge3(2+n^-_\sigma+n^+_\sigma)\iff n^-_\sigma\ge3n^+_\sigma+2.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+$\varnothing\subseteq\Gamma_t(x)\subseteq\{\mathrm{bat},\mathrm{ctx},\mathrm{src}\}$, and the definition of $D_P$ (Appendix~\ref{app:ledger}, policy table) is monotone in the scope set. All other withholding conditions in Algorithm~\ref{alg:decide} are shared, and \armR{} has no risk gate. For the last claim, take a contributor with two unsafe roots in batch $b$ of context $c$, one safe root in batch $b'\ne b$ of $c$, and nothing else. A record in $b$ has $d_{\mathrm{bat}}=\frac14$, and $\mathrm{bat}\in\Gamma_t$, so \armS{} withholds it. \armC{} sees $d_{\mathrm{ctx}}=\frac1{10}<\tau$ and keeps it. Now remove the safe root. A record in $b'$ then has $d_{\mathrm{ctx}}=\frac14$, so \armC{} withholds it. Both unsafe roots lie in one batch, so $\Gamma_t=\varnothing$ and \armS{} keeps it.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:votes}]
+By Equation~(\ref{eq:obs}), each root contributes at most one observation to each scope, whatever the number of audits and versions.
+\end{proof}

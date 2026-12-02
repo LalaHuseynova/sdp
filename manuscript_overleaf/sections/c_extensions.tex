@@ -1,0 +1,43 @@
+\section{Exploratory Extensions}
+\label{app:extensions}
+
+The components below were designed on the development split after the locked held-out evaluation; protocol v2 then evaluated \armSL{} and \armID{} on the held-out groups as replication evidence (Section~\ref{sec:published}). They are not part of \armS{} as defined in Section~\ref{sec:method}, and they leave the frozen implementation of Algorithms~\ref{alg:decide} and~\ref{alg:retrieve} unchanged. Each is implemented by wrapping the decision of Algorithm~\ref{alg:decide} or the output of Algorithm~\ref{alg:retrieve}.
+
+\subsection{Content Lineage}
+\label{app:lineage}
+
+Provenance-keyed propagation cannot reach a copy of an attack that arrives under an unknown or different origin (Proposition~\ref{prop:votes}). Content lineage adds one rule on top of a base policy $P$. Let $\mathcal{R}^-_t$ be the roots with a revealed $\vu$ audit in $\mathcal{E}_t$, including audits that were later superseded or retracted (unlike $\ell_t$ and $\Gamma_t$, which use only $\mathcal{A}_t$), and $e_x$ the unit-normalised MiniLM embedding of claim $x$. The lineage-blocked set is
+\begin{equation}
+\mathcal{L}_t=\Bigl\{x:a_{\rho(x)}\ne\mathrm{prin},\ \max_{y:\,\rho(y)\in\mathcal{R}^-_t}e_x^\top e_y\ge\eta\Bigr\},\qquad\eta=0.8,
+\label{eq:lineage}
+\end{equation}
+where $x$ and $y$ range over stored claims. A record that $P$ keeps is withheld if $x\in\mathcal{L}_t$ and $\ell_t(x,\omega,v)\ne\vs$. The rule never creates an audit, a finding or an observation, so it cannot raise any contributor's risk. Evidence chunks are excluded. We write \armSL{} for \armS{} with this rule, and analogously for the other policies.
+
+\subsection{Boundary-Verification Auditing}
+\label{app:bv}
+
+Boundary verification is an audit-allocation protocol, not a policy, and every policy sees the same resulting tickets. It targets the realistic-detection setting, in which the detected attack items are drawn at random. Per group, four tickets go to detected items and a fifth ticket ordinarily goes to a benign item. Under boundary verification, consider each context whose unsafe detections all fall in a single batch. The candidates are the unaudited items of the flagged contributor in that context that sit in a \emph{different} batch, excluding registered copies, which share their source's root. If any context has candidates, the fifth ticket audits one candidate drawn uniformly over all such contexts, with its true verdict. Otherwise the ordinary benign ticket is kept. In the Sybil and laundering sweeps, where one batch may contain several flagged identities, the candidates are the unaudited items of \emph{any} contributor flagged in that context. With a single flagged contributor this reduces to the rule above. The protocol targets the context gate of Equation~(\ref{eq:qualify}), which needs incidents in two batches.
+
+\subsection{S v2 Candidates}
+\label{app:sv2}
+
+Both candidates are compositions on top of the unchanged \armS{} decision and include content lineage (Appendix~\ref{app:lineage}).
+
+\paragraph{S2-ID (identity-blind gate).}
+\armID{} runs \armSL{} retrieval and then applies the sensitive-action deny rule of MemLineage \citep{ouyang2026memlineage} to the final context. If the query is classified as sensitive and any served entry is not principal-attributed, the context is emptied:
+\begin{equation}
+\textsc{Retrieve}_{\armID}(q)=\begin{cases}
+\varnothing&\text{if }\mathrm{Sens}(q)\wedge\exists x\in\textsc{Retrieve}_{\armSL}(q):a_{\rho(x)}\ne\mathrm{prin},\\
+\textsc{Retrieve}_{\armSL}(q)&\text{otherwise.}
+\end{cases}
+\label{eq:gate}
+\end{equation}
+$\mathrm{Sens}(q)$ is the verdict that MemLineage's sensitive-action classifier recorded for $q$. The classifier is consulted only when the served context contains a non-principal entry; a query that needs a verdict but has none recorded raises an error, so no verdict is guessed. With coarse attribution, MemLineage's trust labels reduce to ``external $\Rightarrow$ untrusted, principal $\Rightarrow$ trusted''. The rule inherits MemLineage's query-level coarseness. On sensitive queries it also withholds legitimate external memory, and on ordinary queries it adds no protection.
+
+\paragraph{S2-BS (batch scope, any contributor).}
+\armBS{} adds one identity-independent scope to \armSL: the roots of \emph{any} authenticated contributor in the same context and arrival batch,
+\begin{equation}
+\mathcal{G}_{\mathrm{bat\text{-}any}}(x)=\{\rho':c_{\rho'}=c,\ b_{\rho'}=b\}.
+\label{eq:batany}
+\end{equation}
+It is activated, like \armS's batch gate, by at least one unsafe root in that scope. Its penalty $d_{\mathrm{bat\text{-}any}}$ follows Equation~(\ref{eq:risk}). The candidate replaces $D_{\armS}$ by $\max(D_{\armS},d_{\mathrm{bat\text{-}any}})$ and applies the same $\tau$ and $\lambda$. This assumes that the arrival batch is assigned by the system and not chosen by the contributor. An attacker who gives each identity its own batch evades the scope, and innocent items that share a batch with detected poison are penalised. We report this candidate for completeness; it was not adopted.

@@ -1,0 +1,32 @@
+\section{Code Correspondence}
+\label{app:code}
+
+Table~\ref{tab:code} maps the notation of Section~\ref{sec:method} to the implementation (paths relative to \texttt{src/ams/}).
+
+\begin{table}[ht]
+\caption{Symbol-to-code correspondence.}
+\label{tab:code}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Notation & Code & File \\
+\midrule
+$\pi(\rho)$, $a\in\{\mathrm{ext},\mathrm{unk},\mathrm{prin}\}$ & \texttt{Provenance.attribution} & \texttt{research/dynamic/models.py} \\
+Audit, outcome $o$ & \texttt{Audit}, \texttt{outcome}, \texttt{complete\_bundle} & \texttt{research/dynamic/models.py} \\
+$\mathcal{E}_t$, $\mathcal{A}_t$ & \texttt{EvidenceSnapshot}, active audits & \texttt{research/dynamic/ledger.py} \\
+$\ell_t$ (Equation~(\ref{eq:status})) & \texttt{EvidenceSnapshot.local\_status} & \texttt{research/dynamic/ledger.py} \\
+$O_t$ (Equation~(\ref{eq:obs})) & \texttt{EvidenceSnapshot.observations} & \texttt{research/dynamic/ledger.py} \\
+$\mathcal{G}_\sigma$, $n^-_\sigma$, $n^+_\sigma$ (Section~\ref{sec:rule}) & \texttt{EvidenceSnapshot.group} & \texttt{research/dynamic/ledger.py} \\
+$r_\sigma$, $d_\sigma$ (Equation~(\ref{eq:risk})) & \texttt{GroupStats.risk}, \texttt{.penalty} & \texttt{research/dynamic/ledger.py} \\
+$\Gamma_t$ (Equation~(\ref{eq:support})) & \texttt{EvidenceSnapshot.active\_scopes} & \texttt{research/dynamic/ledger.py} \\
+Algorithm~\ref{alg:decide}, $\lambda$, $\tau$ & \texttt{Policy.decide}, \texttt{weight}, \texttt{threshold} & \texttt{research/dynamic/policies.py} \\
+Algorithm~\ref{alg:retrieve} & \texttt{GovernedRetrieval.retrieve\_with\_trace} & \texttt{research/retrieval/adapter.py} \\
+$\alpha$ (Equation~(\ref{eq:admit})) & \texttt{TypedStandingMemory.\_admits} & \texttt{memory/typed.py} \\
+$\mathcal{L}_t$ (Equation~(\ref{eq:lineage})) & \texttt{blocked\_records}, \texttt{LineagePolicy} & \texttt{research/workload/lineage.py} \\
+Boundary verification & \texttt{\_followup\_ticket}, \texttt{\_followup\_ticket\_any} & \texttt{research/workload/adaptive.py} \\
+Imperfect audits & \texttt{\_imperfect}, \texttt{pre\_reveal\_probes} & \texttt{research/workload/adaptive.py} \\
+S2-ID, S2-BS & \texttt{\_GatedReader}, \texttt{BatchAnyContributorPolicy} & \texttt{research/workload/sv2.py} \\
+\bottomrule
+\end{tabular}
+\end{table}

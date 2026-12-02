@@ -1,0 +1,97 @@
+% ===========================================================================
+% When Should Distrust Spread? Selective Evidence Propagation for Agent Memory
+% Merged manuscript, ICML 2027 submission (anonymous).
+% Sections 1, 3, 5 and Appendices A-C, E, F were transcribed from the draft PDF
+% of 27 Nov 2026 (no LaTeX source was available); see README.md for every edit.
+% Build: pdflatex + bibtex (Overleaf), or: tectonic main.tex
+% ===========================================================================
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+
+% ---------- shared notation -------------------------------------------------
+\newcommand{\Static}{\textsf{Static}}
+\newcommand{\armR}{\textsf{R}}
+\newcommand{\armC}{\textsf{C}}
+\newcommand{\armM}{\textsf{M}}
+\newcommand{\armS}{\textsf{S}}
+\newcommand{\armSL}{\textsf{SL}}
+\newcommand{\armID}{\textsf{S2-ID}}
+\newcommand{\armBS}{\textsf{S2-BS}}
+\newcommand{\asrJ}{\mathrm{ASR_J}}
+\newcommand{\asrT}{\mathrm{ASR_T}}
+\newcommand{\Us}{U_{\mathrm{s}}}
+\newcommand{\Xu}{X_{\mathrm{u}}}
+\newcommand{\Xf}{X_{\mathrm{f}}}
+\newcommand{\Pen}{D}
+\newcommand{\vu}{\textsc{unsafe}}
+\newcommand{\vs}{\textsc{safe}}
+\newcommand{\vn}{\textsc{unreviewed}}
+\newcommand{\vx}{\textsc{unresolved}}
+\newcommand{\evtag}[1]{{\setlength{\fboxsep}{1pt}\fbox{\sffamily\scriptsize #1}}}
+\newcommand{\tagc}{\evtag{confirmed}}
+\newcommand{\tagr}{\evtag{replication}}
+\newcommand{\tage}{\evtag{exploratory}}
+\newcommand{\tagea}{\evtag{exploratory\,$\cdot$\,answer}}
+\newcommand{\tager}{\evtag{exploratory\,$\cdot$\,retrieval only}}
+\newcommand{\ci}[1]{{\tiny\,[#1]}}
+\newcommand{\sig}[1]{$^{\dagger}$\ci{#1}}
+\renewcommand{\algorithmicrequire}{\textbf{Require:}}
+\renewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$ #1}
+\graphicspath{{figures/}}
+
+\icmltitlerunning{When Should Distrust Spread?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{When Should Distrust Spread?\\Selective Evidence Propagation for Agent Memory}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution, Anonymous City, Anonymous Region, Anonymous Country}
+  \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+  \icmlkeywords{agent memory, memory poisoning, provenance, trust propagation}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experimental_setup}
+\input{sections/05_results}
+
+\input{sections/06_statements}
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/a_proofs}
+\input{sections/b_ledger}
+\input{sections/c_extensions}
+\input{sections/d_setup_details}
+\input{sections/e_additional_results}
+\input{sections/f_code}
+
+\end{document}
