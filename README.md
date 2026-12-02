@@ -749,6 +749,11 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-03 (Windows machine): Pulled main; v4 now uses the teammate's hand-illustrated Figure 1
+
+- **Done:** fetched `origin/main` (no commits beyond `63fe470`, already merged into the branch) and fast-forwarded local `main` to it. Applied the teammate's Figure 1 change to `output/paper_merged_20261202_locomo_v4/`: copied `figures/intro/fig1_playful.pdf` and switched the one `\includegraphics` line in `sections/01_introduction.tex` (caption unchanged, TikZ version still in `figures/intro/`). Recompiled: exit 0, 34 pages, 0 undefined references, 0 overfull boxes, body still ends on p. 8; page 2 checked by eye. v4 PDF and Overleaf zip updated.
+- **Committed locally** on `paper-locomo-results-20261203`; not pushed yet.
+
 ### 2026-12-03 (Windows machine): Pushed the LoCoMo paper work to branch `paper-locomo-results-20261203`
 
 - **Done:** committed the merged-paper versions with LoCoMo (`output/paper_merged_20261202_locomo{,_v2,_v3,_v4}` + PDFs + Overleaf zips), `paper_drafts/20261202/` and this README log (`7fd8546`). Merged the teammate's latest `origin/main` (hand-illustrated Figure 1, `63fe470`) without conflicts and pushed the branch; `main` itself was not changed. Scanned the staged diff for keys and e-mail addresses: none found.
