@@ -749,6 +749,13 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-03 (Windows machine): Pushed the LoCoMo paper work to branch `paper-locomo-results-20261203`
+
+- **Done:** committed the merged-paper versions with LoCoMo (`output/paper_merged_20261202_locomo{,_v2,_v3,_v4}` + PDFs + Overleaf zips), `paper_drafts/20261202/` and this README log (`7fd8546`). Merged the teammate's latest `origin/main` (hand-illustrated Figure 1, `63fe470`) without conflicts and pushed the branch; `main` itself was not changed. Scanned the staged diff for keys and e-mail addresses: none found.
+- **Not committed** (not from this work; owner to decide): the root-level `2511.10720v1 llm sanitization.pdf`, `CLAUDE_MEMORY_TRANSFER.md`, `LoCoMo_SAFE-Mem_results_tables_20261128.pdf`, `PISanitizer_presentation.pptx` and the `overleaf_20261129_*` zips/PDF.
+- **Note:** v4 still uses the earlier TikZ Figure 1; the teammate's new hand-illustrated Figure 1 is only in `output/paper_merged_20261202_fig1playful/`.
+- **Next:** open a pull request into `main` when the owner wants it reviewed.
+
 ### 2026-12-02 (Windows machine): Results v4: team review applied (tables back, retitled subsections), still 8 pages (free)
 
 - **Owner request:** apply the team's review of v3. Main points: restore the key tables (v3 was "too table-light"), keep Figure 5 (spread), move Figure 4 to the appendix if space requires, rewrite the intro and 5.5, retitle 5.1/5.2/5.3, separate missed from wrong audits, keep the failed innocent-protection test explicit, add denominators and margins, avoid synergy claims.
