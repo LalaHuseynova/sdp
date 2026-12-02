@@ -1,0 +1,39 @@
+
+% ---------------------------------------------------------------------------
+% Results appendix not included in this package.
+
+% ---------------------------------------------------------------------------
+\newpage
+\section{Code Correspondence}
+\label{app:code}
+
+\Cref{tab:code} maps the notation of \cref{sec:method} to the implementation
+(paths relative to \texttt{src/ams/}).
+
+\begin{table}[!ht]
+  \caption{Symbol-to-code correspondence.}
+  \label{tab:code}
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Notation & Code & File \\
+    \midrule
+    $\prov(\rootof)$, $\attr \in \{\ext, \unk, \prin\}$ & \texttt{Provenance.attribution} & \texttt{research/dynamic/models.py} \\
+    Audit, outcome $o$ & \texttt{Audit}, \texttt{outcome}, \texttt{complete\_bundle} & \texttt{research/dynamic/models.py} \\
+    $\Ev_t$, $\Act_t$ & \texttt{EvidenceSnapshot}, active audits & \texttt{research/dynamic/ledger.py} \\
+    $\loc_t$ (\cref{eq:local-status}) & \texttt{EvidenceSnapshot.local\_status} & \texttt{research/dynamic/ledger.py} \\
+    $\obs_t$ (\cref{eq:root-observation}) & \texttt{EvidenceSnapshot.observations} & \texttt{research/dynamic/ledger.py} \\
+    $\Grp_\sigma$, $\nU_\sigma$, $\nS_\sigma$ (\cref{sec:method-risk}) & \texttt{EvidenceSnapshot.group} & \texttt{research/dynamic/ledger.py} \\
+    $\risk_\sigma$, $\pen_\sigma$ (\cref{eq:risk}) & \texttt{GroupStats.risk}, \texttt{.penalty} & \texttt{research/dynamic/ledger.py} \\
+    $\Supp_t$ (\cref{eq:support}) & \texttt{EvidenceSnapshot.active\_scopes} & \texttt{research/dynamic/ledger.py} \\
+    \cref{alg:decide}, $\lambda$, $\tau$ & \texttt{Policy.decide}, \texttt{weight}, \texttt{threshold} & \texttt{research/dynamic/policies.py} \\
+    \cref{alg:retrieve} & \texttt{GovernedRetrieval.retrieve\_with\_trace} & \texttt{research/retrieval/adapter.py} \\
+    $\adm$ (\cref{eq:admission}) & \texttt{TypedStandingMemory.\_admits} & \texttt{memory/typed.py} \\
+    $\mathcal{L}_t$ (\cref{eq:lineage}) & \texttt{blocked\_records}, \texttt{LineagePolicy} & \texttt{research/workload/lineage.py} \\
+    Boundary verification & \texttt{\_followup\_ticket}, \texttt{\_followup\_ticket\_any} & \texttt{research/workload/adaptive.py} \\
+    Imperfect audits & \texttt{\_imperfect}, \texttt{pre\_reveal\_probes} & \texttt{research/workload/adaptive.py} \\
+    \armS{}2-ID, \armS{}2-BS & \texttt{\_GatedReader}, \texttt{BatchAnyContributorPolicy} & \texttt{research/workload/sv2.py} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

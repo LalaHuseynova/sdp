@@ -1,0 +1,96 @@
+% ===========================================================================
+% When Should Distrust Spread? Selective Evidence Propagation for Agent Memory
+% Merged manuscript, ICML 2027 submission (anonymous). Assembled 2 Dec 2026 from:
+% 2 Dec 2026: Figure 1 replaced by the hand-illustrated version (figures/intro/fig1_playful.pdf;
+%   source: output/figures/fig1_playful_20261202/src/make_fig.py). TikZ version kept in figures/intro/.
+%   - authors' version of 29 Nov 2026 (output/overleaf_20261129_appendix_figs):
+%       Introduction + Figure 1, Methodology + method figure (draft),
+%       Appendices A-B (proofs, ledger), C (extensions, SL/S2-ID figures), F (code)
+%   - manuscript of 28 Nov 2026 (manuscript_overleaf.zip):
+%       Abstract (reworded to match Sections 1 and 3), Related Work,
+%       Experimental Setup + Figure, Results, Statements,
+%       Appendices D (setup details), E (additional results)
+% Build: pdflatex + bibtex (Overleaf), or: tectonic main.tex
+% ===========================================================================
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{stfloats}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\providecommand{\RETURN}{\STATE \textbf{return} }
+\renewcommand{\algorithmicrequire}{\textbf{Require:}}
+\renewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$~#1}
+
+\input{macros}
+\newcommand{\extstyle}{figures/appendix/ext_style}
+\makeatletter
+\newcommand{\inputtable}[1]{\@@input #1 }
+\makeatother
+\graphicspath{{figures/}}
+
+\icmltitlerunning{When Should Distrust Spread?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{When Should Distrust Spread?\\Selective Evidence Propagation for Agent Memory}
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution, Anonymous City, Anonymous Region, Anonymous Country}
+  \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+  \icmlkeywords{agent memory, memory poisoning, provenance, auditing, LLM agents}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experimental_setup}
+\input{sections/05_results}
+
+\input{sections/06_statements}
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/a_b_proofs_ledger}  % A: proofs, B: ledger (authors' version)
+\input{sections/c_extensions}       % C: extensions + SL/S2-ID figures (authors' version)
+\input{sections/d_setup_details}    % D (manuscript)
+\input{sections/e_additional_results} % E (manuscript)
+\input{sections/f_code}             % F: code correspondence (authors' version)
+
+\end{document}
