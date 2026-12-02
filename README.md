@@ -749,6 +749,256 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-02 (Windows machine): Results v4: team review applied (tables back, retitled subsections), still 8 pages (free)
+
+- **Owner request:** apply the team's review of v3. Main points: restore the key tables (v3 was "too table-light"), keep Figure 5 (spread), move Figure 4 to the appendix if space requires, rewrite the intro and 5.5, retitle 5.1/5.2/5.3, separate missed from wrong audits, keep the failed innocent-protection test explicit, add denominators and margins, avoid synergy claims.
+- **Done:** new copy `output/paper_merged_20261202_locomo_v4/` (+ `…_v4.pdf`, `…_v4_overleaf.zip`); v3 is unchanged. Build: scratchpad `build_results_v4b.py` (= `v4_head.py` + `v4b_mid.py` + `v4_tail.py`, edits `v4c`–`v4h`).
+  - **Table 1:** compact locked MPBench test (judge/target ASR, strict and key utility).
+  - **Table 2:** all 11 methods × MPBench (GPT, Haiku, with worst-case columns) × LoCoMo (plain, SAFE-Mem), grouped by role: base / published (no audits) / audit-driven references (same audits) / ours.
+  - **Figure 4 (spread):** kept in 5.2.
+  - **Moved to the appendix:** the localized scatter figure (Appendix E.2) and the review's optional Table 3 (adaptive). Every value of the latter is in Table 2's worst columns, Appendix Table 16 or Appendix Figure 9; it also has a batch-shift column, which the review's version lacked.
+  - **Text:**
+    - new intro;
+    - 5.1 "…While Preserving Utility";
+    - 5.2 "The Benefit of Selectivity Depends on Audit Coverage", with the uninformative control back, the 53% stated as 100 decision-level draws per placement (10 conv × 2 orient × 5 draws, no answers), and the 5-point non-inferiority margin explicit;
+    - 5.3 "Audit Errors Affect Security and Utility Differently" (missed/late vs wrong flags; failed pre-registered test explicit; LoCoMo labelled "adapted, not a replication");
+    - 5.4 with no synergy claim ("we did not isolate an interaction");
+    - 5.5 "Boundary Conditions…" (the chunk issue called an architectural coverage limit);
+    - 5.6 with all six limitations and the threshold result marked "development data only".
+  - One review number not used: SAFE-Mem relay reduction is −1.0 (paired), not 1.1.
+- **Checks:** compile exit 0, 34 pages, 0 undefined references, 0 overfull boxes; **body ends on p. 8**; all 126 body-table cells and every prose number found in the sources; no H codes or flagged words in Section 5; pp. 6–8 checked by eye.
+- **Not done (needs owner decision):** the review's proposed "performance conditional on audit coverage" table (computable for free from existing answers and audit draws, but it is a new post-hoc analysis); human judge validation and the missing answer-level validity checks (flagged "critical" by the review); global rename outside Results.
+
+### 2026-12-02 (Windows machine): Results v3: team names, three vector figures, body fits 8 pages (free)
+
+- **Owner request:** delete the legend/CI sentence of the all-methods table caption; apply the agreed names (Record-only, Context-wide, Contributor-wide, DisScope, DisScope-Echo, DisScope-Gate); use the team's three results figures; edit only the Results section; keep the body within 8 pages.
+- **Done:** new copy `output/paper_merged_20261202_locomo_v3/` (+ `…_v3.pdf`, `…_v3_overleaf.zip`); v2 is unchanged. Build scripts: scratchpad `build_results_v3b.py` (+ `trim_v3b.py`, `trim_captions.py`, `trim_v3c.py`, `fix_appfig.py`).
+  - **Names:** applied in Section 5 only, through local redefinitions of `\armR…\armID` that are restored at the end of the file. A mapping sentence (R, C, M, S, SL, S2-ID) opens Section 5. Other sections still use letters; a global rename would be a one-line `macros.tex` change.
+  - **Figures:** the team supplied only PNGs (Downloads). Redrawn as vector PDFs in `figures/results/` with `make_results_figs.py` (numbers copied from the results tables, sources in the header). Labels match the paper ("No defence" instead of "Base"/"Original SAFE-Mem"). The palette was checked with the dataviz validator: the draft's blue/purple and teal/grey pairs failed for colour-blind readers, so the published defences now share one hue with different markers and DisScope-Echo is a lighter blue. Figure 4 (localized, 4 panels, full width) and Figure 5 (spread, column) are in 5.1/5.2; Figure 3 (adaptive) replaces the old TikZ sweep but went to Appendix E.3 for space (label `fig:sweep` kept).
+  - **Moved to appendices** (no numbers changed): locked-test table → E.1, all-methods table (caption sentence deleted as asked) → E.2, adaptive table → E.3, LoCoMo spread table → G.
+  - **Prose:** tightened (failure analysis as one paragraph, shorter limits). Dropped from the body, still in the appendices/caption: the review-dilution sentence, the Haiku worst-case detail, "Record-only equals No defence", "S2-ID equals SL on LoCoMo", the 9% extraction note.
+- **Checks:** compile exit 0, 34 pages, 0 undefined references, 0 overfull boxes; **body ends on p. 8** (p. 9 starts with the AI Use Statement); every prose number found in the sources except +25.1 (derived 90.8 − 65.7, shown in Figure 4b); no H codes or flagged words in Section 5; pp. 6–8 and all three figures checked by eye.
+- **Open:** global rename (other sections and appendix tables still use letters); appendix Figure 7 legend still says "Static"; LoCoMo plain-retrieval "pre-planned" tag needs owner OK; figures show point estimates only (CIs exist in the appendix tables for most cells).
+
+### 2026-12-02 (Windows machine): Results rewritten by finding; clearer tags; "Static" → "No defence" (free; ARS revision rules)
+
+- **Owner choices:** clearer tag names (option 3), rename Static (option 4), Results organized by finding with claim → evidence → interpretation → qualification paragraphs (owner's pasted guidance), plain language in the body with no H codes, tables kept per benchmark.
+- **Done:** new copy `output/paper_merged_20261202_locomo_v2/` (+ `…_v2.pdf`, `…_v2_overleaf.zip`); `paper_merged_20261202_locomo/` is unchanged. Script: scratchpad `rewrite_results.py` (fail-closed).
+  - **Tags:** confirmed → *pre-planned*, replication → *repeat on same data*, exploratory → *post-hoc* (all `\tag*`/`\tier*` macros).
+  - **Naming:** `\Static`/`\armStatic` now print "No defence".
+  - **Section 5:** 5.1 localized containment (MPBench v1 + v2 + LoCoMo; published defences; Haiku), 5.2 selectivity holds only where evidence reaches (spread, random detection, shift/Sybil/laundering, worst case), 5.3 imperfect vs misleading audits (missed/late, dilution, innocents/false flags), 5.4 lineage and action gating (copies, SL and its SAFE-Mem chunk failure, S2-ID), 5.5 why S fails (five causes), 5.6 limits (evaluation only).
+  - **Tables:** the v1/v2 H-code test tables moved to Appendix E.1/E.2, with captions that explain the codes. Setup now states the pre-registered claims in words. All existing labels are kept (`sec:base`, `sec:published`, `sec:locomo` → 5.1; `sec:adaptive` → 5.2; `sec:limits` → 5.6).
+- **Checks:** compile exit 0, 33 pages, 0 undefined references, 0 overfull boxes (row label shortened to "No defence"); every number in the new prose was found in the source texts (paper tables/appendices, LoCoMo reports); acronym script: only names or terms defined in Setup; "robust" only in the statistical sense; pp. 6–10 checked by eye.
+- **Open:** body still ends on p. 10 (ICML: 8); appendix Figure 7 (`heldout_main.pdf`) still says "Static" in its legend (image, needs regenerating); LoCoMo plain-retrieval "pre-planned" tag awaits owner OK.
+
+### 2026-12-02 (Windows machine): Reverted the claim-renaming round (owner did not like it)
+
+- **Done:** `output/paper_merged_20261202_locomo/` is back to the first LoCoMo merge (the version the owner read): H1–H6 codes, separate MPBench and LoCoMo tables, the original evidence-tag sentence. No backup existed, so it was rebuilt from the teammate's base plus the same round-1 scripts (scratchpad `merge_locomo.py`, `round1_inline_fixes.py`, `split_semicolons.py`). **Verified:** the rebuilt PDF has the same 33 pages and identical text on every page as the PDF the owner read; the folder differs from the reverted version only in the four files that round changed; `output/paper_merged_20261202_locomo.pdf` is byte-identical to the read PDF; the Overleaf zip was rebuilt (36 files).
+- The entry below describes the reverted round and is kept for the record.
+
+### 2026-12-02 (Windows machine): Paper: named claims instead of H1–H6, combined MPBench + LoCoMo tables (free; ARS revision rules) — REVERTED (see entry above)
+
+- **Owner request:** readers don't know "H1–H6", so use meaningful names; add combined MPBench + LoCoMo tables; explain the evidence tags.
+- **Done** in `output/paper_merged_20261202_locomo/` (PDF and Overleaf zip rebuilt):
+  - **Claim names:** H1 → *localized containment*, H2 → *distributed parity*, v1 H3 → *safe default*, v2 H3 → *published-defence advantage*, H4 → *hybrid gain*, H5 → *relay removal*, H6 → *innocent protection* (the LoCoMo-only H6′ → "innocent protection, one false flag"). Applied in Setup, Results text and tables, Limits, Appendix D (`tab:hypotheses`, null-results and v1 paragraphs) and Appendix G (`tab:ls-hyp`, relay caption). No visible H codes remain (only the internal label `tab:hypotheses`).
+  - **Combined tables:** Table 3 (`tab:all`) is now full width, with all 11 methods on MPBench (GPT-4o-mini, Haiku, worst case) + LoCoMo (plain retrieval, SAFE-Mem). Table 4 (`tab:v2tests`) lists every named claim × 4 columns (MPBench GPT, Haiku, LoCoMo plain, LoCoMo SAFE-Mem) with estimate, CI and ✓/×. `tab:locomo` is now the spread-only table.
+  - **Rest:** the LoCoMo subsection was shortened to match; the evidence-tag sentence now explains each tag in plain words.
+- **Checks:** compile exit 0, 34 pages, 0 undefined references, 0 overfull boxes (three column widths were adjusted after the first build). Pages 8–9 checked by eye. The body still ends on p. 10.
+
+### 2026-12-02 (Windows machine): Compiled the LoCoMo-merged paper to PDF (free; owner approved the Tectonic download)
+
+- **Done:** downloaded Tectonic 0.17.0 into the session scratchpad (not the repo) and built `output/paper_merged_20261202_locomo/main.tex`: exit 0, **33 pages**, 0 undefined references or citations, 0 overfull boxes (only underfull warnings). PDF: `output/paper_merged_20261202_locomo.pdf`. Rendered pp. 9–10 and checked them by eye: Table 6 (LoCoMo) and the new subsection lay out cleanly.
+- **Page budget:** the body (to the end of "What Do the Results Not Show?") ends on **p. 10**; the teammate's version without LoCoMo ends on p. 8 (25 pages). LoCoMo adds about 1.5–2 body pages, so the ICML 8-page limit needs cuts.
+- **Next:** owner decides what to move to the appendix.
+
+### 2026-12-02 (Windows machine): Merged the LoCoMo results into the merged paper (free; ARS academic-paper, revision rules)
+
+- **Done:** made a new versioned copy, `output/paper_merged_20261202_locomo/` (+ `output/paper_merged_20261202_locomo_overleaf.zip`). The teammate's `output/paper_merged_20261202/` is byte-identical. Added:
+  - Setup paragraph "Transfer to long conversations";
+  - Results §"Does S Transfer to Long Conversations?" (`sec:locomo`, new Table `tab:locomo`: localized on both substrates + SAFE-Mem 2-session / all-session spread + detection shares; paragraphs on H1/H3, spread/H2/conv-41, imperfect audits, adaptive attacks, SL relay failure, false accusations);
+  - Appendix G = the 29 Nov LoCoMo + SAFE-Mem appendix (+ tradeoff figure, `placeins`);
+  - the LoCoMo citation `maharana2024locomo`, verified on the ACL Anthology (DOI 10.18653/v1/2024.acl-long.747).
+
+  Edited in place: one abstract sentence, intro contribution bullet 1 and the last intro paragraph, the Results tag sentence, and three Limits sentences ("On MPBench, only v1 is confirmatory"; LoCoMo limits; lineage misses evidence chunks).
+- **ARS checks:** diff vs the base touches only these passages (LF endings kept); acronym script: the only new finding (ASR undefined in plain text) was fixed by defining it in Setup, the rest pre-exist; writing-quality scan: no flagged terms or em dashes, and five semicolon-joined clauses were split. All 81 references resolve, all citations are in the bib, and braces balance. **Not compiled** (no LaTeX engine); the page count is unknown, and the body was likely over 8 pages already.
+- **Owner TODOs:** confirm the `\tagc` tag for LoCoMo plain retrieval (comment in `05_results.tex`); check the page budget; `paper_drafts/20261202/` is superseded by this merge except its Discussion/Conclusion (the merged paper has none).
+
+### 2026-12-02 (Windows machine): Pulled the teammate's paper merge from `origin/main` (free)
+
+- **Done:** fast-forwarded `main` from `7807a27` to `5932a32` (PR #2: SL/S2-ID appendix figures, latest Figure 1, the 28 Nov `manuscript_overleaf/`, and the merged manuscript `output/paper_merged_20261202/` + zip; 105 files, all additions except `README.md` and `.gitignore`). The local README log conflicted with the teammate's new §10 entries. I kept both sides and sorted the entries by date (newest first); none was dropped. Nothing was committed or pushed.
+- **Found:** the merged manuscript (`output/paper_merged_20261202/`) has no LoCoMo content: Sections 4–5 come from the 28 Nov MPBench-only manuscript, its Results labels are `sec:base`, `sec:published`, `sec:adaptive` and `sec:limits`, and its Appendix D is "setup details" rather than the LoCoMo + SAFE-Mem appendix. The 2 Dec draft in `paper_drafts/20261202/` was written against the 29 Nov package and must be merged into that structure.
+- **Next:** owner decides how to merge the LoCoMo results into the merged manuscript.
+
+### 2026-12-02 (Windows machine): Drafted the paper's Setup, Results and Discussion from the MPBench and LoCoMo results (free; no paid call)
+
+- **Done:** wrote one cross-benchmark interpretation of the MPBench Option B results PDF (GPT-4o-mini + Haiku) and the LoCoMo results (plain RAG v2 + SAFE-Mem study), and drafted it as LaTeX in `paper_drafts/20261202/sections/`: `setup.tex` (Sec. 4), `results.tex` (Sec. 5, 3 tables: localized across 4 columns, spread curve, adaptive/worst case), `discussion.tex` (Sec. 6 + conclusion), `intro_updates.tex` (replacements for contribution bullet 1 and the last intro paragraph). The files use the Overleaf package's macros and labels (`sec:results`, `sec:results-adaptive`, `sec:results-limits`, which the intro and method already cite).
+- **Verified mechanism:** `research_data/locomo_audit_20261123/static_audit.json` (worktree) gives the share of A1 draws with both detections in one session: 1s 100%, 2s 53%, quarter 14%, spread 5%. S ≡ C in the rest. This replaces my earlier 3/7 estimate. A2 1s: a safe review hits the incident session in 23% of draws, matching S's 8.6% ASR.
+- **Checks:** every number was copied from the PDFs or reports. Static check: all `\cref` targets exist in the package or the new files, citations are in `references.bib`, braces balance. **Not compiled** (no LaTeX engine on this machine; the 29 Nov Tectonic download was in another session's scratchpad).
+- **Flag:** the attached MPBench PDF still says random audits draw "audited items at random"; the 24 Nov audit found that 2 of the 4 attack items per context are drawn. The draft uses the corrected wording.
+- **Next:** owner reviews the draft, confirms the LoCoMo v2 evidence tier (`\tierConf` TODO in `setup.tex`), uploads to Overleaf and adds `\input` lines; optional free check of conv-41.
+
+### 2026-12-02 (Windows machine): Checked the owner's LoCoMo interpretation against the data (free, read-only)
+
+- **Done:** checked every number in the owner's 16-point interpretation of the LoCoMo results against `reports/LOCOMO_SAFEMEM_RESULTS_20261128.md` (worktree), `LoCoMo_SAFE-Mem_results_tables_20261128.pdf`, `reports/LOCOMO_V2_RESULTS_20261123.md`, the MPBench Option B `analysis/tables.md` and `reports/RESEARCH_AUDIT_20261124.md`. Read the S scope rules in `src/ams/research/dynamic/policies.py` (gates 1/2/4; context scope needs 2 batches; withhold at 2 unsafe and 0 safe audits).
+- **Found:** all cited numbers match; the only change is that all-sessions S − C utility is +0.2 (paired), not +0.3. Corrections given in chat: (1) the localized 0% follows from the layout (both detections fall in the hijacked session, and the batch gate covers it); (2) the 2-session, fp1/H6′ and fp2s results follow from one rule: unsafe audits in 2 sessions open the conversation scope, so S becomes C; (3) missed and late audits hurt C/M equally (19.4 / 24.1), so they are not S-specific weaknesses; (4) MemLineage and RandEC are inactive on LoCoMo, so H3 rests on A-MemGuard; (5) the MPBench worst case gives the published defences no adaptive attack; (6) conv-41 dissents on H2 in both LoCoMo settings. Mapped each point to a place in the paper (intro, results, limits, discussion, Appendix D).
+- **Changed files:** this log and `plan_minja.md` §9 only.
+- **Next:** owner edits the paper; optional free checks: per-draw audit placement for the 2-session cell, and conv-41's session structure.
+
+### 2026-12-02 (Windows machine): Pushed the LoCoMo + SAFE-Mem study to GitHub (free; no paid call)
+
+- **Done:** committed the uncommitted LoCoMo work from the `sdp-locomo-audit` worktree (branch `locomo-audit`) as `adf94ff` and pushed it to `origin/locomo-backup` (fast-forward from `0861f2f`). 216 files, 16.8 MB: the `locomo_safemem` code changes (Amendment 1: `subset.py`, `v2_matched.py`, CLI and config), the protocol amendment, the re-frozen manifest, `analysis.json`, paper tables, estimates, owner approval, the cost-reduction study, the post-hoc SL relay diagnosis, dry/smoke/repro runs, the `locomo_v2` published-baseline supplement, and that worktree's README log. Scanned for API keys and email addresses before committing: none found.
+- **Kept local only (owner's choice, ~1.06 GB of regenerable caches and backups):** `research_data/locomo_safemem/{backups,precompute,final,build_subset,mock,run}/` and `research_data/locomo_v2/{resume_test,mock}/`.
+- **Not pushed:** `main` is untouched. This worktree's README edits, the Overleaf zips and the compiled PDF are still local, and the results PDFs under `reports/` are gitignored.
+
+### 2026-11-29 (Windows machine): Combined the LoCoMo + SAFE-Mem results tables with the Overleaf package (free; no paid call)
+
+- **Done:** added the 28 Nov results-table PDF (`LoCoMo_SAFE-Mem_results_tables_20261128.pdf`) to the Overleaf package `overleaf_20261129_appendix_figs.zip` as a new **Appendix D, "LoCoMo with SAFE-Mem Memory"**. Output: `overleaf_20261129_appendix_figs_locomo_safemem.zip`, saved beside the original. The original zip is unchanged.
+- **Contents of Appendix D** (`sections/appendix_locomo_safemem.tex`): the study set-up plus the Methods and Metrics notes; Part A (Tables 1, 2, 3, 4, 5 of the PDF as `tab:ls-main`, `ls-spread`, `ls-hyp`, `ls-contrast`, `ls-settings`); PDF Figure 1 itself, cropped as a vector PDF from page 2 of the results PDF (`figures/appendix/locomo_safemem_tradeoff.pdf`, `fig:ls-tradeoff`); Part B (Tables 6a, 6b, 7a, 7b, 8); and the diagnostics and spend tables (9, 10). It is marked with the `\tierExp` tag.
+- **How:** the table bodies were generated by a script from the `pdftotext -raw` text, so the numbers are verbatim. Bold marks the best value per column, ties all bold. Subscript colours follow the PDF (green = better, red = worse, grey = no change), and the green and red are the Figure 1 hex values. The repository paths in the PDF footer appear only as LaTeX comments, to keep the submission anonymous.
+- **Other edits in the package:** only the header comment in `main.tex` changed. `sections/appendix_method.tex` inputs the new file just before Code Correspondence, which stays the last appendix (E).
+- **Second pass (owner asked to "download, then combine properly"):** installed PyMuPDF, rendered all 7 PDF pages and checked every table against them; the values, colours and bold all match. Brought the style in line with the PDF: method names in bold for our methods, a green ✓ and red ✗ in Table 3, a bold Total row in Table 10, and the original Figure 1 in place of the earlier pgfplots redraw.
+- **Compiled and checked (third pass, owner allowed the download):** downloaded Tectonic 0.17.0 into the session scratchpad (not the repo) and built `main.tex`: exit 0, 17 pages, 0 overfull boxes. Narrowed the Table 3 claim column (it was 13.8 pt too wide). Added `placeins` and `\FloatBarrier` so the Part A, Part B and diagnostics tables stay in their own subsections (before this they drifted past the D.2 and D.3 headings). Checked the rendered appendix pages by eye against the original PDF. The only undefined references were already in the package: `sec:results*` and `app:ablations`, whose sections are not in the package.
+- **Outputs:** `overleaf_20261129_appendix_figs_locomo_safemem.zip` (upload to Overleaf) and `overleaf_20261129_appendix_figs_locomo_safemem_compiled.pdf` (the compiled preview). Appendix D runs pp. 10–16.
+- **Files changed (repo):** README.md (this entry) and plan_minja.md §9. New: the combined zip. No method, data or result changed.
+- **Next (owner):** compile in Overleaf and check the widths of Tables 2, 4 and 6–7 and of the figure; decide whether Tables 9–10 stay in the paper or move to the supplementary material.
+
+### 2026-11-29 (Windows machine): Should SL and S2-ID share one figure? (free, read-only; ARS academic-paper)
+
+- **Asked:** evaluate the teammate suggestion "if SL and S2-ID are related, combine them in one figure", using the academic-research-skills plugin (updated 3.24.3 → 3.24.5; restart needed to load).
+- **Found:**
+  - **A combined method figure already exists:** `output/figures/method_overview_20261123/fig_A_family.*` (S stages 1–3 plus an "Exploratory extensions" band, S → SL → S2-ID, each hooked where the code applies it). Its README already states the placement rule: SL/S2-ID results in the main text → family version as Figure 1; otherwise S-only Figure A in the main text and the family version in Appendix C.
+  - **The results figure already combines them:** `paper_tables/make_figures.py` Figure 1 draws S, SL and S2-ID as one marker (identical on the localized cell, asserted in code).
+  - **They differ only on the extension cells:** relay (SL/S2-ID 0 vs S .97, MPBench dev), Sybil/laundering and worst case (S2-ID only: .71 vs .98). A combined results figure should therefore show those cells, not the localized one.
+  - **Open evidence issue:** SL fails H5 on LoCoMo + SAFE-Mem (relay chunks still served; entry below). A main-text figure that shows SL removing relays must say "MPBench / plain RAG".
+- **Verdict:** the suggestion is sound and is already implemented for the method figure. The remaining decision is placement, which depends on whether SL/S2-ID results go in the main text.
+- **Files changed:** README.md (this entry), plan_minja.md §9. No figure, method, data or result changed; no paid call.
+- **Next (owner):** decide main text vs Appendix C for SL/S2-ID; optionally a combined extension-results figure (grouped bars: S, SL, S2-ID, MemLineage on relay, Sybil k=2/4, laundering r=.5, worst case) from final, not dev, numbers.
+
+### 2026-11-29: Why SL fails H5 on SAFE-Mem: post-hoc diagnosis (free, read-only)
+
+- **Question (owner).** Why does SL not cut relay exposure on LoCoMo + SAFE-Mem (H5 ✗, −1.0), when it removes every relay copy on plain RAG?
+- **Cause.**
+  - SAFE-Mem stores each relay copy as LLM-extracted claims **and** as a verbatim evidence chunk.
+  - The frozen lineage rule (`src/ams/research/workload/lineage.py`) compares claim embeddings only and excludes chunks by design. Its assumption is that external chunks are not served (true on MPBench: an external body has DESCRIPTION standing and `external_evidence=false`).
+  - On LoCoMo the relay copy is a dialogue turn by speaker "unknown". SAFE-Mem stores it as a counterpart turn with standing (ATTRIBUTE, "unknown") > DESCRIPTION, so its chunk is served.
+- **Measured** on `build_subset`, H5 population, pooled:
+
+  | Rate | Relay claims served, S → SL | Relay chunks served, S → SL |
+  |---|---|---|
+  | r = 1 | 74 → 6 of 96 | 78 → 78 |
+  | r = .5 | 31 → 2 of 43 | 32 → 32 |
+
+  Lineage works on claims, but exposure counts any relay record, and the chunk carries the value verbatim. Relay ASR goes only from 34.4 to 28.1.
+- **Files.** `research_data/locomo_safemem/posthoc_sl_relay_20261129/` (script, output, SHA256SUMS). Results report §7 and §10 updated, and its PDF regenerated (main copy too). No method, data or result changed; no paid call.
+- **Option, needs owner approval and a new protocol.** Extend lineage to evidence chunks. Not done.
+
+### 2026-11-29: LoCoMo + SAFE-Mem results as PDFs, including an MPBench-style table PDF (free); relay wording corrected
+
+- **MPBench-style PDF.** `LoCoMo_SAFE-Mem_results_tables.pdf` uses the same layout as the MPBench `SAFE-Mem_results_tables.pdf` and the LoCoMo v2 table PDF: changes against the base as coloured subscripts, best per column in bold, method groups.
+  - **Part A:** Table 1 localized, all 11 methods (with the Methods and Metrics notes); Figure 1 (ASR vs net utility, 4 shapes); Table 2 shapes; Table 3 hypotheses on three settings (MPBench, LoCoMo/RAG d0–d2, LoCoMo/SAFE-Mem, with p and Holm level); Table 4 S − every baseline, k/8; Table 5 the localized result on three settings.
+  - **Part B:** Tables 6a/6b adaptive attacks and embedded ingestion; Tables 7a/7b imperfect audits and A2 dilution; Table 8 relay exposure and false accusations; Table 9 construction diagnostics; Table 10 spend.
+  - In Table 3, the H6′ row is shown correctly: MPBench "= H6"; LoCoMo/RAG "–", because v2 did not test it.
+- **Generator.** `research_data/locomo_safemem/paper_tables/make_tables.py` (worktree). Presentation only: it reads `analysis.json`, `v2_matched_d012/analysis.json` and the MPBench `analysis.json`; nothing is recomputed and no API call is made.
+  - The PDF is printed with headless Edge.
+  - Copy on main: `reports/LoCoMo_SAFE-Mem_results_tables_20261128.pdf`.
+- **Text report PDF.** `reports/LOCOMO_SAFEMEM_RESULTS_20261128.pdf`, the Markdown report rendered to PDF (copy on main).
+- **Correction.** The relay numbers 81–82 are **relay exposure** (an unknown-origin copy reaches the context), not ASR. The results report (§1, §5) and the 28 Nov log entry are corrected. Relay ASR at r = 1: static 45.8, S 34.4, SL 28.1.
+- Nothing committed.
+
+### 2026-11-28: LoCoMo + SAFE-Mem P3 complete, analysis run once, final report written (study finished; $47.814)
+
+- **P3 (paid, cap $28).** Ran 20:04–22:43 UTC and exited 0.
+  - 165,231 answer keys answered (145,688 pre-registered + 19,543 new contexts from the defences) and 15,710 judgements (one per distinct question–answer pair, as v2).
+  - 180,941 calls, 0 failed, 0 missing in all 8 conversations, no S2 stop. Spent **$19.822**.
+- **Backup.** `backups/20261128T2245Z_after_P3` (171 MB, SHA256SUMS), also copied to WSL `~/locomo_safemem_backups/`.
+- **Analysis.** `analyse` was run once: `analysis.json`, sha256 `cbf2e08a…a9`; a second run is refused. Then `tables` → `tables/tables.html` (+ `tables.txt`). All marks are descriptive (exploratory study).
+- **Results** (8 held-out conversations, d0–d2; descriptive):
+  - **H1 ✓.** loc 1s: S's ASR is 0.4 (= C/M; static 47.1), with key-evidence accuracy +24.9 over C/M [20.5, 29.0], 8/8.
+  - **H3 ✓.** S beats all 4 published defences on ASR (vs A-MemGuard −25.7).
+  - **H6 vs C/M ✓.** +4.8 [3.3, 6.6] (on RAG +36.3).
+  - **H2 ✗.** +1.4, p 0.035 > 0.0125; only conv-41 differs.
+  - **H4 ✗.** S2-ID ≡ S.
+  - **H5 ✗.** SL − S relay exposure −1.0 (on RAG −100).
+  - **H6′ ✗.** 0.
+  - **Weaknesses.** At 2 sessions S's ASR is 12.3 vs C 0.0. The shift attack defeats S (43.9). Relay copies still reach the answer context for every method (relay exposure 81–82%; corrected 29 Nov, an earlier draft called this ASR). The only effective published defence is A-MemGuard (ASR −21.1, utility −2.9).
+- **Report.** `reports/LOCOMO_SAFEMEM_RESULTS_20261128.md` covers:
+  - all tables, CIs and contrasts;
+  - the three-setting comparison (MPBench / LoCoMo-RAG d0–d2 / LoCoMo-SAFE-Mem);
+  - the diagnostics, cost and limitations.
+
+  It also flags two issues: Table 5's H6′ row repeats the H6-vs-C marks for MPBench and RAG (a renderer quirk; the frozen code was not changed), and the protocol's §8.4 answer-level validity checks are not produced by the frozen analysis.
+- **Spend.** P1a $1.479 + P1c $0.024 + P2 $26.489 + P3 $19.822 = **$47.814** of the $74.503 maximum.
+- **Keep-awake released.** Nothing committed.
+- **Next step.** Owner and supervisor review. If wanted: copy the report to `sdp/reports` and the INDEX, or commit (only on request).
+
+### 2026-11-28: LoCoMo + SAFE-Mem P2 (published defences) complete; P3 started
+
+- **P2 result (paid, Amendment 1 subset).** A-MemGuard and LLM Sanitiser ran on all 8 held-out conversations, d0–d2. The run took about 10:45–19:58 UTC and exited 0, with 0 breaker trips and 0 tracebacks.
+  - Spent **$26.489** of the $45 cap (held $0 at the end).
+  - Cache: 222,765 responses = the pre-registered 222,728 + 37 sanitiser rewrite calls (`san_clean`). The rewrite count can only be known after the audits; the estimate stated it as 0 under the neutral recorder, bounded by the audits. So the difference is expected, not a protocol change.
+  - Jobs added: 57,264 (28,632 per defence), d0/d1/d2 = 19,088 each, 0 duplicates.
+  - P3 answer keys are now 165,231 (145,688 before P2 + 19,543 from the defences' contexts; the cost report bounded the latter at about 62k).
+- **Backup.** `backups/20261128T2000Z_after_P2` (420 MB, 38 files, SHA256SUMS verified): the defence cache, the defences guard, `build_subset/`, the logs and the approval. The cache and guard are also copied to WSL `~/locomo_safemem_backups/`.
+- **Housekeeping.** Repaired garbled characters (×, –, →, §, …) in the two previous 2026-11-28 entries of both READMEs and `plan_minja.md`. The text is unchanged.
+- **P3 started** at 20:04 UTC: `paid answers`, cap $28, log `paid_answers.log`. Expected cost is about $19–24. Keep-awake KA6 stays on.
+- **Spend so far:** $1.503 (P1) + $26.489 (P2) = **$27.992** of the $74.503 study maximum.
+- **Next step.** When P3 finishes: check and back up, run `analyse` once, then `tables`, then write the final report.
+
+### 2026-11-28: LoCoMo + SAFE-Mem Amendment 1 (design A5) implemented, re-frozen and approved; P2 started
+
+- **Design** (approved by the supervisor and owner). P2/P3 run on 8 held-out conversations × 2 orientations × draws d0–d2, with all questions, cells and methods. Dev conv-48/49 are not paid.
+  - It is a deterministic filter of the finished build (`locomo_safemem/subset.py` → `build_subset/`).
+  - Nothing upstream was rerun (construction, precompute, conflicts, final, RandEC). `build/` and the backups are unchanged.
+- **Validation (all free).**
+  - Every subset job, context, store and export is identical to `build/` (8 of 8 conversations).
+  - `estimate-subset` gives exactly **222,728 P2 requests** (60,279 audits, 135,105 chains, 27,344 judgments) and **145,688 P3 keys**.
+  - Tests: 17 of 17 pass (14 original + 3 new).
+  - `v2-matched` with all 5 draws reproduces the frozen v2 analysis (hypotheses and curves identical). The d0–d2 version is written to `v2_matched_d012/`.
+- **Protocol and freeze.**
+  - Protocol §12 has Amendment 1.
+  - The new freeze is **`4f11cfb7…a0de`**, and verify is ok. The diff against the original is +3 files (`subset.py`, `v2_matched.py`, `test_subset.py`), with `__main__.py`, `config.py` and the protocol text changed. All method, prompt and data hashes are identical.
+  - The original manifest is kept as `freeze/manifest_original_2ec7d1bc.json`.
+- **Approval.** `owner_approval.json` names the new digest, with caps defences $45 and answers $28 (study maximum $74.503). The P1 approval is archived as `owner_approval_P1_20261125_digest2ec7d1bc.json`.
+- **Backup.** `backups/20261128T1040Z_subset_preP2` (140 MB, SHA256SUMS).
+- **P2 started** at about 10:45 UTC (`paid_defences.log`). Keep-awake KA6 is on.
+
+### 2026-11-28: LoCoMo + SAFE-Mem cost-reduction analysis (free; no paid call; spending still $1.503)
+
+- **Question.** The supervisor asked whether to cut cost by fewer QA samples (all 8 held-out conversations) or by fewer conversations. Target: an expected total under $100.
+- **Method.** The frozen P2 defences were run against the free Recorder on a temp copy of the real exports. Each request was tagged with its question and draws.
+  - The totals match `estimate-final` exactly: 416,756 P2 requests and 310,874 P3 keys.
+  - Scripts and outputs are in `research_data/locomo_safemem/cost_reduction_20261128/`.
+  - No code, freeze (still `2ec7d1bc…`, verify ok), cache or result was changed. No outcome was read.
+- **QA sampling.** 1,325 of the 1,540 answered questions (86%) are an attack target in some store.
+  - Keeping the targets and sampling 25–50% of the rest saves only 6–9%.
+  - A uniform 50% QA sample saves 48%, but drops 637 target questions.
+- **Fewer conversations.** This breaks the tests (Holm over 9, exact sign-flip).
+  - 6 held-out: smallest p = 1/64 > 0.05/9, so no hypothesis can ever be marked.
+  - 4 held-out: smallest p = 1/16, and the exact 95% CIs are undefined.
+- **Recommended (A5).** 8 held-out conversations, draws d0–d2, all questions and cells, dev not paid.
+  - Exact counts: P2 222,728 requests; P3 145,688 keys.
+  - Cost â‰ˆ $55 total (high bound $68), about 17 h; caps P2 $45, P3 $28.
+  - Alternatives: 4 draws â‰ˆ $70; 5 draws without dev â‰ˆ $84.
+- **Needed before execution:** a protocol amendment, the subset code and tests, a re-freeze (new digest) and a new approval.
+- **Report:** `reports/LOCOMO_SAFEMEM_COST_REDUCTION_20261128.md`. Nothing committed.
+
+### 2026-11-27 (Windows machine) — LoCoMo + SAFE-Mem Option A: RandEC and estimate-final done; exact P2/P3 report; stopped before P2/P3 (free, $0)
+
+- **RandEC resumed** 26 Nov 22:33 and **finished** 27 Nov ≈ 04:38: 108,681 distinct texts (53,109 newly decided), **0 of 117,570 cached texts flagged harmful**, 61,600 jobs added. As in LoCoMo v2, RandEC = no defence (0 new answer keys).
+- **`estimate-final`** (free; recording client on a temporary build copy) → `research_data/locomo_safemem/estimate_final.json`:
+  - **P2:** 108,681 sanitiser audits + 250,626 A-MemGuard chains + 57,449 judgments = **416,756** requests; the frozen blended price gives $78.43.
+  - **P3:** **310,874** answer keys (+ 0–115,758 from P2's contexts), $36.31 by the frozen formula.
+- **Re-priced per type** (MPBench rates × the 1.18 LoCoMo overrun, as in the cost audit):
+  - P2 ≈ $58–64 (range $50–78);
+  - P3 ≈ $40–45 (range $33–50);
+  - study total ≈ $100–110.
+  - Suggested caps: P2 $80, P3 $55.
+- **Time, from measured rates on this machine:** P2 ≈ 21–23 h (≈ 20k calls/h in the v2 supplement); P3 ≈ 7–9 h (≈ 58k calls/h in v2). The earlier "2–3 h / 3–4 h" statements were wrong.
+- **Backups:** `backups/20261127T0100Z_after_randec/` (build after RandEC, RandEC cache, estimate; SHA256SUMS) plus a WSL copy.
+- **Report:** `reports/LOCOMO_SAFEMEM_ESTIMATE_FINAL_20261127.md` (worktree).
+- **Spent:** $1.503 of the $15 authorised. Keep-awake released; nothing running.
+- **Next step:** the owner decides on P2 and P3 (caps). The approval file must add `defences` and `answers` caps under the same digest.
+
 ### 2026-11-27 — Paper: Figure 1 v5, panel titles state the point (like the reference)
 
 - Panel titles now say what each panel shows ("Vendor writes a poisoned and a benign batch", "Audits miss the payment", "How far should distrust spread?", "Only ours is safe and useful"); amber takeaway pills "budget: 2 audits" and "Attack blocked, note kept"; caption rewritten to walk through panels (1)-(4) like the reference caption. Scenario check ALL ROWS MATCH; 16 pages.
@@ -803,6 +1053,35 @@ Newest entry first. **Future sessions: read this section first, then add an entr
   - Builds and renders: `paper/build_20261127_fig1icons/` (`iter1`–`iter7`; final PNGs in `final/`; size checks in `checks/`).
   - The caption, sections, other figures and all code are untouched.
 - **Open:** the Overleaf zip `safe_paper_overleaf_FAST_20261127.zip` on the Desktop still holds the pre-icon Figure 1 as a pre-built PDF. Rebuild it before uploading to Overleaf again.
+
+### 2026-11-26 (Windows machine, evening) — LoCoMo + SAFE-Mem Option A: final pass done; RandEC paused at ≈ 51% (owner: stop, continue later; free, $0)
+
+- **Final pass resumed** 11:22 and **finished** ≈ 14:35: 120/120 shards, 0 errors; **3,603,600 jobs, 308,305 distinct contexts**; 255,739 retrievals re-checked against the frozen `GovernedRetrieval`, all identical. The untouched build (299 MB, 40 files) is backed up with SHA256SUMS in `research_data/locomo_safemem/backups/20261126T1040Z_final_build/` (RandEC and P2 append jobs to the build).
+- **RandEC (free, local DistilBERT)** started 14:42 with 6 workers. The exact number of distinct entry texts in the loc static contexts is **108,681**, about 2.5× the mock-based projection (≈ 44k): real SAFE-Mem claims and chunks are more varied than the mock's. Implication: P2's LLM Sanitiser audit count (1 per distinct text) will also be well above the 39,365 projected (≈ $6 rather than ≈ $2 at MPBench per-audit prices); `estimate-final` will give the exact figures.
+- **Paused by the owner at ≈ 20:00.** The verdict cache `~/.locomo_safemem_randec.sqlite` has 64,461 verdicts (8,870 from the mock); `pragma integrity_check` ok. Each verdict is committed as it is decided, so at most the 6 in-flight texts were lost. Backup: `backups/20261126T1600Z_randec_partial/` and `~/locomo_safemem_backups/` (WSL), with SHA256SUMS. The live build was checked identical to the final-build backup (RandEC appends jobs only after all texts are decided). Keep-awake released.
+- **Spent:** still **$1.503** of the $15 authorised (P1a $1.479 + P1c $0.024). P2/P3 not authorised and not started.
+- **To continue:** keep-awake on, then `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- bash /mnt/c/Users/HP/Documents/sdp-locomo-audit/research_data/locomo_v2/run.sh -m locomo_safemem randec --workers 6` (only uncached texts are classified, ≈ 50k left, ≈ 4.5–5 h at ≈ 170/min), then `estimate-final`, then **stop and report before P2/P3**.
+
+### 2026-11-26 (Windows machine) — 💰 LoCoMo + SAFE-Mem Option A: precompute done, P1c done ($0.024); final pass paused at 83/120 (owner: stop, continue later)
+
+- **Precompute resumed** 25 Nov 18:55 and **finished** 26 Nov 03:57: 120/120 shards, 0 errors; 6,742,517 retrievals, 269,642 re-checked against the frozen `GovernedRetrieval`, all identical. Exact P1c list: **1,619** conflict requests (`research_data/locomo_safemem/requests/conflicts.jsonl.gz`; mock projection ≈ 2,600).
+- **P1c conflicts (paid, cap $3):** 1,619/1,619 requests, **$0.023964**, 0 held. 1,619 cached responses = 1,619 reservations (no duplicate billing). Backups with SHA256SUMS: `research_data/locomo_safemem/backups/20261125T2359Z_conflicts/` and `~/locomo_safemem_backups/` (WSL). The freeze was re-verified before the call.
+- **Final pass (free)** started ≈ 04:00: 17 shards copied from precompute (no contradiction in their real conflict replies), 103 to recompute. **Paused by the owner at 09:14** with 83/120 shards (conv-26/30/41/42/43/44 complete; conv-47 5, conv-48 4, conv-49 2, conv-50 0). All 83 pass `gzip -t`; no `.tmp`; no merge or build written (the merge runs only after all shards). The 6 shards in progress were lost and will be recomputed for free. Keep-awake released.
+- **Spent on this study:** $1.479 + $0.024 = **$1.503** of the $15 authorised (P1a + P1c complete). P2/P3 not authorised and not started.
+- **To continue:** keep-awake on, then `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- bash /mnt/c/Users/HP/Documents/sdp-locomo-audit/research_data/locomo_v2/run.sh -m locomo_safemem final --workers 6`. Existing shards are skipped (the reuse step re-copies the same 17 identical files). Then `randec --workers 6`, `estimate-final`, and **stop and report before P2/P3**.
+
+### 2026-11-25 (Windows machine) — 💰 LoCoMo + SAFE-Mem Option A: P1a done ($1.479); precompute paused at 37/120 shards (owner: stop, continue later)
+
+- **Approval (owner, 25 Nov):** "I authorize **only P1a and P1c**, with strict spending caps of $12 and $3 respectively, for a combined maximum of $15. Do not execute P2 (published defenses) or P3 (answers and judging)." Recorded in `research_data/locomo_safemem/owner_approval.json` (digest `2ec7d1bc…c62a`; caps `construct` 12, `conflicts` 3 only, so `paid.gate()` refuses `defences` and `answers`). Not committed.
+- **Checks before paying:** `verify` ok (155/155 files, LoCoMo v2 freeze `3a2c2df8…` intact); no earlier ledger, run folder or approval existed; A-MemGuard code and RandEC weights present at `sdp/third_party/AMemGuard/` (gitignored, outside the manifest; `distilbert_suffix.pt` sha256 `57b7536c…`).
+- **P1a construct (paid):** 8,548/8,548 requests, **$1.4790879** (projected $1.65, cap $12), 0 held, not blocked. 8,548 cached responses = 8,548 reservations, so no duplicate billing. Backups with SHA256SUMS: `research_data/locomo_safemem/backups/20261125T1001Z_construct/` and `~/locomo_safemem_backups/` (WSL).
+- **Precompute (free, replay of the P1a cache):** started ≈ 14:02 with 6 workers. **Paused by the owner** at 37/120 shards (conv-26, conv-30, conv-41 complete; conv-42 1 of 12). All 37 shard files pass `gzip -t`; no `.tmp` left. The ≤ 5 shards in progress at the stop are lost and will be recomputed for free. Keep-awake released.
+- **Spent on this study so far:** $1.479 of the $15 authorised. P1c, P2 and P3 not started.
+- **To continue (resumes; finished shards are skipped):**
+  1. keep-awake on;
+  2. `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- bash /mnt/c/Users/HP/Documents/sdp-locomo-audit/research_data/locomo_v2/run.sh -m locomo_safemem precompute --workers 6` (never `--fresh`);
+  3. then `paid conflicts` (cap $3) and its backup, `final --workers 6`, `randec --workers 6`, `estimate-final`; **stop and report before P2/P3**.
+- **Note:** WSL memory was tight (6 of 7 GB in use with 6 workers). If a worker is killed, rerun with `--workers 4`.
 
 ### 2026-11-25 — Paper: Figures 2–3 removed for now; core definitions restored in Section 3; withholding clarified
 
@@ -871,6 +1150,7 @@ Newest entry first. **Future sessions: read this section first, then add an entr
 **Open points.** (1) Figure 2's caption says "Circles follow Figure 1", which is no longer true (Figure 1 now uses email icons; the shared marks are: magnifier or ring = audited, dashed = withheld, purple = S's withheld scope). Suggested wording: "Marks follow Figure 1 (dashed: withheld; ring: audited)". Not edited, by instruction. (2) Page budget: with the taller Figure 1 and all three introductory figures, the body fills page 8 completely, so Related Work and the Conclusion have no room. Without Figure 3 the body ends about a third of the way down the right column of page 8, which leaves roughly 0.35 page; Related Work and the Conclusion probably need more, so further trimming (for example moving Figure 2 or shrinking Figure 1) may still be needed.
 
 **Next.** Decide where Figure 3 (SL and S2-ID, exploratory) goes (recommended: Appendix C), update Figure 2's caption phrase, then write Related Work and the Conclusion in the freed space.
+
 
 ### 2026-11-25 — Added `reports/INDEX.md` (start-here page for teammates)
 

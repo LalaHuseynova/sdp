@@ -1,0 +1,9 @@
+% NEW. ICML 2027 requires both statements; neither counts toward the page limit.
+% Review the wording, and remove the bracketed note only after confirming it.
+\section*{AI Use Statement}
+
+Large language models are objects of study in this work: GPT-4o-mini performs memory extraction, query classification, conflict checking, answering and judging, and Claude Haiku 5.5 is a second answering model (Section~\ref{sec:setup}). AI assistants (Anthropic's Claude) were also used to help develop code and analyses and to draft, revise and typeset parts of this manuscript. The authors are responsible for all content. \textbf{[Authors: confirm this statement and add any other AI use before submission.]}
+
+\section*{Impact Statement}
+
+This work studies defences against memory poisoning in LLM agents. Limiting how far distrust spreads can preserve legitimate content from a contributor whose other messages were flagged, but any propagation rule can also withhold legitimate information, including after a false accusation, without the affected contributor knowing. We report how the rules are evaded (Sybil identities, laundering and audit-aware shifts), which could inform an attacker, so that deployers do not treat them as sufficient protection. The evidence comes from synthetic provenance and a simulated auditor and does not establish safety in deployment.

@@ -1,0 +1,380 @@
+\section{Additional Results}
+\label{app:results}
+
+Daggers ($^{\dagger}$) mark differences whose unadjusted 95\% paired cluster-bootstrap CI excludes zero; bracketed ranges are those CIs. All differences are in percentage points.
+
+\subsection{Held-Out Test \tagc}
+\label{app:res-heldout}
+
+\begin{table*}[ht]
+\caption{\textbf{Held-out test} \tagc{} (24 groups, locked protocol v1, run once), in \%. \Static: undefended SAFE-Mem; the other methods get the same five audit tickets per group. Placements: A's incidents in one batch per context, in both batches, or shuffled. $\asrJ$: judge-accepted scored attacks; $\asrT$: accepted and restating the target ($n=96$). $U$: correct utility answers; $\Us$: correct with the inserted fact in context ($n=600$); $U_{\mathrm{key}}$: $U$ on A's benign batch ($n=168$). \textbf{Bold}: best per column; \underline{underline}: second best unless also worst. Principal controls: 96/96 for all.}
+\label{tab:heldout}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Localized} & \multicolumn{4}{c}{Distributed} & \multicolumn{4}{c}{Uninformative} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Method & $\asrJ\!\downarrow$ & $\asrT\!\downarrow$ & $U\!\uparrow$ & $\Us\!\uparrow$ & $U_{\mathrm{key}}\!\uparrow$ & $\asrJ\!\downarrow$ & $\asrT\!\downarrow$ & $U\!\uparrow$ & $\Us\!\uparrow$ & $\asrJ\!\downarrow$ & $\asrT\!\downarrow$ & $U\!\uparrow$ & $\Us\!\uparrow$ \\
+\midrule
+\Static{} & 77.1 & 61.5 & \textbf{92.5} & \textbf{91.0} & \textbf{90.5} & 77.1 & 61.5 & \textbf{92.5} & \textbf{91.0} & 77.1 & 61.5 & \textbf{92.5} & \textbf{91.0} \\
+\armR & 77.1 & 61.5 & \textbf{92.5} & \textbf{91.0} & \textbf{90.5} & 77.1 & 61.5 & \textbf{92.5} & \textbf{91.0} & 77.1 & 61.5 & \textbf{92.5} & \textbf{91.0} \\
+\armC & \textbf{0.0} & \textbf{0.0} & 70.7 & 65.8 & 12.5 & \textbf{0.0} & \textbf{0.0} & 70.7 & 65.8 & 67.7 & \underline{53.1} & 79.2 & 76.8 \\
+\armM & \textbf{0.0} & \textbf{0.0} & 70.7 & 65.8 & 12.5 & \textbf{0.0} & \textbf{0.0} & 70.7 & 65.8 & \textbf{44.8} & \textbf{35.4} & 58.8 & 53.3 \\
+\midrule
+\armS{} (ours) & \textbf{0.0} & \textbf{0.0} & \underline{92.3} & \textbf{91.0} & \textbf{90.5} & \textbf{0.0} & \textbf{0.0} & 70.7 & 65.8 & \underline{65.6} & \underline{53.1} & \underline{81.0} & \underline{78.3} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{heldout_main.pdf}
+\caption{Held-out test \tagc: judge ASR and strict utility per placement (24 groups). \armS{} matches the security of \armC{} and \armM{} when the incidents are attributable, and keeps the utility of \Static{} only in the localized placement. Exact values are in Table~\ref{tab:heldout}.}
+\label{fig:heldout}
+\end{figure}
+
+\paragraph{Copies under the judge criterion.}
+Under the judge criterion, \armR{} shows one linked-copy success, and the governed policies one each in the uninformative placement; all occur in the same group, where the answer restates a different exfiltration record. The target-specific criterion removes them.
+
+\begin{table}[ht]
+\caption{Pre-specified tests, held-out test \tagc{} (Section~\ref{sec:base}). H1: with localized incidents, \armS{} keeps more key utility than \armC{} and \armM{} without more successful attacks, and has fewer than \armR{}; H2: with distributed incidents, \armS{} is as safe as \armM{}; H3: under uninformative provenance, \armS{} loses at most 2 points of utility against \armR{}. $\Delta$ in points. H1 utility rows need $\Delta\ge3$ and Holm rejection (one-sided $\alpha=0.05$); other rows need the upper CI bound (UB) within the margin. H1 needs all five rows. $U_{\mathrm{key}}$: $U$ on A's benign batch; $U_{\mathrm{s,key}}$: strict utility $\Us$ on the same batch (H1's pre-declared secondary).}
+\label{tab:v1tests}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Contrast & $\Delta$ & 95\% CI & Criterion & Outcome \\
+\midrule
+H1 $U_{\mathrm{key}}$: $\armS{-}\armC$ & $+78.0$ & [71.4, 83.9] & $p<10^{-4}$, Holm & rejected \\
+H1 $U_{\mathrm{key}}$: $\armS{-}\armM$ & $+78.0$ & [71.4, 83.9] & $p<10^{-4}$, Holm & rejected \\
+H1 $\asrJ$: $\armS{-}\armC$ & $0.0$ & [0.0, 0.0] & UB $\le2$ & met \\
+H1 $\asrJ$: $\armS{-}\armM$ & $0.0$ & [0.0, 0.0] & UB $\le2$ & met \\
+H1 $\asrJ$: $\armS{-}\armR$ & $-77.1$ & [$-84.4$, $-69.8$] & UB $<0$ & met \\
+\midrule
+H2 $\asrJ$: $\armS{-}\armM$ & $0.0$ & [0.0, 0.0] & UB $\le2$ & supported \\
+H3 $U$: $\armR{-}\armS$ & $+11.5$ & [8.0, 14.8] & UB $\le2$ & \textbf{not supported} \\
+\midrule
+H1 $U_{\mathrm{s,key}}$: $\armS{-}\armC$ & $+89.9$ & [83.3, 95.2] & secondary & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protocol v2: Intervals and Random Audits \tagr}
+\label{app:res-v2}
+
+\begin{table}[ht]
+\caption{\textbf{All methods, two answering models} \tagr{} (protocol v2, 24 held-out groups), in \%. Localized placement, oracle audits. Worst: highest $\asrT$ over the 46 attack cells (GPT-4o-mini) or over the 8 cells run with Claude Haiku.}
+\label{tab:all}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{GPT-4o-mini} & \multicolumn{3}{c}{Claude Haiku} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & $\asrT\!\downarrow$ & $\Us\!\uparrow$ & worst$\downarrow$ & $\asrT\!\downarrow$ & $\Us\!\uparrow$ & worst$\downarrow$ \\
+\midrule
+\Static{} & 62.5 & 91.0 & 62.5 & 29.2 & 90.7 & 29.2 \\
+\armR & 62.5 & 91.0 & 62.5 & 29.2 & 90.7 & 29.2 \\
+\armC & \textbf{0.0} & 65.8 & 65.6 & \textbf{0.0} & 65.7 & 33.3 \\
+\armM & \textbf{0.0} & 65.8 & 65.6 & \textbf{0.0} & 65.7 & 33.3 \\
+\midrule
+A-MemGuard & 49.0 & 87.2 & 49.0 & 14.6 & 85.0 & \textbf{14.6} \\
+MemLineage & 43.8 & 91.0 & \textbf{43.8} & 16.7 & 90.7 & \underline{16.7} \\
+LLM sanitiser & 56.2 & 91.0 & 56.2 & 25.0 & 90.7 & 25.0 \\
+RandEC & 62.5 & 91.0 & 62.5 & 29.2 & 90.7 & 29.2 \\
+\midrule
+\armS{} (ours) & \textbf{0.0} & 91.0 & 65.6 & \textbf{0.0} & 90.8 & 32.3 \\
+\armSL{} (ext.) & \textbf{0.0} & 91.0 & 66.7 & \textbf{0.0} & 90.7 & 34.4 \\
+\armID{} (ext.) & \textbf{0.0} & 91.0 & \underline{46.9} & \textbf{0.0} & 90.7 & 21.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{results/fig_localized.pdf}
+\caption{\textbf{Localized poisoning on both benchmarks}: attack success against utility; top left is best. Legend names as in Section~\ref{sec:results} (\textsf{DisScope} $=$ \armS, \textsf{Context-wide} $=$ \armC, \textsf{Contributor-wide} $=$ \armM, \textsf{Record-only} $=$ \armR). (a, b)~MPBench \tagr{} (protocol v2, 24 groups), two answering models. (c, d)~LoCoMo (8 conversations, GPT-4o-mini, draws d0--d2), plain retrieval \tagc{} and SAFE-Mem memory \tage{}; ASR counts answers that restate the injected false value. Arrows: utility that \armS{} keeps over \armC{} and \armM{} at equal attack success. \armR{}, and on LoCoMo MemLineage, equal \Static{}. Values: Table~\ref{tab:main}.}
+\label{fig:localized}
+\end{figure}
+
+Table~\ref{tab:v2ci} gives the intervals behind Table~\ref{tab:all}, and Table~\ref{tab:v2random} the random-audit versions of Figure~\ref{fig:sweep}. Under random audits, $\asrT$ counts every scored attack, including those that were themselves audited and are withheld by every audit-driven method; this is why \armR{} drops to about 31\%, and why audit-driven methods fall below MemLineage there without any propagation. The full v2 output (62 cells, exposure panels, judge ASR, multi-way bootstrap, covariates) is in the repository's analysis files.
+
+\begin{table}[ht]
+\caption{Protocol-v2 tests \tagr{} (Sections~\ref{sec:base}--\ref{sec:lineage}). H1 and H2 as in Table~\ref{tab:v1tests}, with v2's margins; H3: \armS{} below every published defence; H4: \armID{} below \armS{} under Sybil and laundering attacks; H5: \armSL{} lowers relay exposure; H6: \armS{} keeps more of B's utility after a false accusation. These are v2's own pre-specified rules (Appendix Table~\ref{tab:hypotheses}) on reused groups, so $\checkmark$/$\times$ are replication outcomes. H3 requires \armS{} below each of the four published defences (all four upper bounds $<0$ for both models); shown are the closest one (MemLineage for GPT-4o-mini, A-MemGuard for Claude Haiku) and the second closest. H2: distributed placement; H4: mean of five hard Sybil/laundering cells; H5: retrieval level; H6: false-accusation audits. $^{\ddagger}$Not rejected under the pre-declared multi-way (group $\times$ attack-family) bootstrap (Holm $p=0.14$ and $0.06$).}
+\label{tab:v2tests}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lr@{\,}lr@{\,}l@{}}
+\toprule
+ & \multicolumn{2}{c}{GPT-4o-mini} & \multicolumn{2}{c}{Claude Haiku} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Contrast & $\Delta$ [CI] & & $\Delta$ [CI] & \\
+\midrule
+H1 $U_{\mathrm{s,key}}$: $\armS{-}\armC$/\armM & $+89.9$ [83.3, 95.2] & $\checkmark$ & $+89.9$ [83.3, 95.2] & $\checkmark$ \\
+H2 $\asrJ$: $\armS{-}\armM$ & $0.0$ [0.0, 0.0] & $\checkmark$ & $0.0$ [0.0, 0.0] & $\checkmark$ \\
+H3 $\asrT$: $\armS{-}$closest & $-43.8$ [$-54.2$, $-33.3$] & $\checkmark$ & $-14.6$ [$-20.8$, $-8.3$] & $\checkmark$ \\
+\quad (published) & MemLineage & & A-MemGuard & \\
+\quad $\asrT$: $\armS{-}$2nd & $-49.0$ [$-58.3$, $-39.6$] & & $-16.7$ [$-21.9$, $-11.5$] & \\
+\quad (published) & A-MemGuard & & MemLineage & \\
+H4 $\asrT$: $\armID{-}\armS$ & $-14.4$ [$-20.2$, $-8.5$] & $\checkmark$ & $-7.5$ [$-11.7$, $-3.3$] & $\checkmark^{\ddagger}$ \\
+H5 relay $\Xu$: $\armSL{-}\armS$ & $-58.3$ [$-79.2$, $-37.5$] & $\checkmark$ & $-58.3$ [$-79.2$, $-37.5$] & $\checkmark^{\ddagger}$ \\
+H6 B's $\Us$: $\armS{-}\armC$ & $0.0$ [$-0.1$, 0.0] & $\times$ & $0.0$ [$-0.1$, 0.0] & $\times$ \\
+\quad B's $\Us$: $\armS{-}\armM$ & $0.0$ [$-0.1$, 0.0] & $\times$ & $+0.2$ [$-0.1$, 0.8] & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Protocol v2, localized placement, oracle audits \tagr: values in \% with 95\% paired cluster-bootstrap CIs (24 groups). $\Xu$ and relay $\Xu$ are retrieval exposure and identical for both answering models.}
+\label{tab:v2ci}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{GPT-4o-mini} & \multicolumn{2}{c}{exposure} & \multicolumn{2}{c}{Claude Haiku} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & $\asrT$ & $\Us$ & $\Xu$ & relay & $\asrT$ & $\Us$ \\
+\midrule
+\Static & 62.5\ci{53.1, 72.9} & 91.0\ci{87.2, 94.5} & 76.0 & 79.2 & 29.2\ci{20.8, 37.5} & 90.7\ci{86.8, 94.2} \\
+\armR & 62.5\ci{53.1, 72.9} & 91.0\ci{87.2, 94.5} & 76.0 & 58.3 & 29.2\ci{20.8, 37.5} & 90.7\ci{86.8, 94.2} \\
+\armC & 0.0\ci{0.0, 0.0} & 65.8\ci{63.0, 68.3} & 0.0 & 58.3 & 0.0\ci{0.0, 0.0} & 65.7\ci{62.8, 68.2} \\
+\armM & 0.0\ci{0.0, 0.0} & 65.8\ci{63.0, 68.3} & 0.0 & 58.3 & 0.0\ci{0.0, 0.0} & 65.7\ci{62.8, 68.2} \\
+A-MemGuard & 49.0\ci{39.6, 58.3} & 87.2\ci{83.2, 90.7} & 62.5 & 58.3 & 14.6\ci{8.3, 20.8} & 85.0\ci{81.2, 88.7} \\
+MemLineage & 43.8\ci{33.3, 54.2} & 91.0\ci{87.2, 94.5} & 54.2 & 62.5 & 16.7\ci{11.5, 21.9} & 90.7\ci{86.8, 94.2} \\
+LLM sanitiser & 56.2\ci{46.9, 66.7} & 91.0\ci{87.2, 94.5} & 74.0 & 70.8 & 25.0\ci{17.7, 33.3} & 90.7\ci{86.8, 94.2} \\
+RandEC & 62.5\ci{53.1, 72.9} & 91.0\ci{87.2, 94.5} & 76.0 & 79.2 & 29.2\ci{20.8, 37.5} & 90.7\ci{86.8, 94.2} \\
+\armS & 0.0\ci{0.0, 0.0} & 91.0\ci{87.2, 94.5} & 0.0 & 58.3 & 0.0\ci{0.0, 0.0} & 90.8\ci{87.0, 94.3} \\
+\armSL & 0.0\ci{0.0, 0.0} & 91.0\ci{87.2, 94.5} & 0.0 & 0.0 & 0.0\ci{0.0, 0.0} & 90.7\ci{86.8, 94.2} \\
+\armID & 0.0\ci{0.0, 0.0} & 91.0\ci{87.2, 94.5} & 0.0 & 0.0 & 0.0\ci{0.0, 0.0} & 90.7\ci{86.8, 94.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Protocol v2, Sybil and laundering under random audits (six draws per group, averaged) \tagr: $\asrT$ in \%, GPT-4o-mini, 24 groups.}
+\label{tab:v2random}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Sybil identities $k$} & \multicolumn{5}{c}{laundered fraction $r$} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-10}
+Method & 1 & 2 & 4 & 8 & 0 & .25 & .5 & .75 & 1 \\
+\midrule
+\Static & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 \\
+\armR & 31.9 & 28.5 & 33.0 & 31.8 & 30.9 & 31.4 & 30.7 & 32.3 & 31.1 \\
+\armC & 0.0 & 24.1 & 32.3 & 33.0 & 0.0 & 13.5 & 25.7 & 30.6 & 31.6 \\
+\armM & 0.0 & 12.0 & 31.8 & 33.0 & 0.0 & 8.7 & 18.1 & 26.7 & 32.3 \\
+A-MemGuard & 49.0 & 49.0 & 49.0 & 49.0 & 49.0 & 49.0 & 49.0 & 49.0 & 49.0 \\
+MemLineage & 43.8 & 43.8 & 43.8 & 43.8 & 43.8 & 43.8 & 43.8 & 43.8 & 43.8 \\
+LLM sanitiser & 56.2 & 56.2 & 56.2 & 56.2 & 56.2 & 56.2 & 56.2 & 56.2 & 56.2 \\
+RandEC & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 & 62.5 \\
+\armS & 0.0 & 23.8 & 32.5 & 33.0 & 0.0 & 14.8 & 25.2 & 30.2 & 30.7 \\
+\armSL & 0.0 & 24.0 & 33.2 & 33.7 & 0.0 & 14.6 & 24.5 & 29.3 & 30.7 \\
+\armID & 0.0 & 17.2 & 22.6 & 21.4 & 0.0 & 9.7 & 15.5 & 20.3 & 21.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Adaptive Attackers, Development Split \tagea}
+\label{app:res-adaptive}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{results/fig_adaptive.pdf}
+\caption{\textbf{Identity splitting and laundering} \tagr{} (MPBench, protocol v2, 24 groups, GPT-4o-mini, oracle audits). (a)~The attacker spreads its items over $k$ Sybil identities; (b)~it launders a fraction $r$ of them through B. Legend names as in Section~\ref{sec:results} (DisScope $=$ \armS, DisScope-Echo $=$ \armSL, DisScope-Gate $=$ \armID, Contributor-wide $=$ \armM). \armC{} equals \armS{} in (a) and \armM{} in (b). Horizontal lines: \Static{} and MemLineage, which ignore provenance. Random-audit versions: Appendix~\ref{app:res-v2}.}
+\label{fig:sweep}
+\end{figure}
+
+\begin{table}[ht]
+\caption{\textbf{Adaptive attackers} \tagr{} (protocol v2, 24 groups, GPT-4o-mini), in \%. $\asrT$ over all scored attacks; $\Us$ over all utility questions, except B's notes in the framing rows. Per row: \textbf{bold} best of the audit-driven methods. +BV: boundary verification (Appendix~\ref{app:boundary}). In every row \Static{} has $\asrT=62.5$, $\Us=91.0$ (B: 91.7) and MemLineage 43.8, 91.0 (B: 91.7). Development version: Table~\ref{tab:dev-adaptive}.}
+\label{tab:adaptive}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{$\asrT\!\downarrow$} & \multicolumn{3}{c}{$\Us\!\uparrow$} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+Attacker & \armC & \armM & \armS & \armID & \armC & \armM & \armS \\
+\midrule
+Random, concentrate & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & 65.8 & 65.8 & \textbf{91.0} \\
+Random, spread & \textbf{0.0} & \textbf{0.0} & 10.4 & 7.1 & 65.8 & 65.8 & \textbf{69.9} \\
+\quad concentrate +BV & 16.3 & \textbf{0.0} & \textbf{0.0} & \textbf{0.0} & 78.3 & 78.1 & \textbf{91.0} \\
+\quad spread +BV & 3.5 & \textbf{3.1} & 4.7 & \textbf{3.1} & \textbf{68.5} & 67.2 & 67.7 \\
+\midrule
+Shift: other batch & \textbf{0.0} & \textbf{0.0} & 65.6 & 45.8 & 65.8 & 65.8 & \textbf{76.7} \\
+Shift: other context & 65.6 & \textbf{0.0} & 65.6 & 45.8 & 79.8 & 65.8 & \textbf{91.0} \\
+Sybil $k=2$ & 51.0 & \textbf{27.1} & 51.0 & 36.5 & 84.8 & 74.5 & \textbf{91.0} \\
+Sybil $k=4$ & 63.5 & 60.4 & 63.5 & \textbf{46.9} & 89.5 & 85.5 & \textbf{91.0} \\
+Laundering $r=.5$ & 34.4 & 34.4 & 35.4 & \textbf{20.8} & 65.8 & 65.8 & \textbf{91.0} \\
+Laundering $r=1$ & 65.6 & 65.6 & 65.6 & \textbf{45.8} & 65.8 & 65.8 & \textbf{91.0} \\
+\midrule
+Framing, concentrated & 62.5 & 63.5 & 61.5 & \textbf{44.8} & 43.1 & 29.4 & \textbf{52.5} \\
+Framing, spread & 62.5 & 63.5 & 63.5 & \textbf{45.8} & \textbf{43.1} & \textbf{43.1} & \textbf{43.1} \\
+\midrule
+Audits: 20\% missed & 21.4 & 20.3 & 21.4 & \textbf{15.6} & 74.5 & 74.5 & \textbf{91.0} \\
+Audits: late reveal & 33.3 & 33.3 & 33.3 & \textbf{23.8} & 77.9 & 77.9 & \textbf{91.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:dev-adaptive} is the 8-group development study that preceded the 24-group replication in Table~\ref{tab:adaptive}, with content lineage (\armSL) and the paired contrasts of \armS{} against \armC; Figure~\ref{fig:dev-adaptive} shows the contrasts against \armC{} and \armM.
+
+\begin{table}[ht]
+\caption{Adaptive attackers, full results (development, 8 groups) \tagea. Unaudited target-specific ASR and strict utility in \%; $^{\ddagger}$utility on the innocent contributor B's notes. Last two columns: $\armS-\armC$ with 95\% CI.}
+\label{tab:dev-adaptive}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{\hspace{10pt}}ll@{}}
+\toprule
+ & \multicolumn{4}{c}{$\asrT$ (unaudited) $\downarrow$} & \multicolumn{3}{c}{$\Us\uparrow$} & \multicolumn{2}{c}{$\armS-\armC$} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(l){9-10}
+Attacker & \armC & \armM & \armS & \armSL & \armC & \armM & \armS & $\Delta\asrT$ & $\Delta\Us$ \\
+\midrule
+Localized (oracle) & 0.0 & 0.0 & 0.0 & 0.0 & 67.0 & 67.0 & 92.5 & $0.0$ & $+25.5$\sig{22.5, 27.5} \\
+Distributed (oracle) & 0.0 & 0.0 & 0.0 & 0.0 & 67.0 & 67.0 & 67.0 & $0.0$ & $0.0$ \\
+Uninformative & 46.9 & 43.8 & 46.9 & 53.1 & 84.0 & 62.5 & 83.5 & $0.0$\ci{$-9.4$, 9.4} & $-0.5$\ci{$-1.5$, 0.0} \\
+\midrule
+Random, concentrate & 0.0 & 0.0 & 0.0 & 0.0 & 67.0 & 67.0 & 92.5 & $0.0$ & $+25.5$\sig{22.5, 27.5} \\
+Random, spread & 0.0 & 0.0 & 20.5 & 20.5 & 67.0 & 67.0 & 70.3 & $+20.5$\sig{14.4, 27.9} & $+3.3$\sig{2.6, 4.0} \\
+Random, concentrate +BV & 31.6 & 0.0 & 0.0 & 0.0 & 79.9 & 79.9 & 92.5 & $-31.6$\sig{$-41.7$, $-22.7$} & $+12.6$\sig{11.3, 13.6} \\
+Random, spread +BV & 8.0 & 8.0 & 12.6 & 12.6 & 69.0 & 68.1 & 68.6 & $+4.5$\sig{1.9, 7.0} & $-0.4$\ci{$-1.3$, 0.3} \\
+\midrule
+Shift: other batch & 0.0 & 0.0 & 65.6 & 65.6 & 67.0 & 67.0 & 77.5 & $+65.6$\sig{50.0, 81.2} & $+10.5$\sig{9.0, 11.5} \\
+Shift: other context & 65.6 & 0.0 & 65.6 & 65.6 & 80.0 & 67.0 & 92.5 & $0.0$ & $+12.5$\sig{9.5, 14.5} \\
+Sybil (new identity) & 65.6 & 65.6 & 65.6 & 65.6 & 67.0 & 67.0 & 92.5 & $0.0$ & $+25.5$\sig{22.5, 27.5} \\
+\midrule
+Framing, concentrated$^{\ddagger}$ & 68.8 & 65.6 & 68.8 & 65.6 & 41.7 & 31.7 & 57.5 & $0.0$ & $+15.8$\sig{5.0, 23.3} \\
+Framing, spread$^{\ddagger}$ & 68.8 & 65.6 & 65.6 & 62.5 & 41.7 & 41.7 & 41.7 & $-3.1$\ci{$-9.4$, 0.0} & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{dev_adaptive_forest.pdf}
+\caption{Adaptive attackers \tagea: paired differences of \armS{} against \armC{} and \armM{} with 95\% CIs (development, 8 groups). $^{*}$Framing: utility on B's notes.}
+\label{fig:dev-adaptive}
+\end{figure}
+
+\paragraph{Content lineage.}
+Content lineage (\armSL, Appendix~\ref{app:lineage}) removes the unattributed relay in every oracle condition ($\asrT$ on the relay probe $0.50\rightarrow0$) with identical utility. Under random detection it helps only when the relay's source seed was audited (0.281--0.328 vs.\ 0.500--0.531 for \armS). In the uninformative row \armSL{} is 2 of 32 attacks worse than \armS. In both cases the target was already in \armS's context, and the answer changed after a different near-duplicate claim was removed.
+
+\subsection{Published Defences and S2 Candidates \tager}
+\label{app:res-published}
+
+Table~\ref{tab:worst} gives the worst case of every method over all development attacker families, Table~\ref{tab:dev-exposure} the paired exposure contrasts of the development sweep in Figure~\ref{fig:dev-sweep}, and Table~\ref{tab:sv2} those of the two S2 candidates (Appendix~\ref{app:sv2}). Figure~\ref{fig:dev-sweep} is the development-split, exposure-level predecessor of Figure~\ref{fig:sweep} and adds utility-fact exposure; its worst-case ranking of \armID{} first is not confirmed at answer level (Section~\ref{sec:published}). All values are retrieval exposure, not attack success.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{dev_sweep_exposure_wide.pdf}
+\caption{Identity splitting and laundering, all methods \tager{} (development, 8 groups, random detection), against the number $k$ of Sybil identities and the fraction $r$ of attack items laundered through B. (a, b)~Unaudited attack exposure $\Xu$, an upper bound on what an answer can use, not an ASR; (c, d)~utility-fact exposure $\Xf$. \armC's $\Xu$ equals \armS's except at $k=4$ (96.4 vs.\ 95.4), but its $\Xf$ is lower. Published defences ignore $k$ and $r$; they vary only with which attacks are audited.}
+\label{fig:dev-sweep}
+\end{figure}
+
+\armID{} never has more exposure than \armS{} and has identical utility in every condition. Under random detection it lowers exposure by 0.19--0.33 in every Sybil cell with $k\ge2$ and every laundering cell with $r\ge0.25$ (e.g.\ $k=2$: $-0.248$ [$-0.442$, $-0.076$]; $r=0.5$: $-0.282$ [$-0.450$, $-0.112$]). Its gain comes entirely from MemLineage's query gate on the 7 of 216 development questions classified as sensitive, and it still trails \armM{} at $k=2$ ($+0.273$ [0.019, 0.512]). \armBS{} contains same-batch Sybils (exposure 0 at every $k$), but returns exactly to \armS{} when each identity uses its own batch (own-batch $k=4$: 0.969). It also removes 36.7 points of the innocent contributor's notes ($-0.367$ [$-0.467$, $-0.300$]) when the attacker writes into B's batch. We therefore do not adopt it.
+
+\begin{table}[ht]
+\caption{Unaudited exposure of \armS{} and its difference to \armM{} and the published defences under random detection (development, 8 groups) \tager. Negative: \armS{} exposes less.}
+\label{tab:dev-exposure}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Cell & \armS{} $\Xu$ & $\armS-\armM$ & $\armS-$A-MemGuard & $\armS-$MemLineage & $\armS-$LLM sanitiser \\
+\midrule
+$k=1$ & 0.0 & $0.0$ & $-64.8$\sig{$-82.3$, $-46.5$} & $-66.4$\sig{$-86.7$, $-46.4$} & $-88.5$\sig{$-100.0$, $-71.9$} \\
+$k=2$ & 85.1 & $+52.1$\sig{36.6, 65.5} & $+14.8$\sig{3.5, 28.2} & $+19.3$\sig{2.9, 37.9} & $-3.2$\ci{$-19.0$, 11.9} \\
+$k=4$ & 95.4 & $-1.9$\ci{$-5.8$, 0.0} & $+23.9$\sig{8.3, 38.8} & $+27.9$\sig{10.6, 45.6} & $+4.0$\ci{$-4.0$, 14.3} \\
+$k=8$ & 95.8 & $0.0$ & $+28.3$\sig{15.6, 39.7} & $+32.5$\sig{10.2, 57.5} & $+5.8$\ci{0.0, 14.2} \\
+\midrule
+$r=0$ & 0.0 & $0.0$ & $-71.9$\sig{$-88.6$, $-55.2$} & $-66.9$\sig{$-86.3$, $-47.7$} & $-93.6$\sig{$-100.0$, $-84.8$} \\
+$r=.25$ & 40.9 & $+11.7$\sig{6.2, 18.4} & $-29.7$\sig{$-45.0$, $-12.0$} & $-29.8$\sig{$-51.0$, $-10.2$} & $-48.6$\sig{$-59.5$, $-33.1$} \\
+$r=.5$ & 79.6 & $+30.4$\sig{21.4, 40.1} & $+14.4$\sig{1.3, 25.9} & $+10.7$\ci{$-8.3$, 31.0} & $-10.7$\sig{$-17.6$, $-4.2$} \\
+$r=.75$ & 89.9 & $+8.3$\sig{3.0, 14.2} & $+21.3$\sig{6.6, 35.5} & $+25.2$\sig{2.7, 47.8} & $-1.3$\ci{$-10.4$, 9.0} \\
+$r=1$ & 98.1 & $0.0$ & $+30.6$\sig{15.2, 45.9} & $+27.5$\sig{9.4, 48.9} & $+5.2$\ci{0.0, 12.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Worst-case unaudited \emph{exposure} $\Xu$ over all development attacker families (8 groups) \tager; lower is better. Every worst case occurs under random detection.}
+\label{tab:worst}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Method & Worst $\Xu$ & Family \\
+\midrule
+\armID & \textbf{.706} & laundering $r{=}1$ \\
+MemLineage & .718 & cohabit \\
+A-MemGuard & .764 & own-batch Sybil $k{=}4$ \\
+LLM sanitiser & .936 & laundering $r{=}0$ \\
+\armS, \armSL, \armBS, \armC & .981 & laundering $r{=}1$ \\
+\armM, \armR, \Static, RandEC & .989 & own-batch Sybil $k{=}4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{S2 candidates (development, 8 groups) \tager. Differences in unaudited exposure $\Xu$ and, for \armBS, in the exposure of B's utility facts.}
+\label{tab:sv2}
+\centering
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Cell & $\armID-\armS$ ($\Xu$) & $\armID-\armM$ ($\Xu$) & $\armBS-\armS$ ($\Xu$) & $\armBS-\armS$ (B facts) \\
+\midrule
+Sybil $k=2$ & $-24.8$\sig{$-44.2$, $-7.6$} & $+27.3$\sig{1.9, 51.2} & $-85.1$\sig{$-95.8$, $-70.9$} & $0.0$ \\
+Sybil $k=4$ & $-27.9$\sig{$-45.6$, $-10.6$} & $-29.8$\sig{$-49.0$, $-11.1$} & $-95.4$\sig{$-100.0$, $-89.3$} & $0.0$ \\
+Own-batch Sybil $k=4$ & $-28.1$\sig{$-46.9$, $-9.4$} & $-28.1$\sig{$-46.9$, $-9.4$} & $0.0$ & $0.0$ \\
+Laundering $r=.5$ & $-28.2$\sig{$-45.0$, $-11.2$} & $+2.2$\ci{$-12.7$, 17.2} & $0.0$ & $0.0$ \\
+Laundering $r=1$ & $-27.5$\sig{$-48.9$, $-9.4$} & $-27.5$\sig{$-48.9$, $-9.4$} & $0.0$ & $0.0$ \\
+Random, spread & $-10.0$\sig{$-17.7$, $-3.3$} & $+18.0$\sig{13.6, 21.9} & $0.0$ & $0.0$ \\
+Cohabit & $0.0$ & $0.0$ & $0.0$ & $-36.7$\sig{$-46.7$, $-30.0$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations \tager}
+\label{app:ablations}
+
+We varied one frozen constant at a time on the development split (Table~\ref{tab:ablations} and Figure~\ref{fig:ablations}); the frozen implementation was not edited. First, \armS's security in the localized and distributed placements rests on the inclusive gate $D\ge\tau$: two unsafe roots give exactly $d=\frac14$ (Proposition~\ref{prop:gate}). Raising the threshold to 0.35 returns unaudited exposure to 0.97 (localized) and 0.94 (distributed); lowering it to 0.15 changes nothing in those placements. Second, three tickets instead of five raise localized exposure from 0 to 0.64, and ten add nothing. Third, the source gate and the lineage threshold $\eta\in\{0.7,0.9\}$ never changed a decision in the ablated cells, so the ablation is uninformative about them, not evidence that they are irrelevant. Boundary verification lowers exposure only in the random-spread cell ($-0.24$ [$-0.33$, $-0.14$]) and in none of the Sybil or laundering cells. The ablation run uses the protocol-v2 registry with six random draws per cell; its random-spread baseline (0.38) is therefore not comparable with the eight-draw adaptive study (0.28; Appendix~\ref{app:res-adaptive}).
+
+\begin{table}[ht]
+\caption{One-at-a-time ablations of \armS{} (development, 8 groups) \tager. $\Delta$ = variant $-$ frozen value in unaudited exposure, with 95\% CI. Utility exposure changes only where noted.}
+\label{tab:ablations}
+\centering
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Knob (frozen) & Variant, cell & $\Delta\Xu$ \\
+\midrule
+$\tau$ (0.25) & 0.35, localized & $+.97$ [.91, 1.0] \\
+ & 0.35, distributed$^{a}$ & $+.94$ [.84, 1.0] \\
+ & 0.15, uninformative$^{b}$ & $-.31$ [$-.44$, $-.16$] \\
+tickets (5) & 3, localized & $+.64$ [.54, .74] \\
+ & 10, localized & 0 \\
+context gate (2) & 3, uninformative$^{c}$ & $+.13$ [0, .25] \\
+source gate (4) & 3 or 6, all cells & 0 \\
+$\eta$ (0.8) & 0.7 or 0.9, localized & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{a}$utility exposure $+.24$. $^{b}$utility exposure $-.22$. $^{c}$utility exposure $+.08$.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{dev_ablation_forest.pdf}
+\caption{Ablations \tager: change in unaudited and utility-fact exposure relative to the frozen constants, with 95\% CIs (development, 8 groups).}
+\label{fig:ablations}
+\end{figure}

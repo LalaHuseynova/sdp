@@ -1,0 +1,66 @@
+% ===========================================================================
+% Section 6 (Discussion) and Section 7 (Conclusion). DRAFT 2 Dec 2026.
+% Future-work items below do NOT change the frozen method; they are stated as
+% open directions only.
+% ===========================================================================
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{When should distrust spread?}
+Our results give a conditional answer: as far as the audits locate the
+attack, and no further. The benefit depends on how audit placement aligns
+with attack placement, and we observe three regimes. When the incidents and
+the attacker's other poison share a batch, \armS{} contains the attack and
+keeps the content that broad distrust discards, on both benchmarks, both
+memory substrates and both answer models. When the incidents span batches,
+\armS{} becomes the broad rule and its advantage disappears; at the boundary,
+an attack spanning two batches with evidence in one leaks. When the attacker
+controls where content lands relative to the audits, by shifting batches,
+splitting identities or relaying through innocents, \armS{} offers little,
+and only rules that distrust the whole context block the shift, at their
+full utility cost. Which rule to deploy therefore depends on the threat
+model. \armS{} suits settings where provenance is authenticated and audits
+sample the incoming deliveries. Where an adaptive attacker can steer content
+away from audits and lost benign content is acceptable, broader rules are
+safer.
+
+\paragraph{Propagation is not detection.}
+\armS{} decides how far a verified incident reaches; it does not find
+incidents. Every weakness in \cref{sec:results-imperfect} is shared by the
+rules that receive the same audits, and its lower attack success than
+published defences comes from audits they do not see. The two kinds of
+defence fail in different places: content checks miss plausible false facts
+that an audit confirms, and propagation misses poison that no audit
+reaches. \armS{}2-ID shows that they compose; its gain is the gate's, not
+propagation's.
+
+\paragraph{Defences must cover every path to the model.}
+\armS{}L's failure on SAFE-Mem's dialogue memory is a property of the
+system, not of the similarity test: the same write reached the model as a
+claim and as a verbatim chunk, and the rule covered only the first. Memory
+systems that keep several representations of one write need each defence
+applied to all of them.
+
+\paragraph{Open directions.}
+Two limits of the current rule point to future work that we did not
+evaluate. First, \armS{} counts batches with unsafe roots, so it cannot tell
+a second compromised batch from a false flag in a second batch
+(\cref{sec:results-innocent}). Second, any provenance rule depends on the
+reliability of provenance itself; linking identities that a Sybil attacker
+splits is outside its reach.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked how far a verified memory-poisoning incident should spread through
+provenance. Selective Evidence Propagation spreads distrust only as far as the
+audit evidence supports. When incidents are localized, it matches the attack
+success of contributor-wide distrust while keeping the benign content that
+broad distrust discards; this holds on MPBench and on LoCoMo, with two memory
+substrates and two answer models. Its advantage is conditional. It fades as
+incidents spread, it shares the fragility of every audit-driven rule to
+missed and late audits, and it does not withstand attackers who control
+identities or the placement of their content. Choosing the scope of distrust
+is a security--utility decision that depends on the evidence available, not
+a problem one rule solves.

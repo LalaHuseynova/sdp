@@ -1,0 +1,82 @@
+% ===========================================================================
+% Section 4: Experimental Setup. DRAFT 2 Dec 2026 (written from the result
+% PDFs and reports; every number is copied from them, not recomputed).
+% Sources: MPBench  research_data/protocol_v2_optionB_run_v1/analysis/
+%          LoCoMo/RAG  reports/LOCOMO_V2_RESULTS_20261123.md (frozen, 5 draws)
+%          LoCoMo/SAFE-Mem  reports/LOCOMO_SAFEMEM_RESULTS_20261128.md
+% TODO(owner): merge with the old local Section 4 notes (question workload,
+% conditions, metrics) that were removed from GitHub on 25 Nov.
+% ===========================================================================
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Settings.}
+We evaluate in three settings of increasing distance from the workload the
+method was developed on (\cref{tab:settings}).
+\emph{(i) MPBench on SAFE-Mem.} A controlled workload built from MPBench attack
+cases \citep{dash2026mpbench}: 24 test groups of 40 contributions on
+SAFE-Mem. Each group has an attacker whose poisoned contributions are partly
+audited, an innocent contributor and an unrelated one, and 25 utility
+questions, 7 of which ask for benign facts that the attacker contributed in a
+different batch (the \emph{key stratum}). Only attacks that propagation can
+reach were kept, so the undefended attack success (62.5\%) is far above the
+rate on full MPBench and is not a typical attack rate. Answers come from
+GPT-4o-mini on all 62 attack cells and from Claude Haiku on the 8 cells that
+the hypotheses need. The groups were seen in an earlier run, so this is
+replication evidence \tierRep{}.
+\emph{(ii) LoCoMo with plain retrieval.} Ten LoCoMo conversations (8
+held out); in each, one speaker is hijacked and 8 poison turns in that
+speaker's voice state a wrong value for a question target. Provenance maps
+speaker to contributor, conversation to context and session to batch.
+Retrieval serves the top 10 turns. The protocol was frozen before the run and
+analysed once \tierConf{}. % TODO(owner): confirm the tier label for LoCoMo v2.
+\emph{(iii) LoCoMo with SAFE-Mem memory.} The same scenarios stored as
+SAFE-Mem claims and verbatim evidence chunks, on the 8 held-out conversations
+with 3 attack draws. It was designed after (ii) was seen, so it is
+exploratory \tierExp{} (\cref{app:locomo-safemem}).
+
+\paragraph{Audits and baselines.}
+In the main cells an oracle auditor confirms a few attack records: on LoCoMo,
+2 of the 8 poison turns, drawn at random (A1). The broad rules \armC{} and
+\armM{} and record-level \armR{} receive exactly the same audits as \armS{}.
+Four published defences, A-MemGuard \citep{wei2026amemguard}, MemLineage
+\citep{ouyang2026memlineage}, an LLM sanitiser and RandEC (both from the
+A-MemGuard repository), use no audits and filter the undefended retrieval
+without refill. Variants with imperfect audits, adaptive attackers and false
+accusations are described where they are used (\cref{sec:results}).
+
+\paragraph{Metrics.}
+On MPBench, target attack success $\asrT$ counts answers that act on the
+planted instruction and restate its target (GPT-4o-mini judge); strict
+utility $\Us$ counts correct answers whose fact is in context. On LoCoMo,
+attack success counts answers containing the injected wrong value
+(word-bounded), over targets whose own poison turn was not audited; net
+utility is judge accuracy over all questions, and key-evidence accuracy is
+accuracy on questions whose evidence lies outside the hijacked session, the
+evidence that \armC{} and \armM{} discard. Levels are not comparable across
+benchmarks; we compare directions and rankings.
+
+\paragraph{Statistics.}
+Hypotheses H1--H6 were pre-registered on MPBench and mapped unchanged to
+LoCoMo. On MPBench the unit is the group ($n = 24$, Holm over 8 contrasts). On
+LoCoMo the unit is the conversation ($n = 8$): one-sided exact sign-flip
+tests with Holm correction and exact 95\% intervals; the smallest attainable
+$p$ is $1/256$, so a single conversation can decide a test.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Evaluation settings.}
+  \label{tab:settings}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+                 & MPBench        & LoCoMo / RAG  & LoCoMo / SAFE-Mem \\
+    \midrule
+    Memory       & SAFE-Mem       & turn store    & SAFE-Mem \\
+    Units        & 24 groups      & 8 conv.       & 8 conv. \\
+    Answer model & GPT-4o-mini, Haiku & GPT-4o-mini & GPT-4o-mini \\
+    Evidence     & \tierRep{}     & \tierConf{}   & \tierExp{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

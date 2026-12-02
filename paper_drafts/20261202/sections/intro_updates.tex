@@ -1,0 +1,28 @@
+% ===========================================================================
+% Proposed replacements for two passages of sections/intro.tex (DRAFT 2 Dec
+% 2026). The current text says the evidence comes from "one workload family,
+% 24 test groups", which is no longer true after the two LoCoMo studies.
+% ===========================================================================
+
+% --- (1) Replace contribution bullet 1 ("An evaluation setup ...") with: ---
+  \item \textbf{An evaluation setup for audit-driven defences.} It controls
+  the incident structure that existing benchmarks leave unspecified, so the
+  trade-off between containment and utility can be measured. We apply it to
+  MPBench and to long conversations from LoCoMo, on a plain turn store and on
+  SAFE-Mem's claim memory: when propagating a verified incident helps, when
+  it is unnecessary, and when an adaptive attacker defeats it
+  (\cref{sec:results}).
+
+% --- (2) Replace the final intro paragraph ("On a locked, pre-registered ...") with: ---
+When the verified incidents lie where the attacker's other poison is,
+\armS{} matches the attack success of contributor-wide distrust on MPBench and
+on LoCoMo, with two memory substrates and two answer models, and keeps the
+10.9--25.2 points of utility that contributor-wide distrust loses. As the
+incidents spread across batches, it converges to the broader rule, and it
+leaks when the evidence covers less of the attack than the attack covers.
+Missed and late audits weaken it as much as every other rule that uses
+audits. It does not withstand Sybil identities, laundering through innocent
+contributors or attacks moved away from audited batches. Its lower attack
+success than four published defences rests on audits those defences do not
+receive. The evidence comes from 24 reused test groups, 8 held-out LoCoMo
+conversations and a simulated auditor (\cref{sec:results-limits}).

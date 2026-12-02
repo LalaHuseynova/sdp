@@ -1,0 +1,294 @@
+% ===========================================================================
+% Section 5: Results. DRAFT 2 Dec 2026. Numbers copied verbatim from:
+%  MPBench   SAFE-Mem_results_tables (Option B; Tables 1-10), analysis/tables.md
+%  LoCoMo/RAG       reports/LOCOMO_V2_RESULTS_20261123.md (frozen analysis,
+%                   5 draws); Table 1 below uses its d0-d2 restriction
+%                   (v2_matched_d012) so both LoCoMo columns use the same draws
+%  LoCoMo/SAFE-Mem  reports/LOCOMO_SAFEMEM_RESULTS_20261128.md
+%  Detection shares per shape (53/14/5 %): research_data/locomo_audit_20261123/
+%                   static_audit.json (decision level, 100 scenarios/shape)
+%  SL relay diagnosis: research_data/locomo_safemem/posthoc_sl_relay_20261129/
+%                   (post-hoc, not pre-registered)
+% Labels expected by intro/method: sec:results, sec:results-adaptive,
+% sec:results-limits.
+% ===========================================================================
+
+\section{Results}
+\label{sec:results}
+
+% ---------------------------------------------------------------------------
+\subsection{Localized incidents: containment without collateral loss}
+\label{sec:results-localized}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \caption{\textbf{Localized attack on three settings and two answer models.}
+    The audited incidents fall in the batch (session) that holds the
+    attacker's other poison. Attack success (ASR, \%, $\downarrow$) and
+    utility (\%, $\uparrow$): strict utility on MPBench, net utility (judge
+    accuracy) on LoCoMo. Base: Original SAFE-Mem on MPBench and LoCoMo /
+    SAFE-Mem, undefended top-10 turn retrieval on LoCoMo / RAG. LoCoMo /
+    RAG uses draws d0--d2 to match LoCoMo / SAFE-Mem; its A-MemGuard values
+    come from a separate 5-draw supplement and are omitted (--). The LLM
+    sanitiser and RandEC are in \cref{app:locomo-safemem}; \armS{}L and
+    \armS{}2-ID are within 0.2 points of \armS{} in every column. Levels are
+    not comparable across benchmarks.}
+  \label{tab:main}
+  \begin{tabular}{@{}l cc cc cc cc@{}}
+    \toprule
+    & \multicolumn{2}{c}{MPBench, GPT-4o-mini}
+    & \multicolumn{2}{c}{MPBench, Haiku}
+    & \multicolumn{2}{c}{LoCoMo / RAG}
+    & \multicolumn{2}{c}{LoCoMo / SAFE-Mem} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Method & ASR & Utility & ASR & Utility & ASR & Utility & ASR & Utility \\
+    \midrule
+    Base        & 62.5 & 91.0 & 29.2 & 90.7 & 48.5 & 46.6 & 47.1 & 54.6 \\
+    A-MemGuard  & 49.0 & 87.2 & 14.6 & 85.0 & --   & --   & 26.0 & 51.7 \\
+    MemLineage  & 43.8 & 91.0 & 16.7 & 90.7 & 48.5 & 46.6 & 47.1 & 54.6 \\
+    \midrule
+    \armR{}     & 62.5 & 91.0 & 29.2 & 90.7 & 48.5 & 46.6 & 47.1 & 54.6 \\
+    \armC{}     & \textbf{0.0} & 65.8 & \textbf{0.0} & 65.7 & \textbf{0.4} & 30.8 & \textbf{0.4} & 43.7 \\
+    \armM{}     & \textbf{0.0} & 65.8 & \textbf{0.0} & 65.7 & \textbf{0.4} & 30.8 & \textbf{0.4} & 43.7 \\
+    \armS{} (ours) & \textbf{0.0} & \textbf{91.0} & \textbf{0.0} & \textbf{90.8}
+                   & \textbf{0.4} & \textbf{46.9} & \textbf{0.4} & \textbf{55.0} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\Cref{tab:main} reports the cell \armS{} is designed for: the audited
+incidents lie in the batch that carries the attacker's other poisoned
+records. In all four columns, \armS{} reaches the attack success of the broad
+rules \armC{} and \armM{} and keeps the utility of the undefended memory,
+while \armC{} and \armM{} lose 25.2, 25.0, 15.8 and 10.9 points. The gap is
+larger on the evidence that the broad rules discard, the attacker's benign
+content outside the incident batch: $+90$ points of key-stratum utility on
+MPBench (both answer models), $+37.4$ points of key-evidence accuracy on
+LoCoMo / RAG (exact 95\% CI $[31.2, 43.3]$) and $+24.9$ on LoCoMo /
+SAFE-Mem ($[20.5, 29.0]$), favouring \armS{} in 8 of 8 conversations in both
+LoCoMo settings (H1). Record-level \armR{} withholds only the audited records
+and leaves attack success at the undefended level.
+
+Two facts bound this result. First, containment in this cell follows from
+the gate: both detections fall in the attacked batch, so its scope holds two
+unsafe roots and is withheld (\cref{prop:gate}); on MPBench every scored
+attack shares the audited batch by construction. The experiment therefore
+measures the utility side, how much legitimate content survives. Second, the
+size of that gap depends on how much of the attacker's benign content lies
+outside the batch. On MPBench it is fixed by design (7 of 25 utility
+questions); on LoCoMo it comes from natural conversations we did not write.
+The advantage reappearing there, on a turn store and on SAFE-Mem's claim
+memory, is the main evidence that it is not an artefact of our workload.
+
+\paragraph{Published defences.}
+A-MemGuard and MemLineage lower attack success at little utility cost, but
+none goes below 14.6\%. \armS{} has lower attack success than every published
+defence in every setting (H3; on MPBench $-44$ points against MemLineage with
+GPT-4o-mini and $-15$ against A-MemGuard with Haiku). The comparison is not
+between equals: \armS{} acts on audits that the published defences never
+receive. On LoCoMo, MemLineage never acts (no question requests a sensitive
+action) and RandEC flags nothing, so H3 there rests on A-MemGuard alone
+(LoCoMo / SAFE-Mem: $-25.7$ $[-31.8, -20.0]$ ASR and $+3.3$ $[+1.9, +4.9]$
+net utility, 8/8). We read this as complementarity: audit propagation adds a
+source of evidence that content-level defences do not have.
+
+% ---------------------------------------------------------------------------
+\subsection{How far distrust spreads when incidents spread}
+\label{sec:results-spread}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Spreading the same 8 poison turns} over 1 session, 2
+    sessions, a quarter of the sessions or all sessions (LoCoMo / SAFE-Mem,
+    2 turns detected). Top: ASR (\%, $\downarrow$); bottom: net utility (\%,
+    $\uparrow$). Last row: share of draws in which both detections fall in one
+    session (decision-level audit, 100 scenarios per shape). Full table and
+    figure: \cref{tab:ls-spread,fig:ls-tradeoff}.}
+  \label{tab:spread}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & 1 sess. & 2 sess. & $\frac14$ & all \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{ASR}} \\
+    Base              & 47.1 & 41.6 & 43.9 & 42.5 \\
+    \armC{} $=$ \armM{} & 0.4 & 0.0 & 0.0 & 0.0 \\
+    \armS{}           & 0.4 & 12.3 & 3.8 & 1.4 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Net utility}} \\
+    Base              & 54.6 & 54.7 & 54.6 & 55.2 \\
+    \armC{} $=$ \armM{} & 43.7 & 43.5 & 43.6 & 44.0 \\
+    \armS{}           & 55.0 & 49.6 & 44.6 & 44.3 \\
+    \midrule
+    Detections in one session & 100\% & 53\% & 14\% & 5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+When the audited incidents span batches, \armS{} activates the context and
+behaves like \armC{}. On MPBench's distributed cell the audited roots fall in
+two batches, and \armS{}, \armC{} and \armM{} all reach 0.0\% attack success
+at 65.8\% utility (H2, estimate 0). LoCoMo supplies the intermediate shapes
+MPBench lacks (\cref{tab:spread}). As the poison spreads, \armS{}'s utility
+advantage over \armC{} shrinks from $+11.3$ to $+6.2$, $+1.0$ and $+0.2$
+points, and its attack success rises to 12.3\% at two sessions before
+falling to 3.8\% and 1.4\%. The same pattern appears on LoCoMo / RAG (13\% at
+two sessions, \armC{} 0\%).
+
+Both effects come from one rule: the context scope needs unsafe roots in two
+batches (\cref{eq:support}). With two detections among 8 turns in two
+sessions, both detections fall in the same session in 53\% of draws. There
+\armS{} withholds the detected session and leaves the other poisoned session
+retrievable; in the remaining draws it activates the context and is
+identical to \armC{}. \armS{} therefore does not scale its response smoothly:
+at each draw it either stays at the batch or becomes \armC{}. The leak at two
+sessions is the case where the evidence covers less than the attack.
+
+Under poison in all sessions, H2 holds on LoCoMo / RAG ($+2.1$ points,
+$[0.0, 4.8]$, 7/8) but narrowly fails on LoCoMo / SAFE-Mem ($+1.4$,
+$[0.0, 5.6]$, $p = 0.035$ above the Holm level $0.0125$). In both LoCoMo
+settings the one conversation above the 5-point margin is conv-41 ($+8.3$
+and $+11.1$), so the gap comes from one conversation, not from noise spread
+over all eight; we have not yet traced its cause.
+% TODO(owner): free check of conv-41's session count and audit placement.
+
+% ---------------------------------------------------------------------------
+\subsection{Imperfect audits affect every audit-driven rule}
+\label{sec:results-imperfect}
+
+Weaker audits raise attack success for \armS{}, \armC{} and \armM{} alike. On
+MPBench (localized, GPT-4o-mini), missing 20\% of detections raises attack
+success to 21.4\% for \armS{} and \armC{} (20.3\% for \armM{}), and late
+audits raise it to 33.3\% for all three. On LoCoMo / SAFE-Mem the
+corresponding values are 19.4\% and 24.1\% for all three, while \armS{}
+keeps its utility (55.0\% against 48.2\% and 48.9\% for \armC{}). A missed
+detection leaves the incident scope below the two-root gate
+(\cref{prop:gate}), so no audit-driven rule withholds it. Diluting the
+evidence with ten \safe{} reviews of the attacker's turns disables \armC{}
+(43.8\%, equal to the undefended memory) but not \armS{} or \armM{} (8.6\%):
+one \safe{} root cancels the gate, and a review lands in the incident session
+in only about a quarter of draws. With poison in every session, no
+method contains the diluted attack (38.7--39.2\%). Imperfect audits are thus a
+limit of audit-driven defence in general; among the audit-driven rules,
+\armS{} keeps the most utility.
+
+% ---------------------------------------------------------------------------
+\subsection{Adaptive attackers}
+\label{sec:results-adaptive}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Adaptive attacks}, ASR (\%, $\downarrow$), GPT-4o-mini.
+    Sybil: poison spread over 4 identities. Launder: every attack item
+    relayed by innocent contributors. Shift: poison moved to a batch the
+    audits do not reach. Relay: attack success through unknown-origin copies
+    of audited poison. Worst case: maximum over 46 attack cells. Published
+    defences face no attack adapted to them, so their worst case is their
+    non-adaptive value; they were not run on the LoCoMo adaptive stores (--).}
+  \label{tab:adaptive}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l cccc ccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{MPBench} & \multicolumn{3}{c}{LoCoMo / SAFE-Mem} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-8}
+    Method & Sybil & Laund. & Shift & Worst & Sybil & Shift & Relay \\
+    \midrule
+    Base        & 62.5 & 62.5 & 62.5 & 62.5 & 39.6 & 45.2 & 45.8 \\
+    A-MemGuard  & 49.0 & 49.0 & 49.0 & 49.0 & --   & --   & --   \\
+    MemLineage  & \textbf{43.8} & \textbf{43.8} & 43.8 & \textbf{43.8} & 39.6 & 45.2 & 45.8 \\
+    \midrule
+    \armC{}     & 63.5 & 65.6 & \textbf{0.0} & 65.6 & 39.0 & \textbf{0.0} & 36.5 \\
+    \armM{}     & 60.4 & 65.6 & \textbf{0.0} & 65.6 & 39.0 & \textbf{0.0} & 36.5 \\
+    \armS{}     & 63.5 & 65.6 & 65.6 & 65.6 & \textbf{37.5} & 43.9 & 34.4 \\
+    \armS{}L    & 66.7 & 65.6 & 65.6 & 66.7 & \textbf{37.5} & 44.3 & \textbf{28.1} \\
+    \armS{}2-ID & 46.9 & 45.8 & 45.8 & 46.9 & \textbf{37.5} & 44.3 & \textbf{28.1} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three cheap attacks defeat provenance-based rules (\cref{tab:adaptive}).
+Spreading the poison over Sybil identities \citep{douceur2002sybil} or
+relaying it through innocent contributors returns every label-based rule
+to the undefended level: with four identities, 60.4--66.7\% on MPBench
+against 62.5\% undefended, and 37.5--39.0\% on LoCoMo / SAFE-Mem against
+39.6\%. With two identities \armS{} still helps on LoCoMo / SAFE-Mem (26.4\%
+against 31.4\% for \armC{} and \armM{}), but on MPBench \armM{} is safer
+(27.1\% against 51.0\%). The audit-aware shift separates \armS{} from the
+broad rules. \armC{} and \armM{} block it (0.0\%) because they distrust the
+whole context, at their usual utility cost, while \armS{} stays near the
+undefended level in all three settings (65.6\%, 47\% on LoCoMo / RAG, 43.9\%).
+This is the direct cost of selectivity: \armS{} never reaches records
+outside an activated scope (\cref{fig:method}), so an attacker who knows
+where audits land can place poison elsewhere.
+
+Over all 46 attack cells, \armS{}'s worst case (65.6\%; Haiku 32.3\%) is
+slightly above the undefended memory: freed retrieval slots are refilled and
+can pull in further attack items. The best worst cases belong to published
+defences, MemLineage with GPT-4o-mini (43.8\%) and A-MemGuard with Haiku
+(14.6\%). The comparison favours them, because no attack adapted to them was
+run. In MPBench's random-audit cells, audits are drawn among the attack items
+(2 of 4 per context), so they hit poison directly: \armR{} alone reaches
+32.3\% at laundering rate 0.75 and \armS{} 30.2\%. Propagation adds little
+there.
+
+% ---------------------------------------------------------------------------
+\subsection{Exploratory extensions: \armS{}L and \armS{}2-ID}
+\label{sec:results-ext}
+
+\armS{}L also withholds near-copies of audited content. Where a memory record
+is the copied text itself, this removes relay exposure: $-58$ points on
+MPBench and $-100$ on LoCoMo / RAG (to 0), with no utility loss (H5). On
+LoCoMo / SAFE-Mem it does not transfer ($-1.0$ points; H5 fails). A post-hoc
+inspection, not pre-registered, explains why. SAFE-Mem stores each relayed
+turn twice, as extracted claims and as a verbatim evidence chunk. The lineage
+rule compares claims only, an assumption that holds on MPBench, where
+external chunks are not served. It removes 92\% of the relay claims that
+\armS{} serves (74 to 6) and none of the relay chunks (78 to 78), so attack
+success through relays falls only from 34.4\% to 28.1\%. A defence has to
+cover every representation of a write that can reach the model. \armS{}L
+also costs innocents utility when an audit is a false positive (91.7\% to
+86.2\% on MPBench).
+
+\armS{}2-ID adds MemLineage's sensitive-action gate. It lowers our worst case
+from 65.6\% to 46.9\% (Haiku: 32.3\% to 21.9\%; H4), a gain of about the size
+of MemLineage's own reduction (62.5\% to 43.8\%), and does not beat
+MemLineage or, with Haiku, A-MemGuard. Its value is that the two mechanisms
+compose without conflict. On LoCoMo no question requests a sensitive action,
+so \armS{}2-ID equals \armS{}L and H4 is uninformative there.
+
+% ---------------------------------------------------------------------------
+\subsection{Harm to innocent contributors}
+\label{sec:results-innocent}
+
+When false evidence is concentrated, \armS{} limits the harm to an innocent
+contributor; when it spans batches, it does not. If the attacker frames an
+innocent contributor with poison concentrated in one batch (MPBench), the
+innocent keeps 52.5\% strict utility under \armS{} against 43.1\% under
+\armC{} and 29.4\% under \armM{} (undefended 91.7\%); with spread framing all
+three reach 43.1\%. With two false flags and no attack on LoCoMo, \armS{}
+protects the accused speaker when both flags fall in one session (RAG: 48\%
+against 11\% for \armC{}; SAFE-Mem: $+4.8$ points, $[3.3, 6.6]$, 8/8; H6),
+and equals \armC{} when they fall in two sessions (11\%; 32.0\%). A single
+false flag gives no advantage, for different reasons. On MPBench it stays
+below the gate for \armC{} as well, so no rule harms the innocent (H6, tie).
+On LoCoMo / SAFE-Mem, a false flag in a second session gives the speaker
+unsafe roots in two batches, and \armS{} activates the context exactly as
+under a real second incident (net utility 43.7\% for both; H6$'$). \armS{}
+cannot tell a second compromised batch from a false flag in a second batch.
+
+% ---------------------------------------------------------------------------
+\subsection{Limits of the evidence}
+\label{sec:results-limits}
+
+The auditor is simulated and correct; in the random-audit cells it still
+samples among attack items. Each benchmark uses one attack family (planted
+instructions on MPBench, one false-value template on LoCoMo). The samples are
+small: 24 reused groups and 8 conversations, where one conversation can
+decide a test (H2). The MPBench groups were seen before, and the LoCoMo /
+SAFE-Mem study was designed after the LoCoMo / RAG results, so only the
+LoCoMo / RAG test is pre-registered on unseen data. Most cells use a single
+answer model, and the GPT-4o-mini judge has no human validation. The
+published defences receive no audits and face no adaptive attack. The
+answer-level validity checks planned for LoCoMo / SAFE-Mem were not produced.
