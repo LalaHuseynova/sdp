@@ -1,0 +1,138 @@
+% ===========================================================================
+% Introduction (Section 1). Written 25 Nov 2026.
+% No figure yet: the introductory figure is added separately by the authors.
+% Literature claims were checked against the cited papers (abstracts, and the
+% full text of SAFE-Mem, arXiv:2610.22959):
+%   - AgentPoison, MINJA, PoisonedRAG, MPBench: attacks that write poison into
+%     agent memory or a retrieval store; MPBench adds a taxonomy and benchmark.
+%   - SAFE-Mem: gates each claim by its kind and authority; its Introduction
+%     says that refusing an entry for its source blocks legitimate uses too.
+%   - A-MemGuard: consensus over reasoning paths of related memories, plus a
+%     dual memory of distilled "lessons" (content-level defence).
+%   - MemLineage: cryptographic provenance and derivation lineage, with a gate
+%     on sensitive actions (provenance-based defence).
+% Every number below is copied from Results (held-out and protocol-v2 tables);
+% see the source comments in sections/results.tex.
+% Figure 1 (fig:overview) is the introductory figure added 25 Nov 2026.
+% Figures 2 and 3 (fig_intro_s.tex, fig_intro_ext.tex) are commented out below at the
+% authors' request (25 Nov 2026); sources kept in figures/intro/. Copy: intro_before_delfig23.tex.
+% Previously kept to one page so that the Methodology figure (top of page 2) does not
+% appear before Section 3 begins.
+% ===========================================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure*}[t]
+  \centering
+  % Figures 1--3 are drawn in TikZ from figures/intro/ (shared symbols in intro_style.tex).
+  \includegraphics[width=\textwidth]{figures/intro/fig1_playful.pdf}
+  \caption{\textbf{How far should distrust spread from audited records?} An
+    external contributor writes a poisoned and a benign batch into an agent's
+    memory, and a limited audit budget confirms only part of the poisoned batch.
+    Withholding only the audited records leaves unaudited poison retrievable,
+    whereas withholding everything from the contributor also removes benign
+    records the agent needs. The scope of distrust therefore trades attack
+    containment against utility. Selective propagation (ours) withholds the batch
+    spanned by confirmed incidents, which in this example removes the payment
+    instruction and keeps the benign note. Illustrative scenario, not an
+    experimental result; with a single context, context-wide and
+    contributor-wide distrust coincide here.}
+  \label{fig:overview}
+\end{figure*}
+
+% \begin{figure*}[t]
+%   \centering
+%   \resizebox{0.95\textwidth}{!}{\input{figures/intro/fig_intro_s.tex}}
+%   \caption{\textbf{Selective Evidence Propagation (\armS{}).} \armS{} withholds
+%     only the scope that the verified incidents span: a single batch when the
+%     incidents are confined to it, a whole context once they recur in two of
+%     its batches, and the contributor once they reach two contexts. Shaded
+%     regions are withheld, and benign records outside them stay available.
+%     Circles follow Figure~\ref{fig:overview}. Conceptual example.}
+%   \label{fig:idea}
+% \end{figure*}
+
+% \begin{figure*}[t]
+%   \centering
+%   \resizebox{0.95\textwidth}{!}{\input{figures/intro/fig_intro_ext.tex}}
+%   \caption{\textbf{Exploratory extensions.} \armS{} cannot link a near-copy that
+%     arrives under another identity. \armS{}L withholds stored claims whose
+%     content is near-identical to an audited unsafe claim. \armS{}2-ID adds a
+%     sensitive-action gate to \armS{}L: if a sensitive query would be served any
+%     non-principal memory, the whole context is emptied, which also removes
+%     benign external memories (dark grey: principal-authored). Both were designed after the
+%     locked test and give no guarantee against attacks that avoid audits or
+%     content similarity.}
+%   \label{fig:ext}
+% \end{figure*}
+
+LLM agents increasingly keep a persistent memory that is filled with content
+written by others, such as emails, shared documents and web pages, and
+consult it in later sessions \citep{li2026safemem}. Memory is therefore an
+attack surface that outlives the session in which poison is written: an
+injected statement can be stored, retrieved for an unrelated request and used
+to shape what the agent says or does
+\citep{chen2024agentpoison,dong2025minja,zou2025poisonedrag,dash2026mpbench}.
+
+Existing defences decide about each entry from evidence about that entry.
+They examine what it says or whether it agrees with other retrieved memories
+\citep{wei2026amemguard}, where it came from and how it was derived
+\citep{ouyang2026memlineage}, or what use its source entitles it to
+\citep{li2026safemem}. A defender may also hold a stronger signal: an auditor
+inspects a few stored contributions and confirms that some were poisoning
+attempts. Because audits are costly, most records are never inspected, and
+the open question is how far a verified incident should \emph{spread} to the
+records around it. Too little spread leaves the attacker's other
+contributions retrievable. Too much discards the legitimate content of the
+same contributor, a cost that source-level refusal is known to carry
+\citep{li2026safemem}. To our knowledge, no existing defence propagates
+verified incidents along provenance, and no evaluation measures how far such
+propagation should reach.
+
+This question cannot be studied on existing poisoning benchmarks alone.
+Benchmarks such as MPBench \citep{dash2026mpbench} measure whether an attack
+succeeds, but the answer to our question depends on where the verified
+incidents fall relative to the attacker's other content. A useful evaluation
+must therefore record who contributed each item and when, give every
+defence the same limited audits, vary how the incidents are placed, and
+measure the utility lost on benign content as carefully as the attacks
+blocked. Without this control, the layout of a benchmark can decide which
+propagation rule looks best.
+
+We focus on the weakness shared by the two simplest rules. Distrusting only
+the audited records leaves the attacker's unaudited records in place, while
+distrusting the whole contributor also removes content that the verified
+incidents never touched. Our method, Selective Evidence Propagation
+(\armS{}), lets distrust grow with the evidence. One incident makes only its
+own arrival batch suspect, incidents recurring across batches extend
+suspicion to the surrounding context, and incidents in several contexts
+extend it to the contributor. A single incident only lowers a record's rank,
+and records are withheld once the evidence converges. \armS{} runs after
+SAFE-Mem's admission check, so it never admits content that SAFE-Mem rejects
+(\cref{sec:method}). Two exploratory extensions, \armS{}L and \armS{}2-ID, target
+near-copies and identity splitting that provenance cannot link.
+
+Our contributions are twofold.
+\begin{itemize}
+  \item \textbf{An evaluation setup for audit-driven defences.} It controls
+  the incident structure that existing benchmarks leave unspecified, so the
+  trade-off between containment and utility can be measured: when
+  propagating a verified incident helps, when it is unnecessary, and when an
+  adaptive attacker defeats it (\cref{sec:results}).
+  \item \textbf{Selective Evidence Propagation.} Unlike defences that judge
+  each record on its own, \armS{} treats verified incidents as evidence about
+  unaudited records and scales its reach to how widely the incidents are
+  spread. It contains a localized attacker without discarding the same
+  contributor's benign content (\cref{sec:method}).
+\end{itemize}
+
+On a locked, pre-registered test with localized incidents, \armS{} blocks
+every scored attack and keeps the benign content that contributor-wide
+distrust discards. It matches the broader rules on distributed incidents and
+fails when provenance is uninformative. A replication on the same groups
+shows fewer successful attacks than four published defences that do not use
+audits. \armS{} does not withstand Sybil identities, laundering through an
+innocent contributor or attacks moved away from audited batches, and the
+evidence comes from one workload family, 24 test groups and a simulated
+auditor (\cref{sec:limits}).
