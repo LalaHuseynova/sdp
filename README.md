@@ -749,6 +749,18 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-06 (Windows machine): Pushed all paper work to the branch (free)
+
+- **Done:** commit `361e57e`, pushed with the earlier unpushed `511fe3d` to `origin/paper-locomo-results-20261203`. Contents:
+  - Results/Discussion drafts v7–v11;
+  - paper v5–v6 (folders, PDFs and the Overleaf zip);
+  - `output/figures/DisScope_method.{pdf,svg}` and the method-figure caption;
+  - the Overleaf appendix bundles, the LoCoMo SAFE-Mem results tables, slides and a reference PDF.
+
+  New files were scanned for API keys and none were found.
+- **Not committed (on purpose):** `CLAUDE_MEMORY_TRANSFER.md`.
+- **Next:** open a PR to `main` when the owner asks.
+
 ### 2026-12-06 (Windows machine): Caption for the hand-illustrated method figure (free)
 
 - **Done:** wrote a full and a short caption for `DisScope_method.pdf` in `output/method_figure_caption/fig_method_caption.tex`. Every value was checked against `sections/03_method.tex`: scope thresholds, Beta(1,1) penalty, retrieval order (i)–(iv), λ = ½ and τ = ¼. The row penalties are 1/6 (batch, down-rank), 1/4 (context, withhold) and 1/3 (contributor, withhold). The note "2 unsafe + 1 safe" gives a penalty of 0.1 (down-rank).
