@@ -749,6 +749,15 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-06 (Windows machine): LoCoMo paper branch merged into main (free)
+
+- **Done:**
+  - Merged `origin/main` into `paper-locomo-results-20261203`. That brought in the teammate's final Figure 2 (`93b3bb4`, `448f815`), with no conflicts.
+  - Fast-forwarded `main` to `610263c`, a plain push with no force.
+  - `main` now has the LoCoMo results, paper v1–v6, the Results/Discussion drafts v7–v11, the method figure and its caption, and this log.
+- **Note:** `gh` is not logged in on this machine, so no PR was opened; the merge was done with git.
+- **Not committed:** `CLAUDE_MEMORY_TRANSFER.md` (on purpose).
+
 ### 2026-12-06 (Windows machine): Method figure with its caption, standalone PDF (free)
 
 - **Done:** built `output/method_figure_caption/fig_method_with_caption.pdf` (1 page) from `fig_method_with_caption.tex`. It shows `output/figures/DisScope_method.pdf` at the ICML text width (6.75 in), with the caption under it in the ICML caption style. It is numbered Figure 2, as in the paper (Figure 1 is the introduction figure), and the risk equation is cited as Eq. (3).
