@@ -1,0 +1,50 @@
+% Standalone preview: method figure (output/figures/DisScope_method.pdf) with its
+% caption, at the ICML text width (6.75in) with the ICML caption style.
+% In the paper this is Figure 2 (Figure 1 is the introduction figure) and the
+% risk equation is Eq. (3). Build: tectonic fig_method_with_caption.tex
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[paperwidth=7.25in,paperheight=5.45in,textwidth=6.75in,
+  top=0.25in,bottom=0.25in,hmargin=0.25in]{geometry}
+\usepackage{caption}
+\captionsetup{skip=0.1in,font=small,labelfont={it,small},labelsep=period}
+\pagestyle{empty}
+
+\newcommand{\armS}{\textsf{DisScope}}
+\newcommand{\nU}{n^{-}}
+\newcommand{\nS}{n^{+}}
+\newcommand{\Pen}{D}
+\newcommand{\score}{s}
+
+\begin{document}
+\setcounter{figure}{1}
+\noindent
+\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/DisScope_method.pdf}
+  \captionof{figure}{\textbf{\armS{} propagates distrust only as far as the
+    audit evidence is spread.}
+    \emph{Top:} \armS{} sits between SAFE-Mem admission and retrieval. An
+    auditor with a few tickets returns unsafe ($\nU$) and safe ($\nS$)
+    verdicts on incident roots, and each external record is placed in the
+    provenance hierarchy contributor $\supset$ context $\supset$ batch
+    (\emph{left}).
+    \emph{Centre:} one contributor with contexts C1 and C2 of two batches
+    each. One unsafe root supports only its batch (row~1; penalty
+    $\frac16 < \tau$), so that batch's unaudited records are down-ranked.
+    Unsafe roots in two batches of a context support the context (row~2;
+    $\frac14$), and recurrence across contexts supports the contributor
+    (row~3; $\frac13$); records in these scopes are withheld. Records outside
+    every supported scope (green) are kept.
+    \emph{Right:} the per-record decision, applied in order. Records that fail
+    access control or SAFE-Mem admission and audited-unsafe records are
+    withheld; audited-safe, principal and unknown-origin records are kept;
+    any other external record is withheld if $\Pen(x) \ge \tau$ and otherwise
+    down-ranked to $\score - \lambda \Pen(x)$ (Eq.~(3); $\lambda = \frac12$,
+    $\tau = \frac14$). Safe verdicts offset unsafe ones: two unsafe and one
+    safe root give a penalty of $0.1$, so records are only down-ranked.}
+\end{minipage}
+\end{document}

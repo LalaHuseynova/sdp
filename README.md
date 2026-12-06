@@ -749,6 +749,11 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-06 (Windows machine): Method figure with its caption, standalone PDF (free)
+
+- **Done:** built `output/method_figure_caption/fig_method_with_caption.pdf` (1 page) from `fig_method_with_caption.tex`. It shows `output/figures/DisScope_method.pdf` at the ICML text width (6.75 in), with the caption under it in the ICML caption style. It is numbered Figure 2, as in the paper (Figure 1 is the introduction figure), and the risk equation is cited as Eq. (3).
+- **Not changed:** the merged paper (v6). Not committed yet.
+
 ### 2026-12-06 (Windows machine): Pushed all paper work to the branch (free)
 
 - **Done:** commit `361e57e`, pushed with the earlier unpushed `511fe3d` to `origin/paper-locomo-results-20261203`. Contents:
