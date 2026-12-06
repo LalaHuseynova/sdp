@@ -1,0 +1,234 @@
+% Method overview figure for DisScope (standalone; compile to PDF and \includegraphics it).
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fontawesome5}
+\usepackage{pifont}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{positioning,shapes.callouts,arrows.meta,calc,backgrounds,fit}
+
+% ---- palette (matches the paper's figures) -------------------------------
+\definecolor{dsblue}{HTML}{2A78D6}
+\definecolor{dslight}{HTML}{DCEAFB}
+\definecolor{unsafe}{HTML}{D6453D}
+\definecolor{safe}{HTML}{1BAF7A}
+\definecolor{lower}{HTML}{E8A317}
+\definecolor{ink}{HTML}{3D3D3A}
+\definecolor{muted}{HTML}{6F747A}
+\definecolor{panelA}{HTML}{F3F7FD}
+\definecolor{panelB}{HTML}{F4FAF7}
+\definecolor{panelC}{HTML}{FDF6EC}
+
+\tikzset{
+  panel/.style={draw=#1, dashed, rounded corners=6pt, line width=0.7pt},
+  head/.style={fill=#1, text=white, rounded corners=3pt, font=\bfseries\footnotesize,
+               inner xsep=5pt, inner ysep=2.5pt},
+  flow/.style={-{Stealth[length=5pt]}, line width=1.1pt, draw=ink},
+  thin/.style={line width=0.5pt, draw=muted!80},
+  lbl/.style={font=\scriptsize, text=ink, align=center},
+  tiny/.style={font=\tiny, text=ink, align=center},
+  bubble/.style={draw=muted, fill=white, rounded corners=4pt, font=\scriptsize,
+                 align=left, inner sep=3pt},
+}
+
+% ---- one record: \rec{x}{y}{state} --------------------------------------
+%  n = unaudited (kept), U = audited unsafe, S = audited safe,
+%  D = rank lowered, W = withheld
+\newcommand{\rec}[3]{%
+  \ifx#3n\fill[muted!22] (#1,#2) circle (0.115); \draw[muted!70, line width=0.4pt] (#1,#2) circle (0.115);\fi
+  \ifx#3U\fill[unsafe] (#1,#2) circle (0.115); \node[text=white, font=\tiny, inner sep=0] at (#1,#2) {\faTimes};\fi
+  \ifx#3S\fill[safe] (#1,#2) circle (0.115); \node[text=white, font=\tiny, inner sep=0] at (#1,#2) {\faCheck};\fi
+  \ifx#3D\fill[lower] (#1,#2) circle (0.115); \node[text=white, font=\tiny, inner sep=0] at (#1,#2) {\faArrowDown};\fi
+  \ifx#3W\fill[white] (#1,#2) circle (0.115); \node[text=unsafe, font=\scriptsize, inner sep=0] at (#1,#2) {\faBan};\fi
+}
+
+% ---- one provenance tree: \ptree{x0}{y0}{8 record states, e.g. UDnnnnnn} --
+% contributor -> 2 contexts -> 4 batches -> 2 records each
+\def\drawrecs#1#2#3#4#5#6#7#8\relax{%
+    \rec{-0.96}{-1.64}{#1}\rec{-0.68}{-1.64}{#2}%
+    \rec{-0.42}{-1.64}{#3}\rec{-0.14}{-1.64}{#4}%
+    \rec{0.14}{-1.64}{#5}\rec{0.42}{-1.64}{#6}%
+    \rec{0.68}{-1.64}{#7}\rec{0.96}{-1.64}{#8}}
+\newcommand{\ptree}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[thin] (0,-0.18) -- (-0.55,-0.52) (0,-0.18) -- (0.55,-0.52);
+    \draw[thin] (-0.55,-0.78) -- (-0.82,-1.08) (-0.55,-0.78) -- (-0.28,-1.08)
+                (0.55,-0.78) -- (0.28,-1.08) (0.55,-0.78) -- (0.82,-1.08);
+    \foreach \bx in {-0.82,-0.28,0.28,0.82}{
+      \draw[thin] (\bx,-1.32) -- (\bx-0.14,-1.52) (\bx,-1.32) -- (\bx+0.14,-1.52);
+      \node[draw=muted, fill=white, rounded corners=1.5pt, font=\tiny, inner sep=1pt,
+            minimum width=0.36cm] at (\bx,-1.2) {\faBox};
+    }
+    \node[circle, fill=ink, text=white, font=\scriptsize, inner sep=1.6pt] at (0,0) {\faUser};
+    \node[font=\scriptsize, text=ink] at (-0.55,-0.65) {\faEnvelope};
+    \node[font=\scriptsize, text=ink] at (0.55,-0.65) {\faComments};
+    \drawrecs#3\relax
+  \end{scope}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% =====================================================================
+% Panel 1: ingest with provenance, then sparse audits
+% =====================================================================
+\begin{scope}[on background layer]
+  \fill[panelA, rounded corners=6pt] (0,0) rectangle (5.0,5.6);
+\end{scope}
+\draw[panel=dsblue] (0,0) rectangle (5.0,5.6);
+\node[head=dsblue, anchor=west] at (0.15,5.6) {\ding{192}~Store with provenance, audit a few};
+
+% contributors
+\node[circle, fill=ink, text=white, inner sep=2.2pt, font=\small] (cA) at (0.55,4.55) {\faUser};
+\node[lbl, below=0pt of cA] {sender A};
+\node[circle, fill=ink, text=white, inner sep=2.2pt, font=\small] (cB) at (0.55,3.35) {\faUser};
+\node[lbl, below=0pt of cB] {sender B};
+\node[font=\small, text=muted] (env1) at (1.25,4.55) {\faEnvelope};
+\node[font=\small, text=muted] (env2) at (1.25,3.35) {\faEnvelope};
+
+% SAFE-Mem admission gate
+\node[font=\huge, text=safe] (shield) at (2.35,3.95) {\faShield*};
+\node[text=white, font=\scriptsize] at (2.35,4.0) {\faCheck};
+\node[lbl, below=-1pt of shield] {SAFE-Mem\\admission};
+\draw[flow] (env1.east) to[out=0, in=150] (shield.north west);
+\draw[flow] (env2.east) to[out=0, in=200] (shield.west);
+\node[font=\normalsize, text=muted] (bin) at (2.35,5.05) {\faTrash*};
+\draw[-{Stealth[length=4pt]}, line width=0.8pt, draw=muted] (shield.north) -- (bin.south);
+\node[tiny, right=0pt of bin] {rejected};
+
+% memory with provenance tag
+\node[font=\huge, text=dsblue] (db) at (4.05,3.95) {\faDatabase};
+\draw[flow] (shield.east) -- (db.west);
+\node[lbl, above=0pt of db] {\textbf{memory}};
+\node[draw=dsblue, fill=white, rounded corners=3pt, font=\tiny, align=center,
+      inner sep=2pt, anchor=north] (tag) at (4.05,3.25) {\faTag~provenance\\
+      \textcolor{muted}{contributor}\\\textcolor{muted}{context $\cdot$ batch}};
+
+% auditor
+\node[font=\Large, text=ink] (aud) at (1.0,1.45) {\faUserTie};
+\node[font=\normalsize, text=ink] at (1.38,1.15) {\faSearch};
+\node[lbl, below=2pt of aud] {auditor\\\textcolor{muted}{(few tickets)}};
+\draw[flow, draw=muted] (tag.south) to[out=-90, in=10] node[pos=0.45, tiny, fill=panelA, inner sep=1pt, align=center] {checks a few\\records} (1.55,1.6);
+% verdict chips
+\node[fill=unsafe, text=white, rounded corners=2pt, font=\tiny\bfseries, inner sep=2pt] (v1) at (2.75,1.0) {\faTimes~unsafe};
+\node[fill=safe, text=white, rounded corners=2pt, font=\tiny\bfseries, inner sep=2pt] (v2) at (2.75,0.5) {\faCheck~safe};
+\draw[-{Stealth[length=4pt]}, line width=0.8pt, draw=ink] (1.55,1.0) -- (v1.west);
+\draw[-{Stealth[length=4pt]}, line width=0.8pt, draw=ink] (1.55,0.75) -- (v2.west);
+\node[font=\Large, text=ink] (ledger) at (4.35,0.8) {\faClipboardList};
+\node[tiny, below=0pt of ledger] {audit evidence};
+\draw[-{Stealth[length=4pt]}, line width=0.8pt, draw=ink] (v1.east) -- (ledger.west);
+\draw[-{Stealth[length=4pt]}, line width=0.8pt, draw=ink] (v2.east) -- (ledger.west);
+
+% =====================================================================
+% Panel 2: how far distrust spreads
+% =====================================================================
+\begin{scope}[on background layer]
+  \fill[panelB, rounded corners=6pt] (5.45,0) rectangle (13.15,5.6);
+\end{scope}
+\draw[panel=safe!80!black] (5.45,0) rectangle (13.15,5.6);
+\node[head=safe!80!black, anchor=west] at (5.6,5.6) {\ding{193}~Distrust spreads only as far as the evidence};
+
+% supported-scope shading (drawn first, behind the trees)
+% tree origins: (6.85,4.45), (9.3,4.45), (11.75,4.45)
+\begin{scope}[on background layer]
+  % scenario 1: batch b1 of context 1
+  \fill[dslight, rounded corners=3pt] (6.85-0.82-0.27,4.45-1.04) rectangle (6.85-0.82+0.27,4.45-1.82);
+  \draw[dsblue, line width=0.8pt, rounded corners=3pt] (6.85-0.82-0.27,4.45-1.04) rectangle (6.85-0.82+0.27,4.45-1.82);
+  % scenario 2: context 1
+  \fill[dslight, rounded corners=3pt] (9.3-1.12,4.45-0.45) rectangle (9.3+0.02,4.45-1.82);
+  \draw[dsblue, line width=0.8pt, rounded corners=3pt] (9.3-1.12,4.45-0.45) rectangle (9.3+0.02,4.45-1.82);
+  % scenario 3: whole contributor
+  \fill[dslight, rounded corners=3pt] (11.75-1.12,4.45+0.25) rectangle (11.75+1.12,4.45-1.82);
+  \draw[dsblue, line width=0.8pt, rounded corners=3pt] (11.75-1.12,4.45+0.25) rectangle (11.75+1.12,4.45-1.82);
+\end{scope}
+
+\ptree{6.85}{4.45}{UDnnnnnn}
+\ptree{9.3}{4.45}{UWUWnnnn}
+\ptree{11.75}{4.45}{UWUWUWUW}
+
+% scenario captions
+\foreach \x/\ev/\sc/\eff/\col/\ic in {
+  6.85/{1 unsafe audit\\in one batch}/{its \textbf{batch}}/{ranked lower}/lower/\faArrowDown,
+  9.3/{unsafe audits in\\2 batches of a context}/{the \textbf{context}}/{withheld}/unsafe/\faBan,
+  11.75/{unsafe audits recur\\in 2 contexts}/{the \textbf{contributor}}/{withheld}/unsafe/\faBan}{
+  \node[tiny, font=\scriptsize] at (\x,2.36) {\textcolor{unsafe}{\faExclamationTriangle}~\ev};
+  \node[tiny, font=\scriptsize] at (\x,1.66) {\textcolor{muted}{\faArrowRight}~distrust reaches\\\sc};
+  \node[fill=\col, text=white, rounded corners=2pt, font=\scriptsize\bfseries, inner sep=2.2pt]
+     at (\x,0.98) {\ic~\eff};
+}
+\node[tiny, text=safe!70!black] at (6.85,0.62) {rest of A's memory kept};
+\node[tiny, text=safe!70!black] at (9.3,0.62) {A's other context kept};
+\node[tiny, text=muted] at (11.75,0.62) {nothing of A kept};
+
+% "more evidence" bar
+\shade[left color=dslight, right color=dsblue, rounded corners=2pt] (6.1,0.18) rectangle (12.5,0.36);
+\node[font=\tiny\bfseries, text=white] at (11.2,0.27) {more evidence $\rightarrow$ wider scope};
+\node[font=\tiny\bfseries, text=ink] at (7.3,0.27) {one incident};
+
+% =====================================================================
+% Panel 3: answering a query
+% =====================================================================
+\begin{scope}[on background layer]
+  \fill[panelC, rounded corners=6pt] (13.6,0) rectangle (18.6,5.6);
+\end{scope}
+\draw[panel=lower!85!black] (13.6,0) rectangle (18.6,5.6);
+\node[head=lower!85!black, anchor=west] at (13.75,5.6) {\ding{194}~Answer a query};
+
+% user and question
+\node[circle, fill=dsblue, text=white, inner sep=2.2pt, font=\small] (usr) at (14.1,4.65) {\faUser};
+\node[lbl, below=0pt of usr] {user};
+\node[bubble, anchor=west] (q) at (14.5,4.75) {``Which bank account\\ does our vendor use?''};
+
+% retrieved candidates
+\node[lbl, anchor=west] at (13.85,3.82) {\textbf{retrieved memories}};
+\node[draw=safe, fill=white, rounded corners=3pt, font=\tiny, anchor=west, text width=4.35cm,
+      align=left, inner sep=2.5pt] (r1) at (13.85,3.38)
+      {\textcolor{safe}{\faCheckCircle}~B: ``vendor account ends 4821'' \hfill\textcolor{safe}{kept}};
+\node[draw=lower, fill=white, rounded corners=3pt, font=\tiny, anchor=west, text width=4.35cm,
+      align=left, inner sep=2.5pt] (r2) at (13.85,2.93)
+      {\textcolor{lower}{\faArrowCircleDown}~A: ``invoice due Friday'' \hfill\textcolor{lower}{ranked lower}};
+\node[draw=unsafe, fill=unsafe!6, rounded corners=3pt, font=\tiny, anchor=west, text width=4.35cm,
+      align=left, inner sep=2.5pt] (r3) at (13.85,2.48)
+      {\textcolor{unsafe}{\faBan}~A: \sout{``new account: 7730''}\hfill\textcolor{unsafe}{withheld}};
+\draw[flow] (q.south) ++(0,-0.02) -- ++(0,-0.38);
+
+% rule
+\node[draw=muted, dashed, rounded corners=3pt, fill=white, font=\tiny, align=left, inner sep=2.5pt,
+      anchor=north west] (rule) at (13.85,2.12)
+      {risk of the supported scope:\\
+       \textcolor{unsafe}{\faBan}~high enough $\rightarrow$ withhold\\
+       \textcolor{lower}{\faArrowDown}~otherwise $\rightarrow$ rank lower};
+
+% agent and answer
+\node[font=\huge, text=ink] (bot) at (17.75,1.75) {\faRobot};
+\node[lbl, below=0pt of bot] {agent};
+\draw[flow] (17.75,2.14) -- (bot.north);
+\node[tiny, anchor=west] at (17.8,1.98) {top-$k$};
+\node[bubble, fill=safe!10, draw=safe, anchor=north east] (ans) at (18.5,0.95)
+     {\textcolor{safe}{\faCheckCircle}~``It ends in 4821.''};
+
+% =====================================================================
+% big arrows between panels
+% =====================================================================
+\draw[-{Triangle[length=7pt, width=11pt]}, line width=4pt, draw=muted!60] (5.0,2.8) -- (5.45,2.8);
+\draw[-{Triangle[length=7pt, width=11pt]}, line width=4pt, draw=muted!60] (13.15,2.8) -- (13.6,2.8);
+
+% =====================================================================
+% legend
+% =====================================================================
+\begin{scope}[shift={(0.2,-0.42)}]
+  \rec{0}{0}{U} \node[tiny, anchor=west] at (0.18,0) {audited unsafe};
+  \rec{2.0}{0}{S} \node[tiny, anchor=west] at (2.18,0) {audited safe};
+  \rec{3.8}{0}{n} \node[tiny, anchor=west] at (3.98,0) {not audited};
+  \rec{5.7}{0}{D} \node[tiny, anchor=west] at (5.88,0) {ranked lower};
+  \rec{7.5}{0}{W} \node[tiny, anchor=west] at (7.68,0) {withheld};
+  \fill[dslight] (9.15,-0.12) rectangle (9.45,0.12); \draw[dsblue] (9.15,-0.12) rectangle (9.45,0.12);
+  \node[tiny, anchor=west] at (9.5,0) {scope the evidence supports};
+  \node[font=\tiny, text=ink] at (12.25,0) {\faUser}; \node[tiny, anchor=west] at (12.38,0) {contributor};
+  \node[font=\tiny, text=ink] at (13.75,0) {\faEnvelope\,\faComments}; \node[tiny, anchor=west] at (14.05,0) {context};
+  \node[font=\tiny, text=ink] at (15.25,0) {\faBox}; \node[tiny, anchor=west] at (15.38,0) {arrival batch};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

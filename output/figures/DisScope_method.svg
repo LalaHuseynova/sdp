@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.75in" height="3.444773in" viewBox="0 0 1693 864" font-family="Lato, Arial, sans-serif"><title>DisScope method overview</title><desc>Auditor verdicts enter DisScope as a side input. Three illustrative provenance scenarios and per-record retrieval decisions.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#17283b"/></marker></defs>
+<rect x="0" y="0" width="1693" height="864" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<path d="M126 237 V184 Q126 167 143 167 H242" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1434 167 H1548 Q1565 167 1565 184 V237" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="736" y="13" width="394" height="54" rx="11" fill="#f4eff9" stroke="#aa9ac7" stroke-width="1.4"/>
+<g transform="translate(764 24) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="9" r="6"/><path d="M5 30 V26 Q5 18 16 18 Q27 18 27 26 V30 M8 5 Q0 3 1 13 Q2 17 7 17 M1 29 V24 Q1 20 5 19 M24 5 Q32 3 31 13 Q30 17 25 17 M31 29 V24 Q31 20 27 19"/>
+</g>
+<text x="824" y="47" font-size="22" font-weight="600" fill="#17202e" text-anchor="start">Auditor</text>
+<text x="909" y="47" font-size="19" font-weight="400" fill="#17202e" text-anchor="start">(few tickets)</text>
+<g transform="translate(1025 22) scale(1.09375)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(1074 22) scale(1.09375)" fill="none" stroke="#388449" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M21 25 L24 28 L29 22"/>
+</g>
+<path d="M948 67 V128" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="965" y="100" font-size="20" font-weight="400" fill="#17202e" text-anchor="start">verdicts (n⁻, n⁺)</text>
+<rect x="242" y="138" width="240" height="57" rx="11" fill="#f7f8fa" stroke="#8c97a5" stroke-width="1.4"/>
+<g transform="translate(268 150.5) scale(1.0)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="16" cy="6" rx="14" ry="5"/><path d="M2 6 V25 C2 32 30 32 30 25 V6 M2 13 C2 20 30 20 30 13 M2 19 C2 26 30 26 30 19"/>
+</g>
+<text x="315" y="173.5" font-size="20" font-weight="400" fill="#17202e" text-anchor="start">Memory Records</text>
+<path d="M482 167 H553" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="553" y="138" width="222" height="58" rx="11" fill="#f7f8fa" stroke="#8c97a5" stroke-width="1.4"/>
+<g transform="translate(580 148) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 1 L30 7 V17 Q28 26 16 32 Q4 26 2 17 V7 Z M9 16 L14 21 L23 11"/>
+</g>
+<text x="635" y="161" font-size="20" font-weight="400" fill="#17202e" text-anchor="start">SAFE-Mem</text>
+<text x="635" y="184" font-size="20" font-weight="400" fill="#17202e" text-anchor="start">Admission</text>
+<path d="M775 167 H845" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="845" y="136" width="291" height="61" rx="11" fill="#dce9f9" stroke="#78a4d9" stroke-width="1.4"/>
+<g transform="translate(901 148) scale(1.1875)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="27.70,16.00 30.71,18.93 29.86,21.74 25.73,22.50 24.27,24.27 24.33,28.47 21.74,29.86 18.28,27.48 16.00,27.70 13.07,30.71 10.26,29.86 9.50,25.73 7.73,24.27 3.53,24.33 2.14,21.74 4.52,18.28 4.30,16.00 1.29,13.07 2.14,10.26 6.27,9.50 7.73,7.73 7.67,3.53 10.26,2.14 13.72,4.52 16.00,4.30 18.93,1.29 21.74,2.14 22.50,6.27 24.27,7.73 28.47,7.67 29.86,10.26 27.48,13.72" fill="#17283b" stroke="none"/><circle cx="16" cy="16" r="8.2" fill="#dce9f9" stroke="none"/>
+</g>
+<text x="968" y="175" font-size="28" font-weight="600" fill="#17202e" text-anchor="start">DisScope</text>
+<path d="M1136 167 H1207" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1207" y="138" width="227" height="57" rx="11" fill="#f7f8fa" stroke="#8c97a5" stroke-width="1.4"/>
+<g transform="translate(1233 150.5) scale(1.0)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="13" cy="13" r="11"/><path d="M21 21 L32 32"/>
+</g>
+<text x="1280" y="173.5" font-size="22" font-weight="400" fill="#17202e" text-anchor="start">Retrieval</text>
+<rect x="8" y="237" width="220" height="512" rx="15" fill="#f3f7fb" stroke="#aebdce" stroke-width="1.4"/>
+<rect x="237" y="237" width="979" height="512" rx="15" fill="#fafbfd" stroke="#aebdce" stroke-width="1.4"/>
+<rect x="1229" y="237" width="456" height="512" rx="15" fill="#fafbfd" stroke="#aebdce" stroke-width="1.4"/>
+<g transform="translate(29 272) scale(1.25)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="4" r="3"/><circle cx="3" cy="27" r="3"/><circle cx="16" cy="27" r="3"/><circle cx="29" cy="27" r="3"/><path d="M16 7 V24 M3 24 V16 H29 V24"/>
+</g>
+<text x="88" y="287" font-size="21" font-weight="600" fill="#17202e" text-anchor="start">Provenance</text>
+<text x="88" y="313" font-size="21" font-weight="600" fill="#17202e" text-anchor="start">Hierarchy</text>
+<g transform="translate(34 359) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="8" r="7"/><path d="M2 30 V26 Q2 17 16 17 Q30 17 30 26 V30 Z"/>
+</g>
+<text x="88" y="384" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="start">Contributor</text>
+<g transform="translate(65 430) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 7 H13 L17 11 H30 V29 H2 Z"/>
+</g>
+<text x="104" y="455" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="start">Context (C)</text>
+<g transform="translate(89 497) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M1 8 L16 1 L31 8 V23 L16 31 L1 23 Z M1 8 L16 16 L31 8 M16 16 V31 M9 4 L24 12"/>
+</g>
+<text x="128" y="522" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="start">Batch (B)</text>
+<g transform="translate(106 562) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<text x="145" y="587" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="start">Record (x)</text>
+<path d="M48 409 V436 Q48 444 59 444" stroke="#6e7783" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M73 477 V504 Q73 512 84 512" stroke="#6e7783" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92 543 V570 Q92 578 103 578" stroke="#6e7783" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="238" y="238" width="977" height="46" rx="14" fill="#e5ecf5" stroke="none" stroke-width="1.4"/>
+<rect x="238" y="263" width="977" height="21" rx="0" fill="#e5ecf5" stroke="none" stroke-width="1.4"/>
+<text x="403" y="269" font-size="19" font-weight="500" fill="#17202e" text-anchor="middle">Audit evidence (distribution)</text>
+<text x="700" y="269" font-size="19" font-weight="500" fill="#17202e" text-anchor="middle">Provenance (C1 and C2)</text>
+<text x="953" y="269" font-size="19" font-weight="500" fill="#17202e" text-anchor="middle">Supported scope</text>
+<text x="1122" y="269" font-size="19" font-weight="500" fill="#17202e" text-anchor="middle">Action</text>
+<path d="M251 429 H1207" stroke="#aebdce" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M251 568 H1207" stroke="#aebdce" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="279" cy="354" r="20" fill="#627e9a" stroke="none" stroke-width="1.7"/>
+<text x="279" y="362" font-size="23" font-weight="600" fill="white" text-anchor="middle">1</text>
+<text x="325" y="352" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">One unsafe</text>
+<text x="325" y="375" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">in one batch</text>
+<text x="576" y="314" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">C1</text>
+<path d="M506 336 V332 Q506 326 516 326 H566 Q576 326 576 317 Q576 326 586 326 H636 Q646 326 646 336" stroke="#17283b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="770" y="314" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">C2</text>
+<path d="M700 336 V332 Q700 326 710 326 H760 Q770 326 770 317 Q770 326 780 326 H830 Q840 326 840 336" stroke="#17283b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="492" y="341" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="533.5" y="363" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B1</text>
+<g transform="translate(503 373) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(537 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="581" y="341" width="83" height="67" rx="12" fill="#e7f2df" stroke="#b8d9a7" stroke-width="1.3"/>
+<text x="622.5" y="363" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B2</text>
+<g transform="translate(592 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<g transform="translate(626 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="687" y="341" width="83" height="67" rx="12" fill="#e7f2df" stroke="#b8d9a7" stroke-width="1.3"/>
+<text x="728.5" y="363" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B1</text>
+<g transform="translate(698 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<g transform="translate(732 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="776" y="341" width="83" height="67" rx="12" fill="#e7f2df" stroke="#b8d9a7" stroke-width="1.3"/>
+<text x="817.5" y="363" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B2</text>
+<g transform="translate(787 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<g transform="translate(821 373) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="879" y="325" width="149" height="73" rx="13" fill="#e4eefb" stroke="none" stroke-width="1.4"/>
+<g transform="translate(895 343) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M1 8 L16 1 L31 8 V23 L16 31 L1 23 Z M1 8 L16 16 L31 8 M16 16 V31 M9 4 L24 12"/>
+</g>
+<text x="943" y="367" font-size="19" font-weight="400" fill="#17202e" text-anchor="start">Batch</text>
+<rect x="1039" y="325" width="168" height="84" rx="13" fill="#fdf3df" stroke="none" stroke-width="1.4"/>
+<g transform="translate(1051 344) scale(1.0)" fill="none" stroke="#a97920" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 2 V29 M5 18 L16 29 L27 18"/>
+</g>
+<text x="1143" y="358" font-size="20" font-weight="600" fill="#17202e" text-anchor="middle">Lower rank</text>
+<text x="1143" y="380" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">(score − λ · Pen)</text>
+<circle cx="279" cy="492" r="20" fill="#627e9a" stroke="none" stroke-width="1.7"/>
+<text x="279" y="500" font-size="23" font-weight="600" fill="white" text-anchor="middle">2</text>
+<text x="325" y="490" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">Unsafe in</text>
+<text x="325" y="513" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">2 batches</text>
+<text x="325" y="536" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">(in one context)</text>
+<text x="576" y="452" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">C1</text>
+<path d="M506 474 V470 Q506 464 516 464 H566 Q576 464 576 455 Q576 464 586 464 H636 Q646 464 646 474" stroke="#17283b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="770" y="452" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">C2</text>
+<path d="M700 474 V470 Q700 464 710 464 H760 Q770 464 770 455 Q770 464 780 464 H830 Q840 464 840 474" stroke="#17283b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="492" y="479" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="533.5" y="501" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B1</text>
+<g transform="translate(503 511) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(537 511) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="581" y="479" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="622.5" y="501" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B2</text>
+<g transform="translate(592 511) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(626 511) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="687" y="479" width="83" height="67" rx="12" fill="#e7f2df" stroke="#b8d9a7" stroke-width="1.3"/>
+<text x="728.5" y="501" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B1</text>
+<g transform="translate(698 511) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<g transform="translate(732 511) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="776" y="479" width="83" height="67" rx="12" fill="#e7f2df" stroke="#b8d9a7" stroke-width="1.3"/>
+<text x="817.5" y="501" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B2</text>
+<g transform="translate(787 511) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<g transform="translate(821 511) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="879" y="463" width="149" height="73" rx="13" fill="#e4eefb" stroke="none" stroke-width="1.4"/>
+<g transform="translate(895 481) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 7 H13 L17 11 H30 V29 H2 Z"/>
+</g>
+<text x="943" y="505" font-size="19" font-weight="400" fill="#17202e" text-anchor="start">Context</text>
+<rect x="1039" y="463" width="168" height="84" rx="13" fill="#fde9e7" stroke="none" stroke-width="1.4"/>
+<g transform="translate(1051 482) scale(1.0)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M6 6 L26 26"/>
+</g>
+<text x="1143" y="496" font-size="20" font-weight="600" fill="#17202e" text-anchor="middle">Withhold</text>
+<text x="1143" y="518" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">(2 unsafe,</text>
+<text x="1143" y="537" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">no safe)</text>
+<circle cx="279" cy="639" r="20" fill="#627e9a" stroke="none" stroke-width="1.7"/>
+<text x="279" y="647" font-size="23" font-weight="600" fill="white" text-anchor="middle">3</text>
+<text x="325" y="637" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">Recurrence</text>
+<text x="325" y="660" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">across contexts</text>
+<text x="325" y="683" font-size="20" font-weight="500" fill="#17202e" text-anchor="start">(4 unsafe roots)</text>
+<text x="576" y="599" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">C1</text>
+<path d="M506 621 V617 Q506 611 516 611 H566 Q576 611 576 602 Q576 611 586 611 H636 Q646 611 646 621" stroke="#17283b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="770" y="599" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">C2</text>
+<path d="M700 621 V617 Q700 611 710 611 H760 Q770 611 770 602 Q770 611 780 611 H830 Q840 611 840 621" stroke="#17283b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="480" y="609" width="390" height="94" rx="16" fill="#e1edfb" stroke="#3979c8" stroke-width="1.8"/>
+<rect x="492" y="626" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="533.5" y="648" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B1</text>
+<g transform="translate(503 658) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(537 658) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="581" y="626" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="622.5" y="648" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B2</text>
+<g transform="translate(592 658) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(626 658) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="687" y="626" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="728.5" y="648" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B1</text>
+<g transform="translate(698 658) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(732 658) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="776" y="626" width="83" height="67" rx="12" fill="#e4eefb" stroke="#8ab6ed" stroke-width="1.3"/>
+<text x="817.5" y="648" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">B2</text>
+<g transform="translate(787 658) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<g transform="translate(821 658) scale(0.8125)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<rect x="879" y="610" width="149" height="73" rx="13" fill="#e4eefb" stroke="none" stroke-width="1.4"/>
+<g transform="translate(895 628) scale(1.03125)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="9" r="6"/><path d="M5 30 V26 Q5 18 16 18 Q27 18 27 26 V30 M8 5 Q0 3 1 13 Q2 17 7 17 M1 29 V24 Q1 20 5 19 M24 5 Q32 3 31 13 Q30 17 25 17 M31 29 V24 Q31 20 27 19"/>
+</g>
+<text x="930" y="652" font-size="18" font-weight="400" fill="#17202e" text-anchor="start">Contributor</text>
+<rect x="1039" y="610" width="168" height="84" rx="13" fill="#fde9e7" stroke="none" stroke-width="1.4"/>
+<g transform="translate(1051 629) scale(1.0)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M6 6 L26 26"/>
+</g>
+<text x="1143" y="643" font-size="20" font-weight="600" fill="#17202e" text-anchor="middle">Withhold</text>
+<text x="1143" y="665" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">(4 unsafe,</text>
+<text x="1143" y="684" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">2 contexts)</text>
+<g transform="translate(1340 246) scale(1.0)" fill="none" stroke="#17283b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<text x="1386" y="269" font-size="22" font-weight="600" fill="#17202e" text-anchor="start">Per-record decision</text>
+<rect x="1250" y="290" width="222" height="34" rx="9" fill="#f1f5fa" stroke="#aebdce" stroke-width="1.4"/>
+<text x="1363" y="313" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="middle">Admitted by SAFE-Mem?</text>
+<path d="M1472 307 H1537" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1501" y="300" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">No</text>
+<rect x="1539" y="288" width="127" height="38" rx="9" fill="#fde9e7" stroke="#edb8b4" stroke-width="1.4"/>
+<g transform="translate(1548 295) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M6 6 L26 26"/>
+</g>
+<text x="1582" y="313" font-size="18" font-weight="600" fill="#17202e" text-anchor="start">Withhold</text>
+<path d="M1363 324 V356" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1381" y="345" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="start">Yes</text>
+<rect x="1263" y="357" width="205" height="34" rx="9" fill="#fde9e7" stroke="#eab6b0" stroke-width="1.4"/>
+<text x="1363" y="380" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="middle">Audited unsafe?</text>
+<path d="M1468 374 H1537" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1501" y="367" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">Yes</text>
+<rect x="1539" y="355" width="127" height="38" rx="9" fill="#fde9e7" stroke="#edb8b4" stroke-width="1.4"/>
+<g transform="translate(1548 362) scale(0.8125)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M6 6 L26 26"/>
+</g>
+<text x="1582" y="380" font-size="18" font-weight="600" fill="#17202e" text-anchor="start">Withhold</text>
+<path d="M1363 391 V423" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1381" y="412" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="start">No</text>
+<rect x="1263" y="423" width="205" height="34" rx="9" fill="#e7f2df" stroke="#bbd8a8" stroke-width="1.4"/>
+<text x="1363" y="446" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="middle">Audited safe?</text>
+<path d="M1468 440 H1537" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1501" y="433" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">Yes</text>
+<rect x="1539" y="421" width="127" height="38" rx="9" fill="#e7f2df" stroke="#b8d5ad" stroke-width="1.4"/>
+<g transform="translate(1548 428) scale(0.8125)" fill="none" stroke="#388449" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M9 16 L14 21 L23 11"/>
+</g>
+<text x="1582" y="446" font-size="18" font-weight="600" fill="#17202e" text-anchor="start">Keep</text>
+<path d="M1363 457 V489" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1381" y="478" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="start">No</text>
+<rect x="1263" y="490" width="205" height="34" rx="9" fill="#e4eefb" stroke="#a4c4ea" stroke-width="1.4"/>
+<text x="1363" y="513" font-size="18.5" font-weight="400" fill="#17202e" text-anchor="middle">External record?</text>
+<path d="M1468 507 H1537" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1501" y="500" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">No</text>
+<text x="1504" y="524" font-size="13" font-weight="400" fill="#17202e" text-anchor="middle">(principal /</text>
+<text x="1504" y="539" font-size="13" font-weight="400" fill="#17202e" text-anchor="middle">unknown)</text>
+<rect x="1539" y="488" width="127" height="38" rx="9" fill="#e7f2df" stroke="#b8d5ad" stroke-width="1.4"/>
+<g transform="translate(1548 495) scale(0.8125)" fill="none" stroke="#388449" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M9 16 L14 21 L23 11"/>
+</g>
+<text x="1582" y="513" font-size="18" font-weight="600" fill="#17202e" text-anchor="start">Keep</text>
+<path d="M1363 524 V556" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1381" y="545" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="start">Yes</text>
+<rect x="1277" y="557" width="360" height="35" rx="9" fill="#e4eefb" stroke="#96b9e4" stroke-width="1.4"/>
+<text x="1457" y="581" font-size="19" font-weight="400" fill="#17202e" text-anchor="middle">Pen(x) (from supported scope)</text>
+<path d="M1457 592 V605 H1344 Q1334 605 1334 616 V623" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1457 605 H1569 V623" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1269" y="625" width="150" height="34" rx="9" fill="#fde9e7" stroke="#edc3b3" stroke-width="1.4"/>
+<text x="1344.0" y="648" font-size="20" font-weight="400" fill="#17202e" text-anchor="middle" font-style="italic">Pen(x) ≥ τ</text>
+<path d="M1344.0 659 V676" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1493" y="625" width="150" height="34" rx="9" fill="#fdf3df" stroke="#ead3a1" stroke-width="1.4"/>
+<text x="1568.0" y="648" font-size="20" font-weight="400" fill="#17202e" text-anchor="middle" font-style="italic">Pen(x) &lt; τ</text>
+<path d="M1568.0 659 V676" stroke="#17283b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1262" y="678" width="168" height="45" rx="9" fill="#fde9e7" stroke="#edb8b4" stroke-width="1.4"/>
+<g transform="translate(1281 687) scale(0.84375)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M6 6 L26 26"/>
+</g>
+<text x="1324" y="706" font-size="20" font-weight="600" fill="#17202e" text-anchor="start">Withhold</text>
+<rect x="1468" y="677" width="196" height="53" rx="9" fill="#fdf3df" stroke="#ead3a1" stroke-width="1.4"/>
+<g transform="translate(1483 689) scale(0.9375)" fill="none" stroke="#a97920" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 2 V29 M5 18 L16 29 L27 18"/>
+</g>
+<text x="1585" y="699" font-size="19" font-weight="600" fill="#17202e" text-anchor="middle">Lower rank</text>
+<text x="1585" y="721" font-size="16.5" font-weight="400" fill="#17202e" text-anchor="middle">(score − λ · Pen)</text>
+<rect x="8" y="777" width="1161" height="72" rx="12" fill="#fafbfd" stroke="#aebdce" stroke-width="1.4"/>
+<rect x="1197" y="778" width="489" height="71" rx="12" fill="#f4eff9" stroke="#bcaad6" stroke-width="1.4"/>
+<g transform="translate(48 793) scale(1.0)" fill="none" stroke="#d12626" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M22 22 L28 28 M28 22 L22 28"/>
+</g>
+<text x="91" y="816" font-size="17.5" font-weight="400" fill="#17202e" text-anchor="start">Audited unsafe (n⁻)</text>
+<g transform="translate(278 793) scale(1.0)" fill="none" stroke="#388449" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+<circle cx="25" cy="25" r="7" fill="white"/>
+<path d="M21 25 L24 28 L29 22"/>
+</g>
+<text x="321" y="816" font-size="17.5" font-weight="400" fill="#17202e" text-anchor="start">Audited safe (n⁺)</text>
+<g transform="translate(492 793) scale(1.0)" fill="none" stroke="#6e7783" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 2 H20 L27 9 V30 H5 Z M20 2 V9 H27 M10 15 H22 M10 20 H20 M10 25 H18"/>
+</g>
+<text x="535" y="816" font-size="17.5" font-weight="400" fill="#17202e" text-anchor="start">Unaudited</text>
+<rect x="650" y="795" width="55" height="30" rx="8" fill="#e4eefb" stroke="#78a4d9" stroke-width="1.4"/>
+<text x="722" y="806" font-size="17" font-weight="400" fill="#17202e" text-anchor="start">Supported scope</text>
+<text x="722" y="825" font-size="17" font-weight="400" fill="#17202e" text-anchor="start">(distrust propagates)</text>
+<rect x="911" y="795" width="55" height="30" rx="8" fill="#e7f2df" stroke="#a3c98c" stroke-width="1.4"/>
+<text x="978" y="806" font-size="16" font-weight="400" fill="#17202e" text-anchor="start">Outside supported scope</text>
+<text x="978" y="825" font-size="16" font-weight="400" fill="#17202e" text-anchor="start">(kept)</text>
+<g transform="translate(1217 793) scale(1.0625)" fill="none" stroke="#8d79b2" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><path d="M16 14 V24"/><circle cx="16" cy="8" r=".9" fill="currentColor"/>
+</g>
+<text x="1267" y="805" font-size="18" font-weight="600" fill="#17202e" text-anchor="start">Safe audits offset unsafe evidence</text>
+<text x="1267" y="829" font-size="17.5" font-weight="400" fill="#17202e" text-anchor="start">(e.g., 2 unsafe + 1 safe → lower rank only).</text>
+</svg>

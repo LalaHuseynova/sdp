@@ -1,0 +1,31 @@
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+\label{sec:failure}
+
+The scope of distrust sets the balance between security and utility. With
+audits covering a localized compromise, \armS{} contained it as fully as
+contributor-wide distrust while keeping benign content. Beyond the audited
+scope the evidence is mixed: parity on MPBench's distributed placement, but
+leakage and a narrowly failed non-inferiority test on LoCoMo. Three
+conditions decide where a deployment falls. \emph{Informative audit
+coverage:} \armS{} follows the evidence, not the attack, so missed, late,
+wrong or evaded audits defeat it, while broader distrust pays in utility
+(\cref{sec:adaptive,sec:tradeoff}). \emph{Reliable provenance:} without it,
+propagation misses poison or suppresses benign content, and Sybil identities
+or laundering defeat all three rules. \emph{Coverage of all retrieval
+paths:} a filter on one memory representation leaves the others open
+(\cref{sec:lineage}), an architectural limit, not one of selective
+propagation.
+
+\paragraph{Limitations and future work.}
+\label{sec:limits}
+Beyond the two pre-planned analyses, protocol v2 reuses the 24 test groups,
+and the SAFE-Mem study and both extensions came after the first results. With 24
+groups the minimum detectable effect is 8--21 points, so failed v2 tests are
+inconclusive; LoCoMo has 8 conversations, one attack template and one answering
+model. Audits are simulated, the judge lacks human validation, and the SAFE-Mem
+study lacks its planned answer-level validity checks. Containment rests on the
+inclusive gate (Proposition~\ref{prop:gate}): $\tau=0.35$ restores 94--97\%
+exposure, on development data only (\cref{app:ablations}). Next steps: real
+auditors or detectors such as MemAudit~\citep{tan2026memaudit}, validated
+judges and fresh data.

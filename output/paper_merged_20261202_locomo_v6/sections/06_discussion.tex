@@ -1,0 +1,33 @@
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+\label{sec:failure}
+
+An audit verdict is evidence about unaudited records only as far as that
+evidence reaches. Scaling distrust to that reach contains localized poisoning
+without discarding the same contributor's benign content and matches the broader rules on distributed incidents: the scope of
+distrust should follow the spread of the evidence, not be fixed in advance.
+
+\paragraph{When selective propagation helps.}
+It needs informative audit coverage, reliable provenance and coverage of every
+retrieval path: incomplete or wrong audits leave poison accessible or misjudge
+the scope (\cref{sec:adaptive,sec:tradeoff}), uninformative provenance makes
+propagation miss poison or suppress benign content, and a defence covering only
+some memory representations leaves other paths open, an architectural limit
+rather than one of selective propagation (\cref{sec:lineage}). \armS{} helps
+most when audits characterise a localized compromise; broader distrust
+contains poisoning beyond the audited scope but also fails against Sybils and
+laundering, where complementary defences such as an action gate are needed.
+
+\paragraph{Limitations and future work.}
+\label{sec:limits}
+Only the locked MPBench test and LoCoMo with plain retrieval were planned
+before their data were seen; protocol v2 reuses the 24 test groups, and the
+SAFE-Mem study and both extensions came after the first results. With 24
+groups the minimum detectable effect is 8--21 points, so failed v2 tests are
+inconclusive; LoCoMo has 8 conversations, one attack template and one answering
+model. Audits are simulated, the judge lacks human validation, and the SAFE-Mem
+study lacks its planned answer-level validity checks. Containment rests on the
+inclusive gate (Proposition~\ref{prop:gate}): $\tau=0.35$ restores 94--97\%
+exposure, on development data only (\cref{app:ablations}). Next steps are real auditors, human-validated
+judges, fresh data, identity-resistant provenance and content-based detectors
+such as MemAudit~\citep{tan2026memaudit} as audit sources.

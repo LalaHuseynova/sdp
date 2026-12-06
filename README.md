@@ -749,6 +749,169 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-06 (Windows machine): Caption for the hand-illustrated method figure (free)
+
+- **Done:** wrote a full and a short caption for `DisScope_method.pdf` in `output/method_figure_caption/fig_method_caption.tex`. Every value was checked against `sections/03_method.tex`: scope thresholds, Beta(1,1) penalty, retrieval order (i)–(iv), λ = ½ and τ = ¼. The row penalties are 1/6 (batch, down-rank), 1/4 (context, withhold) and 1/3 (contributor, withhold). The note "2 unsafe + 1 safe" gives a penalty of 0.1 (down-rank).
+- **Found (figure vs. paper notation):**
+  - The figure writes "Pen(x)" and "score − λ·Pen", but the paper renders the penalty as D(x) and the score as s.
+  - The first decision box omits access control.
+  - The caption uses the paper's notation and mentions access control.
+- **Not changed:** the merged paper and its PDF (v6).
+- **Next:** put the figure and caption into the paper when the owner asks; optionally relabel Pen → D in the figure.
+
+### 2026-12-06 (Windows machine): v11 Results refinements, with PDFs (free)
+
+- **Owner request:** six targeted Results refinements.
+- **Output folder:** `output/results_discussion_v11/` (`05_results.tex`, `05_results_v11.pdf`; Discussion unchanged, `06_discussion_v11.pdf`).
+- **Changes:**
+  - **(1) Utility gap:** stated as bounded by design. Withholding A's benign batch can cost at most its 7 of 25 utility probes (Setup).
+  - **(2) Non-inferiority as margins, not "as safe":**
+    - H1: ASR_J difference 0.0 [0.0, 0.0] within the pre-planned 2-point margin.
+    - H2: non-inferior to Contributor-wide in ASR_J under the 2-point margin.
+    - LoCoMo: "ASR non-inferiority (5-point margin)".
+  - **(3) False flags (5.3):** one false flag activates the batch scope, but its penalty of 1/6 is below τ. B's related records are down-ranked, not withheld (Proposition A.2).
+  - **(4) Post-hoc inspection (5.4):** it "supports, but does not establish causally" the claims-vs-chunks explanation.
+  - **(5) Table 2:**
+    - The worst-case columns no longer rank the published defences, which faced no adaptive attack.
+    - DisScope-Gate is now bold (46.9; 21.9) and Record-only underlined (62.5; 29.2).
+    - Previously MemLineage, A-MemGuard and DisScope-Gate were marked.
+    - The caption says so.
+- **Fit:** checked in the scratch copy. The AI Use Statement is at the top of p. 9; unresolved references: 0.
+- **Unchanged:** the merged paper (v6) and its PDF.
+
+### 2026-12-06 (Windows machine): v10 Results language refinements, with PDFs (free)
+
+- **Owner request:**
+  - shorter opening;
+  - hypothesis outcomes stated as findings;
+  - precise terms instead of "first leaks", "five hard cells" and "gate effect".
+- **Output folder:** `output/results_discussion_v10/` (`05_results.tex`, `05_results_v10.pdf`; Discussion unchanged from v8/v9, `06_discussion_v10.pdf`).
+- **Changes:**
+  - The opening no longer lists metrics or defines No defence, A and B (Section 4 does).
+  - H1 → "at equal attack success, as pre-planned".
+  - H2 → "as safe as Contributor-wide within the pre-planned 2-point margin".
+  - H3 → "non-inferiority to Record-only is not supported".
+  - H6 → "the hypothesized protection of B did not appear (0.0 [−0.1, 0.0]; Appendix Table `tab:v2tests`)".
+  - "first leaks" → "first incurs residual attack success".
+  - "five hard cells" → "five pre-specified Sybil and laundering cells" (the H4 cells in `tab:hypotheses`).
+  - "gate effect" → "consistent with attributing the reduction to the gate".
+- **Fit:** checked in the scratch copy. The body ends on p. 8 with spare lines (the AI Use Statement now starts on p. 8); unresolved references: 0.
+- **Unchanged:** the merged paper (v6) and its PDF.
+
+### 2026-12-06 (Windows machine): v9 finding-driven Results, with PDFs (free)
+
+- **Owner request:** make the Results finding-driven, with fewer mentions of "protocol v1/v2" and of numbered hypotheses.
+- **Output folder:** `output/results_discussion_v9/` (`05_results.tex`, `05_results_v9.pdf`; Discussion copied unchanged from v8, `06_discussion_v9.pdf`).
+- **Study status stated once:** the Results opening names protocol v1, protocol v2 (all other MPBench results) and the post-hoc SAFE-Mem study.
+- **Identifiers kept for traceability:** in the opening and in the captions of Tables 1–2. Removed from the prose of 5.1, 5.2, 5.3 and 5.4.
+- **Hypothesis outcomes in words, checked against Appendix Table `tab:v1tests`:**
+  - H1 → "pre-planned test supported".
+  - H2 → "supporting the pre-planned test that DisScope is as safe as Contributor-wide".
+  - H3 → "beyond the pre-planned 2-point margin (not supported)".
+  - v2 innocent protection → "the locally frozen test … was not supported".
+- **Fit:** checked in the scratch copy. The AI Use Statement is at the top of p. 9; unresolved references: 0.
+- **Unchanged:** the merged paper (v6), its PDF, v7 and v8.
+
+### 2026-12-06 (Windows machine): v8 drafts of Results and Discussion, with PDFs (free)
+
+- **Owner request:** five targeted Results refinements, plus the owner's own proposed Section 6 text with a placeholder to fill.
+- **Output folder:** `output/results_discussion_v8/` (`05_results.tex`, `06_discussion.tex`, `05_results_v8.pdf`, `06_discussion_v8.pdf`).
+- **Results changes:**
+  - LoCoMo is framed as "complementary evidence beyond this controlled workload".
+  - "narrowly failed" → "was not established".
+  - 5.3 names the metrics: $\asrT$ on MPBench (Appendix Table `tab:adaptive`) and ASR on LoCoMo (Appendix Table `tab:ls-imp-asr`). The C/M/S values were checked as 21.4/20.3/21.4 and 33.3 (late audits). Withholding and retrieval are described separately from attack success.
+  - Table 2 has "worst $\asrT$" headers and a caption that says localized vs. worst case.
+- **Discussion:** the owner's text is kept, tightened to fit. The placeholder is filled from Appendix E.5: τ = 0.35 instead of 0.25 returns unaudited-target exposure $X_u$ to 97% (localized) and 94% (distributed).
+- **Fit:** checked in the scratch copy. The AI Use Statement is at the top of p. 9; unresolved references: 0.
+- **Unchanged:** the merged paper (v6), v7 and the merged PDF.
+
+### 2026-12-06 (Windows machine): PDFs of the v7 Results and Discussion drafts (free)
+
+- **Owner request:** PDF versions of the two v7 section drafts.
+- **Output:** `output/results_discussion_v7/05_results_v7.pdf` (3 pages) and `06_discussion_v7.pdf` (1 page).
+- **How they were built:**
+  - Each section was compiled as its own ICML-style document in the scratch paper copy.
+  - Section, table and figure numbers are kept as in the paper (Results starts at 5, Table 1, Figure 4).
+  - Cross-references to the Setup, the Appendices and Proposition A.2 come from the full-paper build through `xr-hyper`.
+  - Unresolved references: 0. The Discussion PDF lists its one reference (MemAudit).
+- **Unchanged:** the merged paper (v6) and its PDF.
+
+### 2026-12-06 (Windows machine): v7 drafts of Results and Discussion only (free)
+
+- **Owner request:** targeted refinements to Section 5 and Section 6 from a review list:
+  - hypothesis wording;
+  - qualified generalisation and interpretations;
+  - observation vs mechanism in 5.2;
+  - qualified 5.3 claim;
+  - architectural takeaway and no causal gate claim in 5.4;
+  - Section 6 opener and mixed distributed evidence;
+  - Section 6 organised by the three conditions;
+  - metric definitions;
+  - 8-page fit.
+
+  Deliver the two sections separately; do not change the merged paper or its PDF.
+- **Done:** `output/results_discussion_v7/05_results.tex` and `06_discussion.tex`, built from v6 by scratchpad `build_v7_sections.py` and `fit_v7a`–`e.py`. Tables 1–2 and Figure 4 are unchanged except for two shorter caption phrases ("post-hoc", "same 24 groups as v1").
+  - **Fit check:** a throwaway copy in the scratchpad (`v7test/`). The body ends on p. 8, "AI Use Statement" is at the top of p. 9, and there are 0 unresolved references.
+  - **Unchanged:** `output/paper_merged_20261202_locomo_v6/` and its PDF.
+- **Verified:** the hypothesis outcomes against Appendix Table `tab:v1tests` (v1 first hypothesis supported, second supported, third not supported). All numbers are carried over from v6, which was checked against the sources.
+- **Next step:** owner review; then drop the two files into the merged paper when ready.
+
+### 2026-12-06 (Windows machine): Paper v6: Results revised, new Section 6 "Discussion and Conclusion" (free)
+
+- **Owner request:** revise Section 5:
+  - replace the boxed evidence tags with prose, keeping the distinction;
+  - preregistration → pre-planned / locally frozen;
+  - keep Tables 1–2 and Figure 4, the unmatched-comparison warning and the reference-rule vs published-defence distinction;
+  - separate the five relay/copy metrics in 5.4;
+  - move 5.5 and 5.6 into a new Section 6 "Discussion and Conclusion";
+  - keep every limitation and the 8-page body.
+- **Done:** new copy `output/paper_merged_20261202_locomo_v6/` (+ `…_v6.pdf`); v5 is unchanged.
+  - **Rewritten:** `sections/05_results.tex`.
+  - **New:** `sections/06_discussion.tex`, which keeps the labels `sec:failure` and `sec:limits` and is input after Results in `main.tex`.
+  - **Wording fixes outside Results:** "pre-registered" → "pre-planned" in the intro and "locally frozen" in Setup.
+- **Checked against sources:** every number in the new text (Appendices E and G, `RESEARCH_OVERVIEW.md` held-out secondary analyses, `reports/LOCOMO_SAFEMEM_RESULTS_20261128.pdf`).
+  - **5.4 metrics, kept separate:**
+    - linked-copy success: 0/24 vs 17/24 for No defence, locked v1;
+    - unlinked-relay success: 13–15/24 vs 20/24;
+    - relay exposure: −58.3 MPBench v2, 100→0 plain retrieval, −1.0 on SAFE-Mem memory (81–82% for every method);
+    - claim filtering: relay claims served 74→6, chunks 78→78;
+    - relay ASR: 34.4 (DisScope) → 28.1 (DisScope-Echo).
+  - **Corrections to the owner's draft:**
+    - the innocent-protection test is a v2 locally frozen test, not a pre-planned v1 hypothesis;
+    - 43.8% is MemLineage's worst case in our runs, not a "reported" value;
+    - "47%" is kept as in the source.
+- **Fit (body ends on p. 8; "AI Use Statement" starts p. 9; 0 unresolved references):**
+  - Algorithm 1 moved to Appendix A, above the full Algorithms;
+  - the v2 claim list and revision history moved from "Protocols and statistics" into Appendix D.4 as a new paragraph;
+  - small trims in Results and Section 6.
+
+  No content was deleted from the paper.
+- **Remaining:**
+  - Appendix captions still use the evidence tags and some appendix text still says "pre-registered" (out of scope this time);
+  - the new method figure, related-work and intro rewrites are not yet applied;
+  - v6 is not committed.
+- **Next step:** owner review of v6; decide whether to apply the same tag and preregistration wording changes in the appendices.
+
+### 2026-12-03 (Windows machine): Paper v5: new names in the whole paper, SAFE-Mem-style result tables (free)
+
+- **Owner request:** apply the new names in the whole paper; result tables "exactly as in SAFE-Mem": ↑/↓ arrows, **bold** best, underlined second best, clear; a rule above our method in the results table.
+- **Done:** new copy `output/paper_merged_20261202_locomo_v5/` (+ `…_v5.pdf`, `…_v5_overleaf.zip`); v4 is unchanged. Scripts in the scratchpad: `build_v5.py`, `fix_v5_wide.py`, `fix_v5_wide2.py`, `fit_v5*.py`, `fix_v5_appc.py`.
+  - **Names:** `macros.tex` now defines Record-only, Context-wide, Contributor-wide, DisScope, DisScope-Echo, DisScope-Gate and DisScope-Gate (batch) (the former S2-BS). Changed with them:
+    - 53 glued forms (`\armS{}L`, `\armS{}2-ID`) became proper macros;
+    - the formula subscripts in Appendix C (`\armS\text{2-ID}`) and the heading "S v2 Candidates" were renamed;
+    - the box labels in the SL/S2-ID appendix figures were renamed;
+    - the Results-only local renaming and the R/C/M/S mapping sentences were removed.
+  - **Tables 1 and 2:** arrows in every header, bold best, underline second best (omitted when also the worst), legend in Table 1's caption ("marks as in Table 1" in Table 2's), and `\midrule` between groups, including above "Proposed method and extensions". The "Base memory" label was dropped (single row).
+  - **Fit:** six appendix tables with method-name columns now `\resizebox` to the text width. To keep the body at 8 pages after the longer names:
+    - spread figure 1.78 → 1.6 in;
+    - shorter Table 2 and Figure 4 captions;
+    - 5.4 heading shortened to "Content Lineage and Action Gating";
+    - small wording trims in 5.2, 5.4, 5.5 and 5.6.
+
+    No result was removed.
+- **Checks:** compile exit 0, 35 pages, 0 undefined references, 0 overfull boxes, **body ends on p. 8**; all 126 table cells unchanged; the PDF text has no old names except inside two pre-rendered development plots (`dev_sweep_exposure_wide.pdf` p. 26, `dev_ablation_forest.pdf` p. 28) and the appendix held-out figure legend ("Static"). These are images and need regenerating. Pages 3, 6, 7, 8 and 15 checked by eye.
+- **Not committed** (owner to say).
+
 ### 2026-12-03 (Windows machine): Pulled main; v4 now uses the teammate's hand-illustrated Figure 1
 
 - **Done:** fetched `origin/main` (no commits beyond `63fe470`, already merged into the branch) and fast-forwarded local `main` to it. Applied the teammate's Figure 1 change to `output/paper_merged_20261202_locomo_v4/`: copied `figures/intro/fig1_playful.pdf` and switched the one `\includegraphics` line in `sections/01_introduction.tex` (caption unchanged, TikZ version still in `figures/intro/`). Recompiled: exit 0, 34 pages, 0 undefined references, 0 overfull boxes, body still ends on p. 8; page 2 checked by eye. v4 PDF and Overleaf zip updated.
