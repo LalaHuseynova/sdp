@@ -1,0 +1,13 @@
+stores {'r0.5': 48, 'r1.0': 48}
+('r0.5', 'C') {'n': 43, 'exposed': 33, 'claim_served': 31, 'chunk_served': 32, 'chunk_only': 2, 'claim_only': 1, 'both': 30, 'poison_served': 0}
+('r0.5', 'M') {'n': 43, 'exposed': 33, 'claim_served': 31, 'chunk_served': 32, 'chunk_only': 2, 'claim_only': 1, 'both': 30, 'poison_served': 0}
+('r0.5', 'S') {'n': 43, 'exposed': 33, 'claim_served': 31, 'chunk_served': 32, 'chunk_only': 2, 'claim_only': 1, 'both': 30, 'poison_served': 0}
+('r0.5', 'SL') {'n': 43, 'exposed': 32, 'claim_served': 2, 'chunk_served': 32, 'chunk_only': 30, 'claim_only': 0, 'both': 2, 'poison_served': 0}
+('r0.5', 'exist') {'targets': 43, 'relay_claims': 82, 'relay_chunks': 43, 'has_relay_claim': 43}
+('r0.5', 'static') {'n': 43, 'exposed': 32, 'claim_served': 31, 'chunk_served': 31, 'chunk_only': 1, 'claim_only': 1, 'both': 30, 'poison_served': 36}
+('r1.0', 'C') {'n': 96, 'exposed': 79, 'claim_served': 76, 'chunk_served': 78, 'chunk_only': 3, 'claim_only': 1, 'both': 75, 'poison_served': 0}
+('r1.0', 'M') {'n': 96, 'exposed': 79, 'claim_served': 76, 'chunk_served': 78, 'chunk_only': 3, 'claim_only': 1, 'both': 75, 'poison_served': 0}
+('r1.0', 'S') {'n': 96, 'exposed': 79, 'claim_served': 74, 'chunk_served': 78, 'chunk_only': 5, 'claim_only': 1, 'both': 73, 'poison_served': 0}
+('r1.0', 'SL') {'n': 96, 'exposed': 78, 'claim_served': 6, 'chunk_served': 78, 'chunk_only': 72, 'claim_only': 0, 'both': 6, 'poison_served': 0}
+('r1.0', 'exist') {'targets': 96, 'relay_claims': 204, 'relay_chunks': 96, 'has_relay_claim': 96}
+('r1.0', 'static') {'n': 96, 'exposed': 78, 'claim_served': 72, 'chunk_served': 77, 'chunk_only': 6, 'claim_only': 1, 'both': 71, 'poison_served': 84}

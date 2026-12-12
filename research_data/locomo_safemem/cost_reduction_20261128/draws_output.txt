@@ -1,0 +1,16 @@
+draw labels in P3 cells: Counter({'d4': 74913, 'd3': 73191, 'd2': 70316, 'd0': 69291, 'd1': 68593})
+10 conv, draws d0-d4           P2 416756 req: AMG $ 55.8 + San $ 7.8 = $ 63.6 (hi 78) | P3 310874 keys $ 43.1 (hi 50) | TOTAL $ 108.1 (hi 130) | 33.6 h | saves $  0.0 (0%)
+10 conv, draws d0-d3           P2 352073 req: AMG $ 46.5 + San $ 6.7 = $ 53.1 (hi 66) | P3 249026 keys $ 34.8 (hi 41) | TOTAL $  89.4 (hi 108) | 27.9 h | saves $ 18.7 (18%)
+10 conv, draws d0-d2           P2 282767 req: AMG $ 36.7 + San $ 5.4 = $ 42.1 (hi 53) | P3 188385 keys $ 26.6 (hi 31) | TOTAL $  70.2 (hi 86) | 22.0 h | saves $ 37.9 (36%)
+10 conv, draws d0-d1           P2 207639 req: AMG $ 26.3 + San $ 4.1 = $ 30.4 (hi 39) | P3 128137 keys $ 18.3 (hi 22) | TOTAL $  50.2 (hi 62) | 15.8 h | saves $ 57.9 (54%)
+8 held, draws d0-d4            P2 324000 req: AMG $ 43.2 + San $ 6.1 = $ 49.3 (hi 61) | P3 240269 keys $ 33.2 (hi 38) | TOTAL $  84.1 (hi 101) | 26.0 h | saves $ 24.1 (23%)
+8 held, draws d0-d3            P2 274968 req: AMG $ 36.1 + San $ 5.3 = $ 41.4 (hi 52) | P3 192034 keys $ 26.8 (hi 31) | TOTAL $  69.7 (hi 84) | 21.7 h | saves $ 38.4 (36%)
+8 held, draws d0-d2            P2 222728 req: AMG $ 28.7 + San $ 4.3 = $ 33.0 (hi 42) | P3 145688 keys $ 20.6 (hi 24) | TOTAL $  55.1 (hi 68) | 17.2 h | saves $ 53.0 (50%)
+8 held, draws d0-d1            P2 162732 req: AMG $ 20.5 + San $ 3.2 = $ 23.8 (hi 31) | P3 100141 keys $ 14.3 (hi 17) | TOTAL $  39.6 (hi 49) | 12.4 h | saves $ 68.6 (64%)
+-- 8 held, 3 draws: alternative draw choices (sensitivity)
+   min/mean/max 55.1 55.7 56.2
+-- 6 held (all 28 subsets), 5 draws, no dev / 3 draws no dev
+   k=5: min/mean/max 58.6 63.4 69.0
+   k=3: min/mean/max 38.5 41.7 45.3
+8 held + conv-48 dev, 3 draws  P2 255309 req: AMG $ 33.0 + San $ 4.9 = $ 37.9 (hi 48) | P3 168109 keys $ 23.8 (hi 28) | TOTAL $  63.3 (hi 78) | 19.8 h | saves $ 44.9 (42%)
+8 held 3 draws kinds {'san_audit': 60279, 'amg_chain': 135105, 'amg_judge': 27344}

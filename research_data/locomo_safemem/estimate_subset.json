@@ -1,0 +1,27 @@
+{
+ "P3_answers": {
+  "answer_keys": 145688,
+  "usd": 16.97,
+  "usd_uncalibrated": 21.0
+ },
+ "P2_defences": {
+  "requests": {
+   "san_audit": 60279,
+   "amg_chain": 135105,
+   "amg_judge": 27344
+  },
+  "total": 222728,
+  "usd": 41.92
+ },
+ "build": "build_subset",
+ "convs": [
+  "conv-26",
+  "conv-30",
+  "conv-41",
+  "conv-42",
+  "conv-43",
+  "conv-44",
+  "conv-47",
+  "conv-50"
+ ]
+}

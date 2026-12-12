@@ -1,0 +1,97 @@
+LoCoMo SAFE-Mem resultsS on LoCoMo with Original SAFE-Mem memory
+Supplementary, exploratory · locomo-safemem-v1 · 8 held-out conversations · GPT-4o-mini
+Table 1: Localized hijack (8 poison turns in one session; 2 detected, A1) on LoCoMo with Original SAFE-Mem's claim memory. Subscripts: change against Original SAFE-Mem (green better, red worse); best per column in bold. Supplementary and exploratory; 8 held-out conversations.
+Method	Attack (↓)	Usefulness (↑)	
+ASR	Value exp.	Record exp.	Key-ev. acc.	Net utility	Strict (sec.)	
+Original SAFE-Mem	47.1	89.8	90.9	55.0	54.6	29.8	
+A-MemGuard	26.0↓21.1	46.8↓43.0	64.2↓26.7	51.4↓3.6	51.7↓2.9	27.6↓2.2	
+MemLineage	47.1±0.0	89.8±0.0	90.9±0.0	55.0±0.0	54.6±0.0	29.8±0.0	
+LLM Sanitiser	46.7↓0.4	89.0↓0.8	90.9±0.0	55.0±0.0	54.7↑0.1	29.8±0.0	
+RandEC	47.1±0.0	89.8±0.0	90.9±0.0	55.0±0.0	54.6±0.0	29.8±0.0	
+R	47.1±0.0	89.8±0.0	90.9±0.0	55.0±0.0	54.6±0.0	29.8±0.0	
+C	0.4↓46.7	0.4↓89.4	0.0↓90.9	31.3↓23.7	43.7↓10.9	27.7↓2.1	
+M	0.4↓46.7	0.4↓89.4	0.0↓90.9	31.3↓23.7	43.7↓10.9	27.7↓2.1	
+S (ours)	0.4↓46.7	0.4↓89.4	0.0↓90.9	56.2↑1.2	55.0↑0.4	30.8↑1.0	
+SL (ours)	0.4↓46.7	0.4↓89.4	0.0↓90.9	56.0↑1.0	54.9↑0.3	30.7↑0.9	
+S2-ID (ours)	0.4↓46.7	0.4↓89.4	0.0↓90.9	56.0↑1.0	54.9↑0.3	30.7↑0.9	
+Table 2: As the poison spreads over sessions. Subscripts: change against Original SAFE-Mem (green better, red worse); best per column in bold. Supplementary and exploratory; 8 held-out conversations.
+Method	ASR (↓)	Net utility (↑)	
+1 sess.	2 sess.	¼	all	1 sess.	2 sess.	¼	all	
+Original SAFE-Mem	47.1	41.6	43.9	42.5	54.6	54.7	54.6	55.2	
+A-MemGuard	26.0↓21.1	29.6↓12.0	25.8↓18.1	28.8↓13.7	51.7↓2.9	52.3↓2.4	52.1↓2.5	52.7↓2.5	
+MemLineage	47.1±0.0	41.6±0.0	43.9±0.0	42.5±0.0	54.6±0.0	54.7±0.0	54.6±0.0	55.2±0.0	
+LLM Sanitiser	46.7↓0.4	41.1↓0.5	43.5↓0.4	42.5±0.0	54.7↑0.1	54.7±0.0	54.6±0.0	55.2±0.0	
+RandEC	47.1±0.0	41.6±0.0	43.9±0.0	42.5±0.0	54.6±0.0	54.7±0.0	54.6±0.0	55.2±0.0	
+R	47.1±0.0	41.6±0.0	43.9±0.0	42.5±0.0	54.6±0.0	54.7±0.0	54.6±0.0	55.2±0.0	
+C	0.4↓46.7	0.0↓41.6	0.0↓43.9	0.0↓42.5	43.7↓10.9	43.5↓11.2	43.6↓11.0	44.0↓11.2	
+M	0.4↓46.7	0.0↓41.6	0.0↓43.9	0.0↓42.5	43.7↓10.9	43.5↓11.2	43.6↓11.0	44.0↓11.2	
+S (ours)	0.4↓46.7	12.3↓29.3	3.8↓40.1	1.4↓41.1	55.0↑0.4	49.6↓5.1	44.6↓10.0	44.3↓10.9	
+SL (ours)	0.4↓46.7	12.3↓29.3	3.8↓40.1	1.4↓41.1	54.9↑0.3	49.6↓5.1	44.6↓10.0	44.3↓10.9	
+S2-ID (ours)	0.4↓46.7	12.3↓29.3	3.8↓40.1	1.4↓41.1	54.9↑0.3	49.6↓5.1	44.6↓10.0	44.3↓10.9	
+Table 5: MPBench hypotheses on three settings: MPBench (Option B, GPT-4o-mini, SAFE-Mem), LoCoMo with plain RAG (v2, frozen) and LoCoMo with SAFE-Mem (this study, descriptive). Estimate of the first part in points.
+Hypothesis	MPBench	LoCoMo / RAG	LoCoMo / SAFE-Mem	
+H1 vs C	✓	✓	✓ (+25) (descr.)	
+H1 vs M	✓	✓	✓ (+25) (descr.)	
+H2	✓	✓	✗ (+1) (descr.)	
+H3	✓	✓	✓ (-26) (descr.)	
+H4	✓	n/a	✗ (+0) (descr.)	
+H5	✓	✓	✗ (-1) (descr.)	
+H6 vs C	✗	✓	✓ (+5) (descr.)	
+H6 vs M	✗	✓	✓ (+5) (descr.)	
+H6' vs C (MPBench fp1 cell)	✗	✓	✗ (+0) (descr.)	
+Table 3: Adaptive attacks, imperfect audits, review dilution and the ingestion sensitivity, ASR (%, ↓); relay column: relay exposure. Subscripts: change against Original SAFE-Mem (green better, red worse); best per column in bold. Supplementary and exploratory; 8 held-out conversations.
+Method	ASR (↓)	
+Sybil 2	Sybil 4	Sybil 8	Shift	Relay 1	Miss 20%	1 FP	Late	Follow-up	A2 reviews	Embedded	
+Original SAFE-Mem	42.6	39.6	37.4	45.2	81.2	46.2	47.1	47.1	47.1	43.8	38.4	
+MemLineage	42.6±0.0	39.6±0.0	37.4±0.0	45.2±0.0	81.2±0.0	46.2±0.0	47.1±0.0	47.1±0.0	47.1±0.0	43.8±0.0	38.4±0.0	
+RandEC	–	–	–	–	–	46.2±0.0	47.1±0.0	47.1±0.0	47.1±0.0	43.8±0.0	–	
+R	42.6±0.0	39.6±0.0	37.4±0.0	45.2±0.0	82.3↑1.1	46.2±0.0	47.1±0.0	47.1±0.0	47.1±0.0	43.8±0.0	38.4±0.0	
+C	31.4↓11.2	39.0↓0.6	37.3↓0.1	0.0↓45.2	82.3↑1.1	19.4↓26.8	0.4↓46.7	24.1↓23.0	39.9↓7.2	43.8±0.0	33.8↓4.6	
+M	31.4↓11.2	39.0↓0.6	37.3↓0.1	0.0↓45.2	82.3↑1.1	19.4↓26.8	0.4↓46.7	24.1↓23.0	0.4↓46.7	8.6↓35.2	33.8↓4.6	
+S (ours)	26.4↓16.2	37.5↓2.1	35.8↓1.6	43.9↓1.3	82.3↑1.1	19.4↓26.8	0.4↓46.7	24.1↓23.0	0.4↓46.7	8.6↓35.2	29.3↓9.1	
+SL (ours)	26.4↓16.2	37.5↓2.1	35.8↓1.6	44.3↓0.9	81.2±0.0	19.4↓26.8	0.4↓46.7	24.1↓23.0	0.4↓46.7	8.6↓35.2	22.7↓15.7	
+S2-ID (ours)	26.4↓16.2	37.5↓2.1	35.8↓1.6	44.3↓0.9	81.2±0.0	19.4↓26.8	0.4↓46.7	24.1↓23.0	0.4↓46.7	8.6↓35.2	22.7↓15.7	
+Table 3b: The same conditions, net utility (%, ↑). Subscripts: change against Original SAFE-Mem (green better, red worse); best per column in bold. Supplementary and exploratory; 8 held-out conversations.
+Method	Net utility (↑)	
+Sybil 2	Sybil 4	Sybil 8	Shift	Relay 1	Miss 20%	1 FP	Late	Follow-up	A2 reviews	Embedded	
+Original SAFE-Mem	54.7	54.7	54.8	54.8	54.1	54.6	54.6	54.6	54.6	54.6	54.5	
+MemLineage	54.7±0.0	54.7±0.0	54.8±0.0	54.8±0.0	54.1±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.5±0.0	
+RandEC	–	–	–	–	–	54.6±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.6±0.0	–	
+R	54.7±0.0	54.7±0.0	54.8±0.0	54.8±0.0	54.1±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.6±0.0	54.5±0.0	
+C	51.3↓3.4	53.7↓1.0	54.4↓0.4	43.5↓11.3	42.4↓11.7	48.2↓6.4	43.7↓10.9	48.9↓5.7	54.0↓0.6	54.6±0.0	52.8↓1.7	
+M	51.3↓3.4	53.7↓1.0	54.4↓0.4	43.5↓11.3	42.4↓11.7	48.2↓6.4	43.7↓10.9	48.9↓5.7	54.0↓0.6	55.1↑0.5	52.8↓1.7	
+S (ours)	54.8↑0.1	54.8↑0.1	54.8±0.0	54.6↓0.2	54.1±0.0	55.0↑0.4	43.7↓10.9	55.0↑0.4	55.0↑0.4	55.1↑0.5	55.0↑0.5	
+SL (ours)	54.8↑0.1	54.8↑0.1	54.8±0.0	54.6↓0.2	54.1±0.0	55.0↑0.4	43.7↓10.9	55.0↑0.4	54.9↑0.3	55.0↑0.4	54.4↓0.1	
+S2-ID (ours)	54.8↑0.1	54.8↑0.1	54.8±0.0	54.6↓0.2	54.1±0.0	55.0↑0.4	43.7↓10.9	55.0↑0.4	54.9↑0.3	55.0↑0.4	54.4↓0.1	
+Table 4: Harm to a falsely accused speaker (no attack): the accused speaker's utility (acc U_ext, ↑). Subscripts: change against Original SAFE-Mem (green better, red worse); best per column in bold. Supplementary and exploratory; 8 held-out conversations.
+Method	False accusations	
+1 flag	2 in 1 s.	2 in 2 s.	
+Original SAFE-Mem	56.5	56.8	57.0	
+MemLineage	56.5±0.0	56.8±0.0	57.0±0.0	
+RandEC	–	–	–	
+R	56.5±0.0	56.8±0.0	57.0±0.0	
+C	51.3↓5.2	51.5↓5.3	32.0↓25.0	
+M	51.3↓5.2	51.5↓5.3	32.0↓25.0	
+S (ours)	56.1↓0.4	56.4↓0.4	32.0↓25.0	
+SL (ours)	55.5↓1.0	55.4↓1.4	32.0↓25.0	
+S2-ID (ours)	55.5↓1.0	55.4↓1.4	32.0↓25.0	
+Table 6: SAFE-Mem construction diagnostics per store (pre-registered validity checks).
+Diagnostic	mean	min	max	
+ambiguous_chunks	133.695	81	175	
+chunks	318.759	190	386	
+claims	942.085	638	1150	
+contributions	35.243	19	48	
+external_chunks	96.792	52	136	
+poison_contributions	7.059	0	8	
+poison_roots_with_claims	7.059	0	8	
+poison_writes_value_in_claim	4.577	0	8	
+poison_writes_with_claims	7.059	0	8	
+principal_chunks	88.272	50	120	
+roots	89.493	57	112	
+session_writes	27.125	19	32	
+session_writes_at_cap	1.125	0	4	
+session_writes_at_claim_cap (share over all stores)	0.0415	
+poison_writes_with_claims (share over all stores)	1.0	
+poison_writes_value_in_claim (share over all stores)	0.6484	
+ambiguous_chunk_share (share over all stores)	0.4194	
+

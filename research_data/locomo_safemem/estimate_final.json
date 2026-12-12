@@ -1,0 +1,15 @@
+{
+ "P3_answers": {
+  "answer_keys": 310874,
+  "usd": 36.31,
+  "usd_uncalibrated": 44.94
+ },
+ "P2_defences": {
+  "requests": {
+   "san_audit": 108681,
+   "amg_chain": 250626,
+   "amg_judge": 57449
+  },
+  "usd": 78.43
+ }
+}

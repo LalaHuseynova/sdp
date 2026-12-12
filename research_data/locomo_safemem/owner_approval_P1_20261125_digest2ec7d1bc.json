@@ -1,0 +1,15 @@
+{
+ "study": "LoCoMo + SAFE-Mem (supplementary, exploratory), reports/PROTOCOL_LOCOMO_SAFEMEM.md",
+ "scope": "Option A (full frozen scope). LIMITED authorization: P1a construct and P1c conflicts only.",
+ "digest": "2ec7d1bcfb397d051f7938c86031695960dc04676a7e8142bc1bf9245645c62a",
+ "caps_usd": {
+  "construct": "12",
+  "conflicts": "3"
+ },
+ "total_cap_usd": "15",
+ "not_authorized": ["defences (P2)", "answers (P3)"],
+ "approved_by": "project owner (Windows machine session)",
+ "approved_utc_date": "2026-11-25",
+ "approval_text": "I authorize only P1a and P1c, with strict spending caps of $12 and $3 respectively, for a combined maximum of $15. Do not execute P2 (published defenses) or P3 (answers and judging). These require separate approval.",
+ "_note": "P2/P3 have no cap entry, so paid.gate() refuses them. A later approval must add their caps (after estimate-final) to this file or a superseding one naming the same digest."
+}
