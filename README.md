@@ -749,6 +749,14 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-12 (Windows machine): Pushed the paper files the teammate needs (free)
+
+- **Done:** force-added two sets of small files that `.gitignore` had excluded (its `results/` and `reports/` patterns):
+  - the Results figures (`fig_adaptive.pdf`, `fig_localized.pdf`, `fig_spread.pdf`, `make_results_figs.py`) for paper v3-v6;
+  - the LoCoMo + SAFE-Mem study report `reports/LOCOMO_SAFEMEM_RESULTS_20261128.md/.pdf`.
+- **Check:** every `\includegraphics` and `\input` in paper v6 now resolves on `main`. The new files were scanned for API keys and none were found.
+- **Not pushed:** large raw run data (LoCoMo caches, `run/`, `final/`, backups; about 2 GB), `.env` and `CLAUDE_MEMORY_TRANSFER.md`. `.gitignore` is unchanged.
+
 ### 2026-12-12 (Windows machine): locomo-backup merged into main (free)
 
 - **Done:** merged `origin/locomo-backup` (7 commits, 445 files) into `main`. `main` now has the LoCoMo v1, v1.1 and v1.2 code and protocols, the LoCoMo v2 frozen protocol with its paid run and analyses, the sanitiser and A-MemGuard supplementary run, and the LoCoMo + SAFE-Mem study (code, Amendment 1, analysis, results).
