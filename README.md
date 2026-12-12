@@ -749,6 +749,35 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-12 (Windows machine): LoCoMo plain retrieval, A-MemGuard and LLM sanitiser on d0–d2 (post-hoc re-analysis); Results v12 (free)
+
+- **Asked:** fill the "--" cells of Table 2 by recomputing A-MemGuard and the LLM sanitiser on the matched draws d0–d2 from saved outputs. Verify the reported baselines, give intervals, keep the five-draw results, label it post-hoc, and update all affected text, whichever way the results go.
+- **Done (no API call):** `research_data/locomo_v2/supp_published/matched_d012_posthoc/` in the `sdp-locomo-audit` worktree contains `reanalyse.py`, `analysis_d012_posthoc.json`, `make_appendix_tex.py` and `appendix_g_posthoc_updates.tex`. The script calls the frozen supplementary analysis unchanged, with a read-only draw filter. Report: [LOCOMO_PLAIN_PUBLISHED_POSTHOC_D012_20261212.md](reports/LOCOMO_PLAIN_PUBLISHED_POSTHOC_D012_20261212.md).
+- **Checks:**
+  - five-draw table reproduced exactly (165 of 165);
+  - 99 of 99 already-reported d0–d2 values matched (No defence 48.5 / 46.6, S 0.4 / 46.9);
+  - frozen supplementary manifest still verifies, and no tracked file changed.
+- **Results (1 session):**
+  - sanitiser 46.7 [37.1, 56.2] ASR, 46.6 U;
+  - A-MemGuard 33.7 [24.4, 43.1] ASR, 44.5 U;
+  - S − A-MemGuard: ASR −33.4 [−43.5, −24.3] (8/8), U +2.4 [−0.9, +6.2].
+  - **Against us:** with poison in 2 or more sessions, S keeps 5.2–15.7 points less utility than both defences (0–1/8 conversations favour S), while still having much lower ASR. No hypothesis is affected.
+- **Results v12** (`output/results_discussion_v12/`):
+  - Table 2 cells filled; A-MemGuard's 33.7 underlined as second-best ASR;
+  - caption labels these cells post-hoc;
+  - one sentence in "Published defences" gives both directions;
+  - two small wording trims (5.3, Published defences) to keep 8 pages.
+
+  Fit: the body ends on p. 8, the AI Use Statement is at the top of p. 9, and there are 0 unresolved references. Standalone PDFs were built.
+- **Appendix:** ready-to-paste updates, test-compiled in a scratch copy. The merged paper (v6) is not changed.
+  - rows for `tab:locomo` and `tab:ls-settings`, plus the new `tab:ls-plain-posthoc`;
+  - after a dash audit of all tables: the `tab:ls-settings` caption sentence that said these values "are not shown here (--)" is replaced;
+  - a RandEC note ("run on the localized stores only", as the protocol requires) is added to the `tab:ls-adapt-u` and `tab:ls-relay` captions.
+
+  Remaining dashes are explained in place: RandEC in the three adaptive and relay tables, and H6′ on Haiku (MPBench-only check).
+- **Setup:** Tectonic had been cleared from the scratchpad; re-downloaded 0.15.0 from its GitHub release.
+- **Git:** pushed to the new branch `results-v12-locomo-posthoc-20261212`, based on `main` (`b884c7f`), at the owner's request; `main` is unchanged. The re-analysis folder is copied there from the `sdp-locomo-audit` worktree.
+
 ### 2026-12-12 (Windows machine): Pushed the paper files the teammate needs (free)
 
 - **Done:** force-added two sets of small files that `.gitignore` had excluded (its `results/` and `reports/` patterns):
