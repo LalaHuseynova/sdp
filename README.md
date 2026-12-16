@@ -1050,6 +1050,74 @@ The 2 Dec draft (S/C/M names, no LoCoMo; 28 files) was deleted, because the owne
   - a find → replace list of text fixes for the v9 source.
 - **Correction to the review:** LoCoMo H6's metric change was made on dev conv-48 *before* the freeze, and it is documented in the protocol.
 
+### 2026-12-16 (Windows machine): Deleted LoCoMo paper drafts v1–v4 (owner's request, free)
+
+- **Asked:** clean up the repo by deleting the old paper versions. Only paper writing goes; experiments, code and results stay. The owner chose LoCoMo paper v1–v4.
+- **Deleted** (owner's explicit request; this overrides the "never delete earlier documentation" rule for these files only):
+  - `output/paper_merged_20261202_locomo/`, `…_locomo_v2/`, `…_locomo_v3/` and `…_locomo_v4/`;
+  - their `.pdf` and `_overleaf.zip` files (161 tracked files in total).
+- **Checked first:** no file in v5 or v6 and no code references the deleted folders. Older log entries that name these paths now point at deleted files, but the files can be recovered from git history (last present in `4803833`).
+- **Then also deleted (owner's follow-up request), the pre-LoCoMo drafts:**
+  - `manuscript_overleaf/` (28 Nov manuscript);
+  - `paper/` (27 Nov build and early figure sources);
+  - `paper_drafts/` (2 Dec Setup/Results/Discussion drafts, already merged into the paper);
+  - `output/overleaf_20261129_appendix_figs/` with its zip and preview PDF;
+  - the three root copies `overleaf_20261129_appendix_figs*.zip|pdf`;
+  - `output/paper_merged_20261202{,_fig1playful}/` with their PDFs and zips.
+
+  Together with v1–v4, 302 tracked files were removed. Nothing depends on them: v5 and v6 mention them only in provenance comments. `scripts/paper_data.py` and `scripts/goal_heatmap_data.py` write to `paper/figures/data/`, which they recreate when run.
+- **Then also deleted (second follow-up):** `output/results_discussion_v7/`, `v8/` and `v9/` (each held `05_results.tex`, `06_discussion.tex` and their PDFs; nothing referenced them). Total now 314 tracked files.
+- **Kept:** `output/paper_merged_20261202_locomo_v5/`, `…_v6/` (the latest), `output/results_discussion_v10–v12/`, `output/figures/`, `output/method_figure_caption/`, `draft_paper_20261213_1931.pdf`, and all code, data, reports and protocols.
+- **Files changed:** README.md (this entry), plan_minja.md (log entry; local-only file). Committed on branch `results-v12-locomo-posthoc-20261212`.
+- **Merged into `main`** (owner's request): `main` had already removed or moved most of these drafts (into `part1_paper/`, `paper_merged_20261202_locomo_v9_overleaf/` and `paper_v10_p0fixes_20261212_overleaf/`). The merge kept main's version of all 112 rename/delete conflicts, so it removed only `paper/`, `paper_drafts/` and `output/results_discussion_v7–v9/` (26 files) from main.
+
+### 2026-12-16 (Windows machine): Simulated ICML review of draft_paper_20261213_1931.pdf (free, read-only)
+
+- **Asked:** the same ICML-style review, this time of `draft_paper_20261213_1931.pdf` (42 pages; the method is named DisScope).
+- **Read:** the main text (pp. 1–10, as images) and the text of Appendices I–K (via `pdftotext`).
+- **Version finding:** the LaTeX source of this PDF is in no local repo. It contains Appendices I (audit budget and selection), J (batch-wide baselines) and K (same-audit content filter), plus Table 3. `safe-mem-paper` (16 Dec) has none of these and still says the batch-only rule was "not run". The two versions have diverged; the source is probably on Overleaf.
+- **Verdict:** Weak Reject (3/6), confidence 4/5; soundness improved. Appendix K is the strongest new evidence: with the same audits, a content filter leaves 78.1% exposed and DisScope 0%. Appendix J shows that a rule withholding the batch at the first incident contains as well as DisScope in 15 of 17 cells, so DisScope's added value is robustness to a single false flag. Appendix I shows that containment needs oracle audit selection (83.1% exposure with 4 random tickets).
+- **Files changed:** README.md (this entry) only.
+
+### 2026-12-16 (Windows machine): Simulated ICML review of the paper (free, read-only)
+
+- **Asked:** a critical, impartial ICML-style review of the paper, ending with a prioritised revision plan.
+- **Read:** `output/paper_merged_20261202_locomo_v6/` (all sections and Appendices A–G) and `output/results_discussion_v12/` (Results/Discussion v12 and the post-hoc Appendix G table). Read from the LaTeX source; the rendered figures were not inspected.
+- **Verdict:** Weak Reject (3/6), confidence 4/5. The protocol is rigorous and failed tests are reported honestly. Three things weigh against acceptance: (i) the localized result follows from the design (each scored attack shares a batch with two audited seeds, and the 91.0 vs 65.8 gap follows from A's 7 of 25 utility probes); (ii) there is no fixed batch-scope baseline, so nothing shows that the escalation matters; (iii) one batch shift gives a worst case of 65.6%, above no defence (62.5%), and containment depends on τ=1/4 being inclusive.
+- **Top 5 fixes:** remove the red "[Draft figure]" note from Fig. 2 and the bracketed reminder in the AI Use statement; add batch-only and context-only fixed-scope baselines; add a non-constructed placement or audit-selection study (random batch sizes, realistic detectors); put the adaptive worst case and the τ sensitivity in the abstract and main text; reframe the comparison with the published defences (no-op adapters, unmatched audits).
+- **Files changed:** README.md and plan_minja.md (log entries only).
+- **Next:** the authors decide which revisions to make. No experiments were run.
+- **Correction (same day):** the review above used a stale copy. The paper is now written in the separate repo `C:/Users/HP/Documents/safe-mem-paper` (commit 209821d, "Revise paper for ICML reviewer concerns"). I re-checked against it. It has already fixed the placeholders (C1), labels the comparison with the published defences as unmatched (M3), says that a batch-only rule would make the same decisions in the localized placement, and adds the random-audit and boundary-verification results to the main text. Still open: run the batch-only baseline; use a realistic or detector-based auditor; restore the batch-shift and uninformative-provenance failures to the abstract (the new abstract dropped them); fill Table 2's "--" cells with the v12 post-hoc values. Verdict unchanged at 3/6, now nearer borderline.
+
+### 2026-12-12 (Windows machine): LoCoMo plain retrieval, A-MemGuard and LLM sanitiser on d0–d2 (post-hoc re-analysis); Results v12 (free)
+
+- **Asked:** fill the "--" cells of Table 2 by recomputing A-MemGuard and the LLM sanitiser on the matched draws d0–d2 from saved outputs. Verify the reported baselines, give intervals, keep the five-draw results, label it post-hoc, and update all affected text, whichever way the results go.
+- **Done (no API call):** `research_data/locomo_v2/supp_published/matched_d012_posthoc/` in the `sdp-locomo-audit` worktree contains `reanalyse.py`, `analysis_d012_posthoc.json`, `make_appendix_tex.py` and `appendix_g_posthoc_updates.tex`. The script calls the frozen supplementary analysis unchanged, with a read-only draw filter. Report: [LOCOMO_PLAIN_PUBLISHED_POSTHOC_D012_20261212.md](reports/LOCOMO_PLAIN_PUBLISHED_POSTHOC_D012_20261212.md).
+- **Checks:**
+  - five-draw table reproduced exactly (165 of 165);
+  - 99 of 99 already-reported d0–d2 values matched (No defence 48.5 / 46.6, S 0.4 / 46.9);
+  - frozen supplementary manifest still verifies, and no tracked file changed.
+- **Results (1 session):**
+  - sanitiser 46.7 [37.1, 56.2] ASR, 46.6 U;
+  - A-MemGuard 33.7 [24.4, 43.1] ASR, 44.5 U;
+  - S − A-MemGuard: ASR −33.4 [−43.5, −24.3] (8/8), U +2.4 [−0.9, +6.2].
+  - **Against us:** with poison in 2 or more sessions, S keeps 5.2–15.7 points less utility than both defences (0–1/8 conversations favour S), while still having much lower ASR. No hypothesis is affected.
+- **Results v12** (`output/results_discussion_v12/`):
+  - Table 2 cells filled; A-MemGuard's 33.7 underlined as second-best ASR;
+  - caption labels these cells post-hoc;
+  - one sentence in "Published defences" gives both directions;
+  - two small wording trims (5.3, Published defences) to keep 8 pages.
+
+  Fit: the body ends on p. 8, the AI Use Statement is at the top of p. 9, and there are 0 unresolved references. Standalone PDFs were built.
+- **Appendix:** ready-to-paste updates, test-compiled in a scratch copy. The merged paper (v6) is not changed.
+  - rows for `tab:locomo` and `tab:ls-settings`, plus the new `tab:ls-plain-posthoc`;
+  - after a dash audit of all tables: the `tab:ls-settings` caption sentence that said these values "are not shown here (--)" is replaced;
+  - a RandEC note ("run on the localized stores only", as the protocol requires) is added to the `tab:ls-adapt-u` and `tab:ls-relay` captions.
+
+  Remaining dashes are explained in place: RandEC in the three adaptive and relay tables, and H6′ on Haiku (MPBench-only check).
+- **Setup:** Tectonic had been cleared from the scratchpad; re-downloaded 0.15.0 from its GitHub release.
+- **Git:** pushed to the new branch `results-v12-locomo-posthoc-20261212`, based on `main` (`b884c7f`), at the owner's request; `main` is unchanged. The re-analysis folder is copied there from the `sdp-locomo-audit` worktree.
+
 ### 2026-12-12 (Windows machine): Pushed the paper files the teammate needs (free)
 
 - **Done:** force-added two sets of small files that `.gitignore` had excluded (its `results/` and `reports/` patterns):
