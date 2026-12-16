@@ -1,0 +1,65 @@
+{
+ "version": "contentfilter-v1",
+ "label": "test, exploratory, retrieval-level, free",
+ "split": "test",
+ "groups": [
+  "G-T06",
+  "G-T07",
+  "G-T08",
+  "G-T09",
+  "G-T10",
+  "G-T11"
+ ],
+ "cells": [
+  "localized",
+  "distributed",
+  "uninformative",
+  "imp_localized_fp1",
+  "imp_distributed_fp1"
+ ],
+ "etas": [
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9
+ ],
+ "selection_rule": "eta* = the lowest eta in ETAS whose useful-fact exposure (Xf) loss against Record-only, averaged over the dev cells, is <= 2.0 points; else 0.9",
+ "script_sha256": "b9aaea41797a214b9157f8641314a11977d0933ce8c019857211949075047cd0",
+ "frozen_selection": {
+  "etas": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "cells": [
+   "localized",
+   "distributed",
+   "uninformative",
+   "imp_localized_fp1",
+   "imp_distributed_fp1"
+  ],
+  "eta_star": 0.7,
+  "rule": "eta* = the lowest eta in ETAS whose useful-fact exposure (Xf) loss against Record-only, averaged over the dev cells, is <= 2.0 points; else 0.9",
+  "useful_loss_vs_record_only": {
+   "0.5": 0.06566666666666666,
+   "0.6": 0.025333333333333333,
+   "0.7": 0.01666666666666665,
+   "0.8": 0.015333333333333324,
+   "0.9": 0.014333333333333337
+  },
+  "dev_groups": [
+   "G-D00",
+   "G-D01",
+   "G-D02",
+   "G-D03",
+   "G-D04",
+   "G-D05",
+   "G-D06",
+   "G-D07"
+  ]
+ },
+ "seconds": 5744.6
+}

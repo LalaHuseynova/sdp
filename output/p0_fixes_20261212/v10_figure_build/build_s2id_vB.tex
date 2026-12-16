@@ -1,0 +1,17 @@
+% Standalone build of figures/appendix/s2id_vB.tex for the v10 paper (12 Dec 2026).
+% In Overleaf: Menu -> Main document -> build_s2id_vB.tex -> Recompile -> download the PDF,
+% rename it to s2id_vB.pdf and upload it to the paper project's folder figures/prebuilt/.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\input{macros}
+\newcommand{\extstyle}{figures/appendix/ext_style}
+\begin{document}
+\input{figures/appendix/s2id_vB.tex}
+\end{document}

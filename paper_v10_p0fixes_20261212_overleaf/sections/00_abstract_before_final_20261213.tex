@@ -1,0 +1,8 @@
+% Abstract reframed 13 Dec 2026 (claim = containment of broader rules at lower
+% collateral cost; App. I and J limits stated). Earlier: abstract, 2 Dec 2026: the 28 Nov manuscript abstract reworded to match the
+% framing of Sections 1 and 3 (authors' version of 29 Nov). Numbers unchanged
+% and taken from Section 5 (held-out test: 91.0 vs 65.8 strict utility;
+% published defences: Section 5.2).
+\begin{abstract}
+LLM agents store memories written by others, but an auditor can check only a few records. Once an audit identifies a poisoned record, how far should distrust spread to related unaudited records? Too little leaves the attacker's other records retrievable; too much discards the same source's useful content. We propose Selective Evidence Propagation (\armS), which widens exclusion as positive audit findings accumulate: a single finding down-ranks its delivery batch, while findings recurring across batches or channels trigger channel- or contributor-wide exclusion. A controlled evaluation varies how audited incidents relate to unaudited poison. On 24 held-out MPBench groups where every attack shares a batch with an audit-confirmed poisoned record, \armS{} blocks all scored attacks, as channel- and contributor-wide exclusion do, while achieving 91.0\% strict answer utility versus their 65.8\%. On eight LoCoMo conversations, it retains 11--16 more points of net utility at the same attack success rate. Batch-only rules either fail to contain unaudited poison distributed across batches or, when excluding at the first incident, retain 69\% of an innocent contributor's retrievable facts after one incorrect audit verdict, compared with 92\% for \armS{}. Protection depends on audits finding poison and on reliable provenance.
+\end{abstract}

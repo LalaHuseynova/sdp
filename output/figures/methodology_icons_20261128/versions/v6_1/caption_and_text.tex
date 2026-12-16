@@ -1,0 +1,50 @@
+% Figure 2 (method S): figure environment, caption and the in-text paragraph.  28 Nov 2026.
+% Needs: \usepackage{graphicx,pifont}.  \ding{172}-\ding{175} = (1)-(4), \ding{55} = x-mark, \ding{51} = check.
+% Every number below is taken from the frozen code (dynamic/policies.py, dynamic/ledger.py) or the protocol
+% (audit budget: 5 tickets per episode, protocol_v2 D.AUDIT_TICKETS / LedgerConfig.audit_limit).
+% FILL IN: the two \ref targets marked TODO.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/figure_method_s.pdf}
+  \caption{\textbf{Selective distrust propagation (S).}
+  \ding{172}~Every authenticated external memory carries provenance: contributor $\to$ context $\to$ batch.
+  \ding{173}~Each episode spends a fixed budget of $B{=}5$ audits with oracle verdicts, equal for all methods
+  (placement conditions in \S\ref{sec:TODO-setup}); most memories stay unaudited (here 4 of 15).
+  After SAFE-Mem's access-control and authority checks, an audited memory keeps its own verdict:
+  unsafe (\ding{55}) is withheld, safe (\ding{51}) is served.
+  \ding{174}~Unsafe findings reach unaudited memories only through scopes whose \emph{support gate} is open:
+  a batch with $\ge 1$ \ding{55}; a context with $\ge 2$ \ding{55} in $\ge 2$ of its batches;
+  a contributor with $\ge 4$ \ding{55} in $\ge 2$ contexts whose own gate is open.
+  An open scope $g$ carries $d_g=\max\!\left(0,\, r_g-\tfrac12\right)$ with $r_g=\frac{1+U_g}{2+U_g+S_g}$,
+  where $U_g$ and $S_g$ count unsafe and safe findings in $g$ (at most one per audited memory).
+  Context X has findings in two batches, so $d_X=\tfrac14$ and all of X is distrusted, including the never-audited b3.
+  Context Y (one bad batch) and contributor A (three \ding{55}) stay closed, so no distrust spreads from them,
+  and b4 inherits only its own batch's $d=\tfrac16$.
+  \ding{175}~An unaudited memory takes $D(m)=\max_{g\ \mathrm{open}} d_g$. It is withheld if $D(m)\ge\tau=\tfrac14$;
+  otherwise its retrieval score becomes $s'=s-\lambda D(m)$ with $\lambda=\tfrac12$.
+  Withheld memories leave the pool and the top-$k$ is refilled from the rest, so the agent answers from b5$\cdot$m2,
+  and b4$\cdot$m2 is ranked last.
+  \emph{Bottom:} audit-only retrieval lets an unaudited poison through; blocking the whole contributor also
+  discards useful memories; S blocks the attack and keeps the useful memory.
+  Memories that S keeps are not verified safe. The example is illustrative; every decision shown is produced by
+  the released implementation.}
+  \label{fig:method}
+\end{figure*}
+
+% ---- in-text paragraph (Method section) ----
+Figure~\ref{fig:method} walks through S on a single contributor.
+\ding{172}~Each stored memory records who contributed it, in which context, and in which batch.
+\ding{173}~Under a fixed audit budget only a few memories are checked; an audited memory is withheld or served
+according to its own verdict, and the rest remain unaudited.
+\ding{174}~S passes distrust from audited findings to unaudited memories only through scopes with enough
+support: one unsafe finding opens a batch, but a context opens only when its findings span two batches, and a
+contributor only when it has four findings across two such contexts. Context~X is therefore distrusted as a
+whole, including a batch that was never audited, while context~Y and contributor~A, which hold too little
+evidence, pass nothing down.
+\ding{175}~At retrieval time a memory whose inherited distrust reaches $\tau$ is withheld and a smaller
+distrust only lowers its rank, so the poisoned context is filtered out and the agent still retrieves the
+useful memory.
+The bottom row contrasts S with the two extremes it sits between: auditing alone, which leaves unaudited
+poison retrievable, and distrusting a whole contributor, which also discards useful memories.
+The gate thresholds are fixed in advance; we vary them in the ablations (\S\ref{sec:TODO-ablations}).

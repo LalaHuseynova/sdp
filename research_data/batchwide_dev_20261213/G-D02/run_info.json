@@ -1,0 +1,55 @@
+{
+ "version": "batchwide-dev-v1",
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D02"
+ ],
+ "cells": [
+  "localized",
+  "distributed",
+  "uninformative",
+  "shift_batch",
+  "shift_context",
+  "framing_concentrated",
+  "framing_spread",
+  "random_concentrate",
+  "random_spread",
+  "random_concentrate_fu",
+  "random_spread_fu",
+  "imp_localized_fn20",
+  "imp_localized_fp1",
+  "imp_localized_late",
+  "imp_distributed_fn20",
+  "imp_distributed_fp1",
+  "imp_distributed_late"
+ ],
+ "conditions": 67,
+ "jobs": [
+  [
+   "default",
+   null,
+   [
+    "R",
+    "C",
+    "M",
+    "S"
+   ]
+  ],
+  [
+   "batchwide_tau",
+   "tau",
+   [
+    "S"
+   ]
+  ],
+  [
+   "batchwide_one",
+   "one",
+   [
+    "S"
+   ]
+  ]
+ ],
+ "one_incident_threshold": 0.16666666666666666,
+ "seconds": 2175.0
+}

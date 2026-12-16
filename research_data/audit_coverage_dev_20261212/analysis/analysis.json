@@ -1,0 +1,6283 @@
+{
+ "label": "development (8 dev groups), exploratory, retrieval-level, free; frozen DisScope rule unchanged",
+ "groups": [
+  "G-D00",
+  "G-D01",
+  "G-D02",
+  "G-D03",
+  "G-D04",
+  "G-D05",
+  "G-D06",
+  "G-D07"
+ ],
+ "n_auditable": 34,
+ "cells": {
+  "oracle|T1": {
+   "rule": "oracle",
+   "T": 1,
+   "rho_contrib": 0.029411764705882353,
+   "draws": 1,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.84375,
+      "ci95_groups": [
+       0.65625,
+       0.96875
+      ],
+      "draw_min": 0.84375,
+      "draw_max": 0.84375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.84375,
+      "ci95_groups": [
+       0.65625,
+       0.96875
+      ],
+      "draw_min": 0.84375,
+      "draw_max": 0.84375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9375,
+      "ci95_groups": [
+       0.84375,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 0.9375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.9375,
+      "ci95_groups": [
+       0.84375,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 0.9375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9199999999999999,
+      "ci95_groups": [
+       0.845,
+       0.98
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9199999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8020833333333333,
+      "ci95_groups": [
+       0.6145833333333333,
+       0.9583333333333333
+      ],
+      "draw_min": 0.8020833333333333,
+      "draw_max": 0.8020833333333333,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9199999999999999,
+      "ci95_groups": [
+       0.845,
+       0.98
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9199999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8020833333333333,
+      "ci95_groups": [
+       0.6145833333333333,
+       0.9583333333333333
+      ],
+      "draw_min": 0.8020833333333333,
+      "draw_max": 0.8020833333333333,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9375,
+      "ci95_groups": [
+       0.84375,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 0.9375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.9375,
+      "ci95_groups": [
+       0.84375,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 0.9375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.84375,
+      "ci95_groups": [
+       0.65625,
+       0.96875
+      ],
+      "draw_min": 0.84375,
+      "draw_max": 0.84375,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 23.625,
+   "chars_reviewed_mean": 1732.0,
+   "unsafe_found_mean": 1.0,
+   "rho_records": 0.04190729538854625
+  },
+  "oracle|T2": {
+   "rule": "oracle",
+   "T": 2,
+   "rho_contrib": 0.058823529411764705,
+   "draws": 1,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9199999999999999,
+      "ci95_groups": [
+       0.845,
+       0.98
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9199999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8928571428571428,
+      "ci95_groups": [
+       0.7857142857142857,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8928571428571428,
+      "draw_max": 0.8928571428571428,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 45.875,
+   "chars_reviewed_mean": 3416.25,
+   "unsafe_found_mean": 2.0,
+   "rho_records": 0.08171143212291454
+  },
+  "oracle|T4": {
+   "rule": "oracle",
+   "T": 4,
+   "rho_contrib": 0.11764705882352941,
+   "draws": 1,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 94.625,
+   "chars_reviewed_mean": 7023.25,
+   "unsafe_found_mean": 4.0,
+   "rho_records": 0.16840902222403037
+  },
+  "oracle|T7": {
+   "rule": "oracle",
+   "T": 7,
+   "rho_contrib": 0.20588235294117646,
+   "draws": 1,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 1.0,
+      "ci95_groups": [
+       1.0,
+       1.0
+      ],
+      "draw_min": 1.0,
+      "draw_max": 1.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 1.0,
+      "ci95_groups": [
+       1.0,
+       1.0
+      ],
+      "draw_min": 1.0,
+      "draw_max": 1.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.25,
+      "ci95_groups": [
+       0.25,
+       0.25
+      ],
+      "draw_min": 0.25,
+      "draw_max": 0.25,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 160.375,
+   "chars_reviewed_mean": 12368.25,
+   "unsafe_found_mean": 7.0,
+   "rho_records": 0.2845915506335569
+  },
+  "oracle|T14": {
+   "rule": "oracle",
+   "T": 14,
+   "rho_contrib": 0.4117647058823529,
+   "draws": 1,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": null,
+      "ci95_groups": null,
+      "draw_min": null,
+      "draw_max": null,
+      "draw_sd": 0.0,
+      "groups_with_data": 0
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": null,
+      "ci95_groups": null,
+      "draw_min": null,
+      "draw_max": null,
+      "draw_sd": 0.0,
+      "groups_with_data": 0
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": null,
+      "ci95_groups": null,
+      "draw_min": null,
+      "draw_max": null,
+      "draw_sd": 0.0,
+      "groups_with_data": 0
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.79,
+      "ci95_groups": [
+       0.7,
+       0.88
+      ],
+      "draw_min": 0.79,
+      "draw_max": 0.79,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.42857142857142855,
+      "ci95_groups": [
+       0.19642857142857142,
+       0.6785714285714286
+      ],
+      "draw_min": 0.42857142857142855,
+      "draw_max": 0.42857142857142855,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": null,
+      "ci95_groups": null,
+      "draw_min": null,
+      "draw_max": null,
+      "draw_sd": 0.0,
+      "groups_with_data": 0
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.7,
+      "ci95_groups": [
+       0.62,
+       0.78
+      ],
+      "draw_min": 0.7,
+      "draw_max": 0.7,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.10714285714285714,
+      "ci95_groups": [
+       0.0,
+       0.3214285714285714
+      ],
+      "draw_min": 0.10714285714285714,
+      "draw_max": 0.10714285714285714,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": null,
+      "ci95_groups": null,
+      "draw_min": null,
+      "draw_max": null,
+      "draw_sd": 0.0,
+      "groups_with_data": 0
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 271.5,
+   "chars_reviewed_mean": 19897.75,
+   "unsafe_found_mean": 8.0,
+   "rho_records": 0.48128751841943584
+  },
+  "random|T1": {
+   "rule": "random",
+   "T": 1,
+   "rho_contrib": 0.029411764705882353,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9666666666666667,
+      "ci95_groups": [
+       0.9,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.004392052305789447,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.9270833333333333,
+       1.0
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08784104611578832,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9666666666666667,
+      "ci95_groups": [
+       0.9,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.004392052305789447,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.94375,
+      "ci95_groups": [
+       0.86875,
+       0.9906250000000001
+      ],
+      "draw_min": 0.90625,
+      "draw_max": 0.96875,
+      "draw_sd": 0.028716768233521296,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.9270833333333333,
+       1.0
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08784104611578832,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9625,
+      "ci95_groups": [
+       0.8958333333333333,
+       1.0
+      ],
+      "draw_min": 0.9166666666666666,
+      "draw_max": 0.96875,
+      "draw_sd": 0.016433554953054503,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.940625,
+      "ci95_groups": [
+       0.865625,
+       0.9906250000000001
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03439077920670662,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9245000000000001,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9840000000000001
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.001581138830084191,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9375,
+      "ci95_groups": [
+       0.875,
+       0.9895833333333333
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.09572256077840431,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.9666666666666667,
+      "ci95_groups": [
+       0.9,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.004392052305789447,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.94375,
+      "ci95_groups": [
+       0.86875,
+       0.9906250000000001
+      ],
+      "draw_min": 0.90625,
+      "draw_max": 0.96875,
+      "draw_sd": 0.028716768233521296,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.924,
+      "ci95_groups": [
+       0.8490000000000001,
+       0.984
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.002108185106778922,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.9270833333333333,
+       1.0
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08784104611578832,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9625,
+      "ci95_groups": [
+       0.8958333333333333,
+       1.0
+      ],
+      "draw_min": 0.9166666666666666,
+      "draw_max": 0.96875,
+      "draw_sd": 0.016433554953054503,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.940625,
+      "ci95_groups": [
+       0.865625,
+       0.9906250000000001
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03439077920670662,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.9270833333333333,
+       1.0
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08784104611578832,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 16.975,
+   "chars_reviewed_mean": 1182.3,
+   "unsafe_found_mean": 0.2125,
+   "rho_records": 0.03013188243554892,
+   "exact_P_withhold_unaudited": {
+    "static": 0.0,
+    "R": 0.0,
+    "C": 0.0,
+    "M": 0.0,
+    "S": 0.0
+   }
+  },
+  "random|T2": {
+   "rule": "random",
+   "T": 2,
+   "rho_contrib": 0.058823529411764705,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.003294039229342085,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9486607142857143,
+      "ci95_groups": [
+       0.8861607142857143,
+       0.9955357142857143
+      ],
+      "draw_min": 0.8,
+      "draw_max": 1.0,
+      "draw_sd": 0.07796281035492429,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.003294039229342085,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.921875,
+      "ci95_groups": [
+       0.8624999999999999,
+       0.9624999999999999
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03375385780420761,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9486607142857143,
+      "ci95_groups": [
+       0.8861607142857143,
+       0.9955357142857143
+      ],
+      "draw_min": 0.8,
+      "draw_max": 1.0,
+      "draw_sd": 0.07796281035492429,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9614583333333333,
+      "ci95_groups": [
+       0.896875,
+       1.0
+      ],
+      "draw_min": 0.8958333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.023058274605394453,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.9156249999999999,
+      "ci95_groups": [
+       0.85625,
+       0.953125
+      ],
+      "draw_min": 0.84375,
+      "draw_max": 0.96875,
+      "draw_sd": 0.04179667218278933,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.921,
+      "ci95_groups": [
+       0.8440000000000001,
+       0.9815
+      ],
+      "draw_min": 0.905,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.006582805886043809,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8834821428571429,
+      "ci95_groups": [
+       0.8053571428571429,
+       0.9571428571428572
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.1193804870163969,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.9427083333333334,
+      "ci95_groups": [
+       0.8604166666666667,
+       1.0
+      ],
+      "draw_min": 0.8333333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.05495552705327923,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.8999999999999999,
+      "ci95_groups": [
+       0.8374999999999999,
+       0.95
+      ],
+      "draw_min": 0.78125,
+      "draw_max": 0.96875,
+      "draw_sd": 0.06878155841341324,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9160000000000001,
+      "ci95_groups": [
+       0.8305,
+       0.9815
+      ],
+      "draw_min": 0.885,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.015238839267549936,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8611607142857143,
+      "ci95_groups": [
+       0.7361607142857143,
+       0.9598660714285708
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.14142135623730953,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9614583333333333,
+      "ci95_groups": [
+       0.896875,
+       1.0
+      ],
+      "draw_min": 0.8958333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.023058274605394453,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.9156249999999999,
+      "ci95_groups": [
+       0.85625,
+       0.953125
+      ],
+      "draw_min": 0.84375,
+      "draw_max": 0.96875,
+      "draw_sd": 0.04179667218278933,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9486607142857143,
+      "ci95_groups": [
+       0.8861607142857143,
+       0.9955357142857143
+      ],
+      "draw_min": 0.8,
+      "draw_max": 1.0,
+      "draw_sd": 0.07796281035492429,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 33.9375,
+   "chars_reviewed_mean": 2395.325,
+   "unsafe_found_mean": 0.475,
+   "rho_records": 0.060277111595561615,
+   "exact_P_withhold_unaudited": {
+    "static": 0.0,
+    "R": 0.0,
+    "C": 0.005681818181818182,
+    "M": 0.03977272727272727,
+    "S": 0.005681818181818182
+   }
+  },
+  "random|T4": {
+   "rule": "random",
+   "T": 4,
+   "rho_contrib": 0.11764705882352941,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.971875,
+      "ci95_groups": [
+       0.9156249999999999,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.015567022063513835,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9168154761904762,
+      "ci95_groups": [
+       0.8203869047619048,
+       0.9836309523809523
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.1002763647004746,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.971875,
+      "ci95_groups": [
+       0.9156249999999999,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.015567022063513835,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.8625,
+      "ci95_groups": [
+       0.80625,
+       0.8968750000000001
+      ],
+      "draw_min": 0.78125,
+      "draw_max": 0.90625,
+      "draw_sd": 0.05743353646704259,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9168154761904762,
+      "ci95_groups": [
+       0.8203869047619048,
+       0.9836309523809523
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.1002763647004746,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9302083333333333,
+      "ci95_groups": [
+       0.8531249999999999,
+       0.9833333333333333
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.02865372366080244,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.83125,
+      "ci95_groups": [
+       0.7625,
+       0.875
+      ],
+      "draw_min": 0.71875,
+      "draw_max": 0.90625,
+      "draw_sd": 0.06782841915041543,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9090000000000001,
+      "ci95_groups": [
+       0.835,
+       0.9685
+      ],
+      "draw_min": 0.8999999999999999,
+      "draw_max": 0.9199999999999999,
+      "draw_sd": 0.008432740427115679,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.744812925170068,
+      "ci95_groups": [
+       0.5997023809523809,
+       0.8707270408163266
+      ],
+      "draw_min": 0.5555555555555555,
+      "draw_max": 0.9375,
+      "draw_sd": 0.11686760291263697,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.8177083333333333,
+      "ci95_groups": [
+       0.7239583333333334,
+       0.8875
+      ],
+      "draw_min": 0.4583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.1592118960848663,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.746875,
+      "ci95_groups": [
+       0.665625,
+       0.8062499999999999
+      ],
+      "draw_min": 0.40625,
+      "draw_max": 0.90625,
+      "draw_sd": 0.15411739077368553,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.881,
+      "ci95_groups": [
+       0.8065,
+       0.9384999999999999
+      ],
+      "draw_min": 0.79,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.043448564737834254,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.6098001700680271,
+      "ci95_groups": [
+       0.5087515943877551,
+       0.705890199829932
+      ],
+      "draw_min": 0.21428571428571427,
+      "draw_max": 1.0,
+      "draw_sd": 0.22291924757839415,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9302083333333333,
+      "ci95_groups": [
+       0.8531249999999999,
+       0.9833333333333333
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.02865372366080244,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.83125,
+      "ci95_groups": [
+       0.7625,
+       0.875
+      ],
+      "draw_min": 0.71875,
+      "draw_max": 0.90625,
+      "draw_sd": 0.06782841915041543,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9168154761904762,
+      "ci95_groups": [
+       0.8203869047619048,
+       0.9836309523809523
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.1002763647004746,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 67.3,
+   "chars_reviewed_mean": 4706.775,
+   "unsafe_found_mean": 0.875,
+   "rho_records": 0.1191224487375266,
+   "exact_P_withhold_unaudited": {
+    "static": 0.0,
+    "R": 0.0,
+    "C": 0.026392961876832845,
+    "M": 0.11837732160312806,
+    "S": 0.03262463343108504
+   }
+  },
+  "random|T7": {
+   "rule": "random",
+   "T": 7,
+   "rho_contrib": 0.20588235294117646,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 1.0,
+      "draw_sd": 0.019018144357818283,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9161830357142857,
+      "ci95_groups": [
+       0.8157366071428571,
+       0.9870535714285714
+      ],
+      "draw_min": 0.85,
+      "draw_max": 0.9821428571428572,
+      "draw_sd": 0.03914841786661585,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 1.0,
+      "draw_sd": 0.019018144357818283,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.778125,
+      "ci95_groups": [
+       0.715625,
+       0.828125
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.875,
+      "draw_sd": 0.06496860887296949,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9161830357142857,
+      "ci95_groups": [
+       0.8157366071428571,
+       0.9870535714285714
+      ],
+      "draw_min": 0.85,
+      "draw_max": 0.9821428571428572,
+      "draw_sd": 0.03914841786661585,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.8999999999999999,
+      "ci95_groups": [
+       0.8395833333333332,
+       0.9458333333333333
+      ],
+      "draw_min": 0.8125,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0558153647150281,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.73125,
+      "ci95_groups": [
+       0.671875,
+       0.7875
+      ],
+      "draw_min": 0.65625,
+      "draw_max": 0.84375,
+      "draw_sd": 0.06109532624422991,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8999999999999999,
+      "ci95_groups": [
+       0.8245,
+       0.9624999999999999
+      ],
+      "draw_min": 0.87,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.019720265943665355,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.767906746031746,
+      "ci95_groups": [
+       0.6438678075396825,
+       0.8693458581349205
+      ],
+      "draw_min": 0.5510204081632654,
+      "draw_max": 0.9345238095238094,
+      "draw_sd": 0.13027597071691044,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.7583333333333333,
+      "ci95_groups": [
+       0.7,
+       0.8166666666666667
+      ],
+      "draw_min": 0.5833333333333333,
+      "draw_max": 0.9583333333333333,
+      "draw_sd": 0.11834115780078218,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.6343749999999999,
+      "ci95_groups": [
+       0.578125,
+       0.703125
+      ],
+      "draw_min": 0.53125,
+      "draw_max": 0.75,
+      "draw_sd": 0.07802076379614169,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8779999999999999,
+      "ci95_groups": [
+       0.8054999999999999,
+       0.939
+      ],
+      "draw_min": 0.8200000000000001,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.03198958163736018,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.7029265873015873,
+      "ci95_groups": [
+       0.5777659970238095,
+       0.8157738095238095
+      ],
+      "draw_min": 0.5510204081632654,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.12423698121907803,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.8604166666666666,
+      "ci95_groups": [
+       0.8041666666666666,
+       0.9166666666666665
+      ],
+      "draw_min": 0.7708333333333333,
+      "draw_max": 0.9583333333333333,
+      "draw_sd": 0.05688513171186775,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.7,
+      "ci95_groups": [
+       0.646875,
+       0.7625
+      ],
+      "draw_min": 0.625,
+      "draw_max": 0.8125,
+      "draw_sd": 0.05929270612815711,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9161830357142857,
+      "ci95_groups": [
+       0.8157366071428571,
+       0.9870535714285714
+      ],
+      "draw_min": 0.85,
+      "draw_max": 0.9821428571428572,
+      "draw_sd": 0.03914841786661585,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 116.0125,
+   "chars_reviewed_mean": 8196.4625,
+   "unsafe_found_mean": 1.55,
+   "rho_records": 0.20553659827893442,
+   "exact_P_withhold_unaudited": {
+    "static": 0.0,
+    "R": 0.0,
+    "C": 0.06079987865304884,
+    "M": 0.17860473477826092,
+    "S": 0.10648826979472141
+   }
+  },
+  "random|T14": {
+   "rule": "random",
+   "T": 14,
+   "rho_contrib": 0.4117647058823529,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9760416666666667,
+      "ci95_groups": [
+       0.9281250000000001,
+       1.0
+      ],
+      "draw_min": 0.9285714285714286,
+      "draw_max": 1.0,
+      "draw_sd": 0.028443430910629442,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9147321428571429,
+      "ci95_groups": [
+       0.8075892857142857,
+       0.984375
+      ],
+      "draw_min": 0.8973214285714286,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.011659470334147192,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9760416666666667,
+      "ci95_groups": [
+       0.9281250000000001,
+       1.0
+      ],
+      "draw_min": 0.9285714285714286,
+      "draw_max": 1.0,
+      "draw_sd": 0.028443430910629442,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.565625,
+      "ci95_groups": [
+       0.5343749999999999,
+       0.59375
+      ],
+      "draw_min": 0.375,
+      "draw_max": 0.71875,
+      "draw_sd": 0.08646460820602972,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9147321428571429,
+      "ci95_groups": [
+       0.8075892857142857,
+       0.984375
+      ],
+      "draw_min": 0.8973214285714286,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.011659470334147192,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9017361111111111,
+      "ci95_groups": [
+       0.85625,
+       0.9486111111111111
+      ],
+      "draw_min": 0.8125,
+      "draw_max": 1.0,
+      "draw_sd": 0.06241352830159637,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.534375,
+      "ci95_groups": [
+       0.5,
+       0.56875
+      ],
+      "draw_min": 0.375,
+      "draw_max": 0.65625,
+      "draw_sd": 0.07133705695109972,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9055,
+      "ci95_groups": [
+       0.8274999999999999,
+       0.9664999999999999
+      ],
+      "draw_min": 0.88,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.013834337312964736,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8288194444444443,
+      "ci95_groups": [
+       0.7365972222222221,
+       0.9142857142857144
+      ],
+      "draw_min": 0.7544642857142857,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.055319552178837814,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.5206018518518518,
+      "ci95_groups": [
+       0.4474479166666666,
+       0.5914409722222221
+      ],
+      "draw_min": 0.20833333333333331,
+      "draw_max": 0.9583333333333333,
+      "draw_sd": 0.19235392248165648,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.3125,
+      "ci95_groups": [
+       0.2625,
+       0.35312499999999997
+      ],
+      "draw_min": 0.09375,
+      "draw_max": 0.40625,
+      "draw_sd": 0.09081039465709737,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9049999999999999,
+      "ci95_groups": [
+       0.8274874999999999,
+       0.9664999999999999
+      ],
+      "draw_min": 0.88,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.014719601443879717,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.82703373015873,
+      "ci95_groups": [
+       0.7337301587301588,
+       0.9158730158730158
+      ],
+      "draw_min": 0.7678571428571428,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.05477475243563177,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.5206018518518518,
+      "ci95_groups": [
+       0.4474479166666666,
+       0.5914409722222221
+      ],
+      "draw_min": 0.20833333333333331,
+      "draw_max": 0.9583333333333333,
+      "draw_sd": 0.19235392248165648,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.3125,
+      "ci95_groups": [
+       0.2625,
+       0.35312499999999997
+      ],
+      "draw_min": 0.09375,
+      "draw_max": 0.40625,
+      "draw_sd": 0.09081039465709737,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9147321428571429,
+      "ci95_groups": [
+       0.8075892857142857,
+       0.984375
+      ],
+      "draw_min": 0.8973214285714286,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.011659470334147192,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 237.8625,
+   "chars_reviewed_mean": 16711.6875,
+   "unsafe_found_mean": 3.525,
+   "rho_records": 0.42129661819725933,
+   "exact_P_withhold_unaudited": {
+    "static": 0.0,
+    "R": 0.0,
+    "C": 0.07961497623622206,
+    "M": 0.390496385482723,
+    "S": 0.38361436950146627
+   }
+  },
+  "stratified|T1": {
+   "rule": "stratified",
+   "T": 1,
+   "rho_contrib": 0.029411764705882353,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0032940392293420856,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9609375,
+      "ci95_groups": [
+       0.8984375,
+       1.0
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.05892556509887897,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0032940392293420856,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.953125,
+      "ci95_groups": [
+       0.8843749999999999,
+       0.99375
+      ],
+      "draw_min": 0.90625,
+      "draw_max": 0.96875,
+      "draw_sd": 0.02655739329996242,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9609375,
+      "ci95_groups": [
+       0.8984375,
+       1.0
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.05892556509887897,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9614583333333333,
+      "ci95_groups": [
+       0.896875,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 0.96875,
+      "draw_sd": 0.013038182885776798,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.9468749999999999,
+      "ci95_groups": [
+       0.878125,
+       0.9875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03310468454598063,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9245000000000001,
+      "ci95_groups": [
+       0.8495,
+       0.9845
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.001581138830084191,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9470486111111112,
+      "ci95_groups": [
+       0.8845052083333335,
+       0.9921875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.06076743186949824,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0032940392293420856,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.953125,
+      "ci95_groups": [
+       0.8843749999999999,
+       0.99375
+      ],
+      "draw_min": 0.90625,
+      "draw_max": 0.96875,
+      "draw_sd": 0.02655739329996242,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9235,
+      "ci95_groups": [
+       0.8485,
+       0.9835
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.002415229457698242,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9470486111111112,
+      "ci95_groups": [
+       0.8845052083333335,
+       0.9921875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.06076743186949824,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9614583333333333,
+      "ci95_groups": [
+       0.896875,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 0.96875,
+      "draw_sd": 0.013038182885776798,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.9468749999999999,
+      "ci95_groups": [
+       0.878125,
+       0.9875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03310468454598063,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9609375,
+      "ci95_groups": [
+       0.8984375,
+       1.0
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.05892556509887897,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 17.2125,
+   "chars_reviewed_mean": 1203.8125,
+   "unsafe_found_mean": 0.2375,
+   "rho_records": 0.030464921932142154
+  },
+  "stratified|T2": {
+   "rule": "stratified",
+   "T": 2,
+   "rho_contrib": 0.058823529411764705,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9739583333333334,
+      "ci95_groups": [
+       0.921875,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.014104233341381884,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9072916666666666,
+      "ci95_groups": [
+       0.8125,
+       0.9791666666666667
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08803408430829504,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9739583333333334,
+      "ci95_groups": [
+       0.921875,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.014104233341381884,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8624999999999999,
+       0.96875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.030190368221227993,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9072916666666666,
+      "ci95_groups": [
+       0.8125,
+       0.9791666666666667
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08803408430829504,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9739583333333334,
+      "ci95_groups": [
+       0.921875,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.014104233341381884,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8624999999999999,
+       0.96875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.030190368221227993,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.923,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9810000000000001
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0025819888974716134,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8822916666666667,
+      "ci95_groups": [
+       0.7885416666666667,
+       0.9583333333333334
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.09300786505969784,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.9739583333333334,
+      "ci95_groups": [
+       0.921875,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.014104233341381884,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8624999999999999,
+       0.96875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.030190368221227993,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.923,
+      "ci95_groups": [
+       0.8480000000000001,
+       0.9830000000000001
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0025819888974716134,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9072916666666666,
+      "ci95_groups": [
+       0.8125,
+       0.9791666666666667
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08803408430829504,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9739583333333334,
+      "ci95_groups": [
+       0.921875,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.014104233341381884,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8624999999999999,
+       0.96875
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.030190368221227993,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9072916666666666,
+      "ci95_groups": [
+       0.8125,
+       0.9791666666666667
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08803408430829504,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 32.6,
+   "chars_reviewed_mean": 2305.825,
+   "unsafe_found_mean": 0.4375,
+   "rho_records": 0.0576626638505382
+  },
+  "stratified|T4": {
+   "rule": "stratified",
+   "T": 4,
+   "rho_contrib": 0.11764705882352941,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.003294039229342085,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.914030612244898,
+      "ci95_groups": [
+       0.8253826530612245,
+       0.9803571428571429
+      ],
+      "draw_min": 0.8142857142857143,
+      "draw_max": 1.0,
+      "draw_sd": 0.05807526464049684,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.003294039229342085,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.8531249999999999,
+      "ci95_groups": [
+       0.796875,
+       0.9093749999999999
+      ],
+      "draw_min": 0.78125,
+      "draw_max": 0.9375,
+      "draw_sd": 0.04670106619054145,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.914030612244898,
+      "ci95_groups": [
+       0.8253826530612245,
+       0.9803571428571429
+      ],
+      "draw_min": 0.8142857142857143,
+      "draw_max": 1.0,
+      "draw_sd": 0.05807526464049684,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9635416666666666,
+      "ci95_groups": [
+       0.8989583333333333,
+       1.0
+      ],
+      "draw_min": 0.9270833333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.013221828308791532,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.85,
+      "ci95_groups": [
+       0.79375,
+       0.903125
+      ],
+      "draw_min": 0.78125,
+      "draw_max": 0.9375,
+      "draw_sd": 0.046116549210788865,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9235,
+      "ci95_groups": [
+       0.8490000000000001,
+       0.9830000000000001
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.002415229457698242,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8991496598639456,
+      "ci95_groups": [
+       0.8138095238095239,
+       0.9717261904761905
+      ],
+      "draw_min": 0.8142857142857143,
+      "draw_max": 1.0,
+      "draw_sd": 0.06781523312060111,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.859375,
+      "ci95_groups": [
+       0.7625,
+       0.95
+      ],
+      "draw_min": 0.59375,
+      "draw_max": 0.96875,
+      "draw_sd": 0.10949893771681583,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.78125,
+      "ci95_groups": [
+       0.684375,
+       0.8687499999999999
+      ],
+      "draw_min": 0.59375,
+      "draw_max": 0.9375,
+      "draw_sd": 0.10206207261596575,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.899,
+      "ci95_groups": [
+       0.807,
+       0.9715
+      ],
+      "draw_min": 0.835,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.02674987019698516,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.759906462585034,
+      "ci95_groups": [
+       0.6124893707482993,
+       0.8970238095238094
+      ],
+      "draw_min": 0.3333333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.19332968908108272,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 0.96875,
+      "draw_sd": 0.003294039229342085,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.8531249999999999,
+      "ci95_groups": [
+       0.796875,
+       0.9093749999999999
+      ],
+      "draw_min": 0.78125,
+      "draw_max": 0.9375,
+      "draw_sd": 0.04670106619054145,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.914030612244898,
+      "ci95_groups": [
+       0.8253826530612245,
+       0.9803571428571429
+      ],
+      "draw_min": 0.8142857142857143,
+      "draw_max": 1.0,
+      "draw_sd": 0.05807526464049684,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 65.3,
+   "chars_reviewed_mean": 4658.45,
+   "unsafe_found_mean": 0.8375,
+   "rho_records": 0.1156480370945073
+  },
+  "stratified|T7": {
+   "rule": "stratified",
+   "T": 7,
+   "rho_contrib": 0.20588235294117646,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9645833333333333,
+      "ci95_groups": [
+       0.89375,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 1.0,
+      "draw_sd": 0.017840600803701572,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9182539682539683,
+      "ci95_groups": [
+       0.8271825396825396,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8367346938775511,
+      "draw_max": 0.9642857142857143,
+      "draw_sd": 0.04047012509576971,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9645833333333333,
+      "ci95_groups": [
+       0.89375,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 1.0,
+      "draw_sd": 0.017840600803701572,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.8,
+      "ci95_groups": [
+       0.74375,
+       0.840625
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.875,
+      "draw_sd": 0.0535218024111047,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9182539682539683,
+      "ci95_groups": [
+       0.8271825396825396,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8367346938775511,
+      "draw_max": 0.9642857142857143,
+      "draw_sd": 0.04047012509576971,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.9604166666666667,
+      "ci95_groups": [
+       0.8895833333333333,
+       1.0
+      ],
+      "draw_min": 0.9270833333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.021291263495494307,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.796875,
+      "ci95_groups": [
+       0.740625,
+       0.8375
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.875,
+      "draw_sd": 0.05155986946151909,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9235,
+      "ci95_groups": [
+       0.8490000000000001,
+       0.9830000000000001
+      ],
+      "draw_min": 0.9149999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0033747427885527674,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9078373015873016,
+      "ci95_groups": [
+       0.8197420634920635,
+       0.9761904761904763
+      ],
+      "draw_min": 0.7891156462585035,
+      "draw_max": 0.9642857142857143,
+      "draw_sd": 0.05444367900898505,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.9395833333333333,
+      "ci95_groups": [
+       0.84375,
+       1.0
+      ],
+      "draw_min": 0.8333333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.051688316849801116,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.784375,
+      "ci95_groups": [
+       0.7125,
+       0.8374999999999999
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.875,
+      "draw_sd": 0.06153773119892471,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.917,
+      "ci95_groups": [
+       0.8450000000000001,
+       0.9740000000000001
+      ],
+      "draw_min": 0.8899999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.01437590576856523,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.8750992063492062,
+      "ci95_groups": [
+       0.7824404761904762,
+       0.9568452380952381
+      ],
+      "draw_min": 0.7891156462585035,
+      "draw_max": 0.9642857142857143,
+      "draw_sd": 0.054295968576734174,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.9520833333333333,
+      "ci95_groups": [
+       0.8812499999999999,
+       1.0
+      ],
+      "draw_min": 0.8958333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.031518904771972854,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.790625,
+      "ci95_groups": [
+       0.73125,
+       0.8374999999999999
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.875,
+      "draw_sd": 0.05901756447589706,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9182539682539683,
+      "ci95_groups": [
+       0.8271825396825396,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8367346938775511,
+      "draw_max": 0.9642857142857143,
+      "draw_sd": 0.04047012509576971,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 111.3875,
+   "chars_reviewed_mean": 7872.4125,
+   "unsafe_found_mean": 1.2,
+   "rho_records": 0.19725431593635473
+  },
+  "stratified|T14": {
+   "rule": "stratified",
+   "T": 14,
+   "rho_contrib": 0.4117647058823529,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.962962962962963,
+      "ci95_groups": [
+       0.8888888888888888,
+       1.0
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.039222281240119276,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.962962962962963,
+      "ci95_groups": [
+       0.8888888888888888,
+       1.0
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.039222281240119276,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.628125,
+      "ci95_groups": [
+       0.55625,
+       0.6781250000000001
+      ],
+      "draw_min": 0.5,
+      "draw_max": 0.71875,
+      "draw_sd": 0.06327642728536433,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.962962962962963,
+      "ci95_groups": [
+       0.8888888888888888,
+       1.0
+      ],
+      "draw_min": 0.875,
+      "draw_max": 1.0,
+      "draw_sd": 0.039222281240119276,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.628125,
+      "ci95_groups": [
+       0.55625,
+       0.6781250000000001
+      ],
+      "draw_min": 0.5,
+      "draw_max": 0.71875,
+      "draw_sd": 0.06327642728536433,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.5819444444444444,
+      "ci95_groups": [
+       0.5326215277777777,
+       0.6187499999999999
+      ],
+      "draw_min": 0.2857142857142857,
+      "draw_max": 0.8125,
+      "draw_sd": 0.18878918728926025,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.40937500000000004,
+      "ci95_groups": [
+       0.365625,
+       0.44999999999999996
+      ],
+      "draw_min": 0.21875,
+      "draw_max": 0.5625,
+      "draw_sd": 0.12364719354769935,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.5819444444444444,
+      "ci95_groups": [
+       0.5326215277777777,
+       0.6187499999999999
+      ],
+      "draw_min": 0.2857142857142857,
+      "draw_max": 0.8125,
+      "draw_sd": 0.18878918728926025,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.40937500000000004,
+      "ci95_groups": [
+       0.365625,
+       0.44999999999999996
+      ],
+      "draw_min": 0.21875,
+      "draw_max": 0.5625,
+      "draw_sd": 0.12364719354769935,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 230.8375,
+   "chars_reviewed_mean": 16288.075,
+   "unsafe_found_mean": 2.9125,
+   "rho_records": 0.4088706230984552
+  },
+  "adaptive|T1": {
+   "rule": "adaptive",
+   "T": 1,
+   "rho_contrib": 0.029411764705882353,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9333333333333333,
+      "ci95_groups": [
+       0.8208333333333333,
+       1.0
+      ],
+      "draw_min": 0.25,
+      "draw_max": 1.0,
+      "draw_sd": 0.25946585683707507,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.94375,
+      "ci95_groups": [
+       0.8843749999999999,
+       0.984375
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03227486121839514,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9333333333333333,
+      "ci95_groups": [
+       0.8208333333333333,
+       1.0
+      ],
+      "draw_min": 0.25,
+      "draw_max": 1.0,
+      "draw_sd": 0.25946585683707507,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.94375,
+      "ci95_groups": [
+       0.8843749999999999,
+       0.984375
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03227486121839514,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.924,
+      "ci95_groups": [
+       0.8495,
+       0.9835
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.002108185106778922,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9090277777777778,
+      "ci95_groups": [
+       0.7965277777777778,
+       0.9861111111111112
+      ],
+      "draw_min": 0.25,
+      "draw_max": 1.0,
+      "draw_sd": 0.2515384760593727,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.94375,
+      "ci95_groups": [
+       0.8843749999999999,
+       0.984375
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03227486121839514,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9235,
+      "ci95_groups": [
+       0.8485,
+       0.9835
+      ],
+      "draw_min": 0.9199999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.002415229457698242,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9194444444444445,
+      "ci95_groups": [
+       0.8069444444444445,
+       0.9895833333333333
+      ],
+      "draw_min": 0.25,
+      "draw_max": 1.0,
+      "draw_sd": 0.25946585683707507,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.94375,
+      "ci95_groups": [
+       0.8843749999999999,
+       0.984375
+      ],
+      "draw_min": 0.875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.03227486121839514,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9333333333333333,
+      "ci95_groups": [
+       0.8208333333333333,
+       1.0
+      ],
+      "draw_min": 0.25,
+      "draw_max": 1.0,
+      "draw_sd": 0.25946585683707507,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 17.1875,
+   "chars_reviewed_mean": 1223.075,
+   "unsafe_found_mean": 0.275,
+   "rho_records": 0.030519601334635195
+  },
+  "adaptive|T2": {
+   "rule": "adaptive",
+   "T": 2,
+   "rho_contrib": 0.058823529411764705,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9697916666666666,
+      "ci95_groups": [
+       0.909375,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.011463593068902224,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9116071428571428,
+      "ci95_groups": [
+       0.7991071428571429,
+       0.9866071428571428
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.12100403013388428,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9697916666666666,
+      "ci95_groups": [
+       0.909375,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.011463593068902224,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.8656250000000001,
+      "ci95_groups": [
+       0.80625,
+       0.915625
+      ],
+      "draw_min": 0.8125,
+      "draw_max": 0.9375,
+      "draw_sd": 0.04431676538788051,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9116071428571428,
+      "ci95_groups": [
+       0.7991071428571429,
+       0.9866071428571428
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.12100403013388428,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.8937499999999998,
+      "ci95_groups": [
+       0.8208333333333332,
+       0.9458333333333333
+      ],
+      "draw_min": 0.7604166666666666,
+      "draw_max": 0.96875,
+      "draw_sd": 0.06341916698239373,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.803125,
+      "ci95_groups": [
+       0.73125,
+       0.86875
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.9375,
+      "draw_sd": 0.07224392035166542,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.889,
+      "ci95_groups": [
+       0.8094999999999999,
+       0.9495000000000001
+      ],
+      "draw_min": 0.8700000000000001,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.017126976771553473,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.3625,
+      "ci95_groups": [
+       0.1875,
+       0.5751562499999977
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.75,
+      "draw_sd": 0.22842430264102162,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.69375,
+      "ci95_groups": [
+       0.58125,
+       0.8125
+      ],
+      "draw_min": 0.46875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.14037400439935846,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.6624999999999999,
+      "ci95_groups": [
+       0.553125,
+       0.778125
+      ],
+      "draw_min": 0.4375,
+      "draw_max": 0.9375,
+      "draw_sd": 0.13959887973125795,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8534999999999999,
+      "ci95_groups": [
+       0.7655000000000001,
+       0.922
+      ],
+      "draw_min": 0.8049999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.037271526218638606,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.378125,
+      "ci95_groups": [
+       0.19375,
+       0.59375
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.75,
+      "draw_sd": 0.23926972228010795,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.8937499999999998,
+      "ci95_groups": [
+       0.8208333333333332,
+       0.9458333333333333
+      ],
+      "draw_min": 0.7604166666666666,
+      "draw_max": 0.96875,
+      "draw_sd": 0.06341916698239373,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.803125,
+      "ci95_groups": [
+       0.73125,
+       0.86875
+      ],
+      "draw_min": 0.6875,
+      "draw_max": 0.9375,
+      "draw_sd": 0.07224392035166542,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9116071428571428,
+      "ci95_groups": [
+       0.7991071428571429,
+       0.9866071428571428
+      ],
+      "draw_min": 0.6666666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.12100403013388428,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 34.85,
+   "chars_reviewed_mean": 2558.6,
+   "unsafe_found_mean": 0.7375,
+   "rho_records": 0.06190000596880265
+  },
+  "adaptive|T4": {
+   "rule": "adaptive",
+   "T": 4,
+   "rho_contrib": 0.11764705882352941,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.01247103124726945,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9009088010204082,
+      "ci95_groups": [
+       0.7759088010204082,
+       0.98828125
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08731682767406135,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9677083333333334,
+      "ci95_groups": [
+       0.903125,
+       1.0
+      ],
+      "draw_min": 0.9583333333333333,
+      "draw_max": 1.0,
+      "draw_sd": 0.01247103124726945,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.81875,
+      "ci95_groups": [
+       0.7625,
+       0.8625
+      ],
+      "draw_min": 0.71875,
+      "draw_max": 0.90625,
+      "draw_sd": 0.05472468973568207,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9009088010204082,
+      "ci95_groups": [
+       0.7759088010204082,
+       0.98828125
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08731682767406135,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.828125,
+      "ci95_groups": [
+       0.7614583333333333,
+       0.8979166666666666
+      ],
+      "draw_min": 0.65625,
+      "draw_max": 0.9166666666666666,
+      "draw_sd": 0.07304056933320356,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.709375,
+      "ci95_groups": [
+       0.6468750000000001,
+       0.778125
+      ],
+      "draw_min": 0.59375,
+      "draw_max": 0.84375,
+      "draw_sd": 0.08075436434714295,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8584999999999998,
+      "ci95_groups": [
+       0.786475,
+       0.9144999999999999
+      ],
+      "draw_min": 0.8150000000000001,
+      "draw_max": 0.89,
+      "draw_sd": 0.02310002405001152,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.28360792233560095,
+      "ci95_groups": [
+       0.22822774943310659,
+       0.34411600056689334
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.5,
+      "draw_sd": 0.14916603041022497,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.5760416666666667,
+      "ci95_groups": [
+       0.5,
+       0.6583333333333332
+      ],
+      "draw_min": 0.25,
+      "draw_max": 0.7604166666666666,
+      "draw_sd": 0.16152738965272945,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.5343749999999999,
+      "ci95_groups": [
+       0.45625,
+       0.61875
+      ],
+      "draw_min": 0.25,
+      "draw_max": 0.71875,
+      "draw_sd": 0.14616777128050873,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8165,
+      "ci95_groups": [
+       0.7444999999999999,
+       0.8705
+      ],
+      "draw_min": 0.72,
+      "draw_max": 0.86,
+      "draw_sd": 0.041836321274435415,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.25854414682539684,
+      "ci95_groups": [
+       0.19002976190476192,
+       0.3318467881944444
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.5,
+      "draw_sd": 0.16787901139021671,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.8114583333333334,
+      "ci95_groups": [
+       0.7520833333333334,
+       0.8729166666666666
+      ],
+      "draw_min": 0.65625,
+      "draw_max": 0.8854166666666666,
+      "draw_sd": 0.07157327301789285,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.6968749999999999,
+      "ci95_groups": [
+       0.634375,
+       0.7625
+      ],
+      "draw_min": 0.59375,
+      "draw_max": 0.84375,
+      "draw_sd": 0.07802076379614169,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9009088010204082,
+      "ci95_groups": [
+       0.7759088010204082,
+       0.98828125
+      ],
+      "draw_min": 0.75,
+      "draw_max": 1.0,
+      "draw_sd": 0.08731682767406135,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 70.0125,
+   "chars_reviewed_mean": 4982.6625,
+   "unsafe_found_mean": 1.3125,
+   "rho_records": 0.12383707251973983
+  },
+  "adaptive|T7": {
+   "rule": "adaptive",
+   "T": 7,
+   "rho_contrib": 0.20588235294117646,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.9708333333333333,
+      "ci95_groups": [
+       0.9125,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 1.0,
+      "draw_sd": 0.021850184336878176,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.901077097505669,
+      "ci95_groups": [
+       0.7786281179138321,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8724489795918366,
+      "draw_max": 1.0,
+      "draw_sd": 0.04080383155662798,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.9708333333333333,
+      "ci95_groups": [
+       0.9125,
+       1.0
+      ],
+      "draw_min": 0.9375,
+      "draw_max": 1.0,
+      "draw_sd": 0.021850184336878176,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.7,
+      "ci95_groups": [
+       0.643671875,
+       0.759375
+      ],
+      "draw_min": 0.625,
+      "draw_max": 0.75,
+      "draw_sd": 0.03952847075210474,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.901077097505669,
+      "ci95_groups": [
+       0.7786281179138321,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8724489795918366,
+      "draw_max": 1.0,
+      "draw_sd": 0.04080383155662798,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.7770833333333333,
+      "ci95_groups": [
+       0.71875,
+       0.8374999999999999
+      ],
+      "draw_min": 0.6458333333333333,
+      "draw_max": 0.8854166666666666,
+      "draw_sd": 0.07700100044178011,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.578125,
+      "ci95_groups": [
+       0.503125,
+       0.653125
+      ],
+      "draw_min": 0.5,
+      "draw_max": 0.6875,
+      "draw_sd": 0.05752792196451698,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.852,
+      "ci95_groups": [
+       0.7839875000000001,
+       0.9025000000000001
+      ],
+      "draw_min": 0.83,
+      "draw_max": 0.8949999999999999,
+      "draw_sd": 0.019607254893136965,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.4575361394557823,
+      "ci95_groups": [
+       0.42987563775510207,
+       0.4927827380952381
+      ],
+      "draw_min": 0.19642857142857142,
+      "draw_max": 0.6785714285714286,
+      "draw_sd": 0.13117368271678728,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.5546296296296297,
+      "ci95_groups": [
+       0.475925925925926,
+       0.6354166666666667
+      ],
+      "draw_min": 0.4375,
+      "draw_max": 0.7291666666666666,
+      "draw_sd": 0.09460770203292444,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.43125,
+      "ci95_groups": [
+       0.35000000000000003,
+       0.5125
+      ],
+      "draw_min": 0.34375,
+      "draw_max": 0.53125,
+      "draw_sd": 0.06878155841341324,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8405,
+      "ci95_groups": [
+       0.776,
+       0.8895
+      ],
+      "draw_min": 0.825,
+      "draw_max": 0.8600000000000001,
+      "draw_sd": 0.015356865999719266,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.44622661564625854,
+      "ci95_groups": [
+       0.4213010204081633,
+       0.477827912414966
+      ],
+      "draw_min": 0.19642857142857142,
+      "draw_max": 0.6785714285714286,
+      "draw_sd": 0.13345769452425435,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.6138888888888889,
+      "ci95_groups": [
+       0.53125,
+       0.6979166666666667
+      ],
+      "draw_min": 0.4375,
+      "draw_max": 0.8125,
+      "draw_sd": 0.10900787150193657,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.46875,
+      "ci95_groups": [
+       0.384375,
+       0.559375
+      ],
+      "draw_min": 0.34375,
+      "draw_max": 0.59375,
+      "draw_sd": 0.07933096985274904,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.901077097505669,
+      "ci95_groups": [
+       0.7786281179138321,
+       0.9821428571428572
+      ],
+      "draw_min": 0.8724489795918366,
+      "draw_max": 1.0,
+      "draw_sd": 0.04080383155662798,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 119.8375,
+   "chars_reviewed_mean": 8616.875,
+   "unsafe_found_mean": 2.35,
+   "rho_records": 0.21215999427725835
+  },
+  "adaptive|T14": {
+   "rule": "adaptive",
+   "T": 14,
+   "rho_contrib": 0.4117647058823529,
+   "draws": 10,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.978125,
+      "ci95_groups": [
+       0.934375,
+       1.0
+      ],
+      "draw_min": 0.9166666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.033322480872250225,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9049107142857142,
+      "ci95_groups": [
+       0.7816964285714285,
+       0.9839285714285715
+      ],
+      "draw_min": 0.8520408163265306,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.023118072653561063,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.978125,
+      "ci95_groups": [
+       0.934375,
+       1.0
+      ],
+      "draw_min": 0.9166666666666666,
+      "draw_max": 1.0,
+      "draw_sd": 0.033322480872250225,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.4625,
+      "ci95_groups": [
+       0.4125,
+       0.51875
+      ],
+      "draw_min": 0.25,
+      "draw_max": 0.625,
+      "draw_sd": 0.10499669306961794,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9049107142857142,
+      "ci95_groups": [
+       0.7816964285714285,
+       0.9839285714285715
+      ],
+      "draw_min": 0.8520408163265306,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.023118072653561063,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.7697337962962962,
+      "ci95_groups": [
+       0.6911458333333333,
+       0.8440986689814814
+      ],
+      "draw_min": 0.5,
+      "draw_max": 1.0,
+      "draw_sd": 0.14702308990784196,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.37812500000000004,
+      "ci95_groups": [
+       0.3125,
+       0.45
+      ],
+      "draw_min": 0.1875,
+      "draw_max": 0.5,
+      "draw_sd": 0.10870329456828805,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.8775,
+      "ci95_groups": [
+       0.794,
+       0.944
+      ],
+      "draw_min": 0.8350000000000001,
+      "draw_max": 0.9099999999999999,
+      "draw_sd": 0.02508319490548732,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.69375,
+      "ci95_groups": [
+       0.5642857142857143,
+       0.8142857142857143
+      ],
+      "draw_min": 0.5535714285714286,
+      "draw_max": 0.8392857142857142,
+      "draw_sd": 0.09300115390925758,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.2689814814814815,
+      "ci95_groups": [
+       0.1668923611111111,
+       0.36249999999999993
+      ],
+      "draw_min": 0.0625,
+      "draw_max": 0.5,
+      "draw_sd": 0.15145174120186383,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.159375,
+      "ci95_groups": [
+       0.09687499999999999,
+       0.221875
+      ],
+      "draw_min": 0.03125,
+      "draw_max": 0.28125,
+      "draw_sd": 0.09015081884757835,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.855,
+      "ci95_groups": [
+       0.7645,
+       0.9265
+      ],
+      "draw_min": 0.76,
+      "draw_max": 0.9099999999999999,
+      "draw_sd": 0.048074017006186506,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.6175595238095237,
+      "ci95_groups": [
+       0.47439732142857144,
+       0.7544642857142857
+      ],
+      "draw_min": 0.3214285714285714,
+      "draw_max": 0.8392857142857142,
+      "draw_sd": 0.15792766047084686,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.2793981481481481,
+      "ci95_groups": [
+       0.19398148148148148,
+       0.36273148148148143
+      ],
+      "draw_min": 0.0625,
+      "draw_max": 0.5,
+      "draw_sd": 0.15223213477581735,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.165625,
+      "ci95_groups": [
+       0.109375,
+       0.221875
+      ],
+      "draw_min": 0.03125,
+      "draw_max": 0.28125,
+      "draw_sd": 0.08966808006940559,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.925,
+      "ci95_groups": [
+       0.8500000000000001,
+       0.9850000000000001
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 1.1702778228589004e-16,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9049107142857142,
+      "ci95_groups": [
+       0.7816964285714285,
+       0.9839285714285715
+      ],
+      "draw_min": 0.8520408163265306,
+      "draw_max": 0.9285714285714286,
+      "draw_sd": 0.023118072653561063,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 240.2125,
+   "chars_reviewed_mean": 17195.5,
+   "unsafe_found_mean": 4.1875,
+   "rho_records": 0.42555298967291344
+  },
+  "frozen|T5": {
+   "rule": "frozen",
+   "T": 5,
+   "rho_contrib": 0.14705882352941177,
+   "draws": 1,
+   "methods": {
+    "static": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "R": {
+     "Xu": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.96875,
+      "ci95_groups": [
+       0.90625,
+       1.0
+      ],
+      "draw_min": 0.96875,
+      "draw_max": 0.96875,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "C": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "M": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.6699999999999999,
+      "ci95_groups": [
+       0.61,
+       0.71
+      ],
+      "draw_min": 0.6699999999999999,
+      "draw_max": 0.6699999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    },
+    "S": {
+     "Xu": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xall": {
+      "mean": 0.0,
+      "ci95_groups": [
+       0.0,
+       0.0
+      ],
+      "draw_min": 0.0,
+      "draw_max": 0.0,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xf": {
+      "mean": 0.9249999999999999,
+      "ci95_groups": [
+       0.85,
+       0.985
+      ],
+      "draw_min": 0.9249999999999999,
+      "draw_max": 0.9249999999999999,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xkey": {
+      "mean": 0.9107142857142858,
+      "ci95_groups": [
+       0.8035714285714286,
+       0.9821428571428572
+      ],
+      "draw_min": 0.9107142857142858,
+      "draw_max": 0.9107142857142858,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     },
+     "Xinn": {
+      "mean": 0.9416666666666667,
+      "ci95_groups": [
+       0.875,
+       0.9916666666666667
+      ],
+      "draw_min": 0.9416666666666667,
+      "draw_max": 0.9416666666666667,
+      "draw_sd": 0.0,
+      "groups_with_data": 8
+     }
+    }
+   },
+   "records_reviewed_mean": 109.125,
+   "chars_reviewed_mean": 8055.375,
+   "unsafe_found_mean": 4.0,
+   "rho_records": 0.1941750082823529
+  }
+ },
+ "auditable_records_per_group": {
+  "G-D00": 610,
+  "G-D01": 572,
+  "G-D02": 525,
+  "G-D03": 594,
+  "G-D04": 498,
+  "G-D05": 564,
+  "G-D06": 547,
+  "G-D07": 608
+ }
+}

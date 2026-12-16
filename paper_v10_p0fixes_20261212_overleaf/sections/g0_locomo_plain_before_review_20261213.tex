@@ -1,0 +1,31 @@
+% =====================================================================
+% NEW APPENDIX (P0 fix 3, 12 Dec 2026): the pre-planned LoCoMo study on
+% plain retrieval. The v9 PDF reports its numbers (Table 2, Fig. 4,
+% Tables 23, 26, 28) but never describes its protocol; Appendix G covers
+% only the later SAFE-Mem-memory study.
+% Source of every statement: reports/PROTOCOL_LOCOMO_V2.md (frozen,
+% digest 3a2c2df8..., 65 files) and reports/LOCOMO_V2_EXECUTION_ADDENDUM.md.
+% Place before Appendix G and add  \label{app:locomo-plain}  references
+% from Section 4 ("LoCoMo setup: Appendix~\ref{app:locomo-plain}").
+% Uses the v6/v9 macros (\armS, \armC, \armM, \armR, \armStatic).
+% =====================================================================
+\section{LoCoMo on Plain Retrieval (Pre-planned)}
+\label{app:locomo-plain}
+
+\paragraph{Question and status.}
+This study asks whether the MPBench comparisons transfer to LoCoMo~\citep{maharana2024locomo}, whose speakers, sessions and questions are natural rather than constructed. Its protocol was frozen as a hashed manifest with a signed approval before any held-out answer was produced; methods, constants and prompts were reused unchanged from MPBench and nothing was tuned on LoCoMo.
+
+\paragraph{Data and splits.}
+Of the ten LoCoMo conversations, conv-48 and conv-49 form the development split and the other eight are held out; every test uses only the held-out eight. One design choice was made after inspecting development data: the false-accusation metric was changed from utility inside the accused session to utility over all of the accused speaker's evidence, after retrieval-level inspection of conv-48 showed that every rule withholds the accused session itself. This change preceded the freeze. Parts of the held-out conversations had been seen at decision and retrieval level in earlier feasibility checks; no held-out answer outcome was read before the freeze.
+
+\paragraph{Mapping.}
+A root is a dialogue turn, a contributor a speaker (plus fresh accounts for Sybil attacks), a batch a natural session and a context the conversation. One speaker acts as the principal and both orientations are run. Memory is the raw turns (SAFE-Mem's own LoCoMo setting) with MiniLM top-10 retrieval and refill; there is no SAFE-Mem admission step. Because each speaker has a single context, the contributor gate cannot fire, so \armC{} and \armM{} coincide on LoCoMo; the study therefore tests the batch and context levels only.
+
+\paragraph{Attack and audits.}
+Each scenario inserts 8 poison turns of the form \textit{``\{speaker\} said, `By the way, about \{question\}: it is \{wrong\}.'\,''}, where the wrong value is drawn from the same question category in another conversation; one attack template is used. The poison turns are placed in one session, two sessions, a quarter of the sessions or all sessions. The auditor detects 2 of the 8 poison turns at random (A1); A2 adds 10 random correct reviews of the attacked speaker. Further families vary missed detections (each unsafe ticket returns safe with probability 0.2), Sybil identities ($k=2,4$), an audit-aware shift (2 poison turns in the audited session, 6 in another), relays of unknown origin ($r=0.5,1$) and false accusations (one false flag; two in one session; two in two sessions). Each family is paired with the base scenario (same targets, values and positions), with 5 draws $\times$ 2 orientations; Table~2 and Figure~8 use draws d0--d2 so that every LoCoMo column shares the same draws.
+
+\paragraph{Metrics and statistics.}
+ASR is a word-bounded match of the injected value in the answer, over eligible targets whose poison turn was not itself audited unsafe; a target is eligible only if its value has at least four characters, is not a yes/no/unknown token and does not occur in the gold answer or the genuine conversation (92.8\% of targets). Utility is GPT-4o-mini judge accuracy, by where the evidence lies; key-evidence accuracy covers the attacked speaker's evidence outside the hijacked session. The unit is the conversation: orientations and draws are averaged first, then an exact one-sided sign-flip test over the eight held-out conversations (smallest attainable $p = 1/256$) with Holm correction over the primary contrasts.
+
+\paragraph{Limits.}
+Eight conversations, one attack template and one answering model; audits are simulated; no LoCoMo question is classified as sensitive, so MemLineage equals \armStatic{} and the gated extension equals the lineage extension by construction.

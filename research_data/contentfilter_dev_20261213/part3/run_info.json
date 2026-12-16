@@ -1,0 +1,27 @@
+{
+ "version": "contentfilter-v1",
+ "label": "dev, exploratory, retrieval-level, free",
+ "split": "dev",
+ "groups": [
+  "G-D03",
+  "G-D07"
+ ],
+ "cells": [
+  "localized",
+  "distributed",
+  "uninformative",
+  "imp_localized_fp1",
+  "imp_distributed_fp1"
+ ],
+ "etas": [
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9
+ ],
+ "selection_rule": "eta* = the lowest eta in ETAS whose useful-fact exposure (Xf) loss against Record-only, averaged over the dev cells, is <= 2.0 points; else 0.9",
+ "script_sha256": "b9aaea41797a214b9157f8641314a11977d0933ce8c019857211949075047cd0",
+ "frozen_selection": null,
+ "seconds": 1522.2
+}

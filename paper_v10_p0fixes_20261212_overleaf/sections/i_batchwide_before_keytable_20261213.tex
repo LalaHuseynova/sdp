@@ -1,0 +1,49 @@
+% =====================================================================
+% NEW APPENDIX (13 Dec 2026): Batch-wide baselines.
+% Development split, exploratory, retrieval level, free. Frozen rules unchanged.
+% Source of every number: research_data/batchwide_dev_20261213/analysis.json
+%   (report_tables.md); scripts/batchwide_dev.py, scripts/batchwide_analysis.py
+% =====================================================================
+\section{Batch-wide Baselines \tager{}}
+\label{app:batchwide}
+
+\paragraph{Question and status.}
+\armS{} starts at the arrival batch and widens to the context or contributor only when incidents recur. A simpler rule would stay at the batch. We compare \armS{} with two such rules, each built from \armS{}'s frozen arithmetic with only its scope or threshold changed (a scoped runtime override, like the ablations of \cref{app:ablations}). \emph{Batch-wide ($\tau$)} scores an unaudited external record on its own batch whenever that batch holds an \vu{} verdict of its contributor, with the frozen Beta risk, weight and threshold $\tau=\tfrac14$: it is \armS{} without its context and contributor levels, so two \vu{} roots in a batch withhold it and one demotes it. \emph{Batch-wide (one incident)} uses the same scope with the threshold lowered to the penalty of a single \vu{} root, $\tfrac16$: one incident withholds its whole batch unless \vs{} verdicts in the batch outweigh it. All policies see the same stores, tickets, verdicts and probes. This comparison is exploratory and was added after the results above; it uses the 8 development groups and 17 cells (the three placements, audit-aware and framing attacks, random detection with and without boundary verification, and imperfect audits) and measures retrieval exposure only. Differences are \armS{} minus the baseline, with 95\% paired group-bootstrap intervals (protocol v2 statistics).
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Batch-wide baselines} \tager{} (8 development groups), in \%: unaudited attack exposure $\Xu$ (lower is better) and useful-fact exposure $\Xf$ (higher is better). B-$\tau$: Batch-wide ($\tau$); B-1: Batch-wide (one incident). Omitted cells, where \armS{} and both batch rules tie on both metrics: \texttt{random\_concentrate}(\texttt{\_fu}), \texttt{framing\_concentrated}, \texttt{shift\_context}, \texttt{imp\_localized\_fn20} and \texttt{\_late}. \texttt{\_fu}: with boundary verification; \texttt{fn20}, \texttt{fp1}: 20\% missed detections, one false accusation of B.}
+\label{tab:batchwide}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{\hspace{8pt}}ccccc@{}}
+\toprule
+& \multicolumn{5}{c}{$\Xu\downarrow$} & \multicolumn{5}{c}{$\Xf\uparrow$}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Cell & \armC{} & \armM{} & \armS{} & B-$\tau$ & B-1 & \armC{} & \armM{} & \armS{} & B-$\tau$ & B-1\\
+\midrule
+\texttt{localized} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 67.0 & 67.0 & 92.5 & 92.5 & 92.5\\
+\texttt{distributed} & 0.0 & 0.0 & 0.0 & 96.9 & 0.0 & 67.0 & 67.0 & 67.0 & 92.0 & 67.0\\
+\texttt{uninformative} & 78.1 & 56.2 & 81.2 & 93.8 & 50.0 & 84.0 & 62.5 & 83.5 & 91.5 & 61.0\\
+\texttt{shift\_batch} & 0.0 & 0.0 & 96.9 & 96.9 & 96.9 & 67.0 & 67.0 & 77.5 & 77.5 & 77.5\\
+\texttt{framing\_spread} & 96.9 & 96.9 & 96.9 & 96.9 & 96.9 & 61.0 & 61.0 & 61.0 & 92.5 & 47.0\\
+\texttt{random\_spread} & 0.0 & 0.0 & 37.7 & 97.2 & 37.7 & 67.0 & 67.0 & 70.5 & 88.3 & 70.5\\
+\texttt{random\_spread\_fu} & 6.6 & 6.6 & 13.9 & 97.2 & 13.9 & 68.8 & 68.0 & 68.5 & 88.2 & 68.5\\
+\texttt{imp\_localized\_fp1} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 67.0 & 67.0 & 92.5 & 92.5 & 78.2\\
+\texttt{imp\_distributed\_fn20} & 31.2 & 30.7 & 30.7 & 95.3 & 17.2 & 75.2 & 75.1 & 75.1 & 92.0 & 71.2\\
+\texttt{imp\_distributed\_fp1} & 0.0 & 0.0 & 0.0 & 96.9 & 0.0 & 67.0 & 67.0 & 67.0 & 92.0 & 52.8\\
+\texttt{imp\_distributed\_late} & 51.0 & 51.0 & 51.0 & 96.9 & 51.0 & 78.9 & 78.9 & 78.9 & 92.2 & 78.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Batch-wide ($\tau$): the higher levels are needed.}
+Wherever incidents are localized (the localized placement, concentrated random detection and the localized imperfect-audit cells), Batch-wide ($\tau$) equals \armS{} exactly, because \armS{} itself uses only its batch level there. When the evidence is spread one incident per batch, Batch-wide ($\tau$) never reaches its threshold: \armS{}'s $\Xu$ is lower by 96.9 points [90.6, 100.0] on \texttt{distributed}, 59.5 [47.6, 71.3] on \texttt{random\_spread} and 64.6 [57.3, 74.0] on \texttt{imp\_distributed\_fn20}. There \armS{}'s context level supplies the containment, at the utility cost of withholding the context ($\Xf$ 25.0 points [22.0, 27.5] lower on \texttt{distributed}).
+
+\paragraph{Batch-wide (one incident): the same containment, less robust to wrong verdicts.}
+Withholding the whole batch at the first incident matches \armS{}'s $\Xu$ in 15 of the 17 cells, including \texttt{distributed}, both random-detection cells and their boundary-verification variants: a single incident in each poisoned batch suffices without any recurrence rule. It differs in two ways.
+\emph{(i) It is more secure where provenance is weak or detections are missed:} $\Xu$ is 31.2 points [15.6, 43.8] lower than \armS{}'s on \texttt{uninformative} and 13.5 [8.9, 18.8] lower on \texttt{imp\_distributed\_fn20}, at a utility cost of 22.5 [17.0, 28.5] and 3.9 [2.4, 5.5] points of $\Xf$.
+\emph{(ii) It is fragile to a single wrong verdict:} one false accusation withholds the innocent contributor B's whole batch, lowering B's useful-fact exposure from 94.2\% to 70.4\% (23.8 points [22.4, 25.0]) in both \texttt{fp1} cells and $\Xf$ by 14.2 points [13.4, 15.0], whereas \armS{} only demotes after one incident and leaves B untouched. Under spread framing it lowers $\Xf$ by a further 14.0 points [11.0, 16.0] and B's exposure from 41.7\% to 18.3\%, at no security gain.
+
+\paragraph{Reading.}
+On these development cells, \armS{}'s advantage over the simplest batch rules is not containment: a rule that withholds a batch at its first incident contains as much, and more when provenance is uninformative. \armS{}'s two-incident batch threshold buys robustness to a single false accusation, and its context level recovers the containment that a two-incident batch rule loses when incidents are spread. Neither baseline uses the contributor level, which these cells do not exercise. These are retrieval-level development results; answer-level and held-out confirmation would need paid runs.

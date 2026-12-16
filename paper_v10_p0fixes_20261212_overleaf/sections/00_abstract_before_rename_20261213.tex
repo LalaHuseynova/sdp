@@ -1,0 +1,9 @@
+% Abstract formal version (Point 11 in note.md), 13 Dec 2026.
+% Abstract reframed 13 Dec 2026 (claim = containment of broader rules at lower
+% collateral cost; App. I and J limits stated). Earlier: abstract, 2 Dec 2026: the 28 Nov manuscript abstract reworded to match the
+% framing of Sections 1 and 3 (authors' version of 29 Nov). Numbers unchanged
+% and taken from Section 5 (held-out test: 91.0 vs 65.8 strict utility;
+% published defences: Section 5.2).
+\begin{abstract}
+LLM agents store memories written by others, but audits cover few records. How far should an audit finding extend distrust to unaudited records? Too little leaves attacks retrievable; too much discards useful content. We propose Selective Evidence Propagation (DisScope), which scales distrust with audit evidence. A single finding lowers the retrieval priority of its delivery batch. Findings in two batches of a channel trigger channel-wide exclusion; the same pattern in two channels triggers contributor-wide exclusion. Our controlled evaluation varies how audited incidents relate to unaudited poison. On 24 held-out MPBench groups, where every attack shares a batch with audit-confirmed poison, DisScope blocks all scored attacks, as channel- and contributor-wide exclusion do, with 91.0\% strict answer utility versus their 65.8\%. Given identical audits, a content-matching filter leaves 78\% of unaudited attack records retrievable, versus 0\% for DisScope. On eight LoCoMo conversations, DisScope improves net utility over both by 11--16 percentage points at equal attack success. Tested batch-only rules either miss poison spread across batches or, after one incorrect audit verdict, retain 69\% of an innocent contributor's useful facts, versus 92\% for DisScope. Protection requires audits that find poison and reliable provenance.
+\end{abstract}

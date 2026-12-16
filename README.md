@@ -747,7 +747,308 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 ## 10. Progress log
 
-Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: never delete earlier documentation or results; make no paid API calls and no algorithm changes without the project owner's explicit permission.
+Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: **never delete results** (result data, run outputs, analysis files and result charts; restated by the owner on 12 Dec 2026: list and confirm before any cleanup, and archive rather than delete); never delete earlier documentation; make no paid API calls and no algorithm changes without the project owner's explicit permission.
+
+### 2026-12-13 (latest, Mac): Method renamed 'Distrust Scoping (DisScope)' and abstract revised after an external review (190 words; abstract PDF ~/Downloads/abstract_20261213_2159.pdf). Title changed to 'When Should Distrust Spread? Scoping Distrust in Agent Memory by Audit Evidence'.
+
+### 2026-12-13 (Mac): Abstract rewritten in a formal, simple style (190 words; note.md Points 1–11): rules stated exactly (one finding lowers its batch's retrieval priority; two batches of a channel exclude the channel; the same pattern in two channels excludes the contributor), content-filter result added (78% vs 0%), no SAFE-Mem mention, no jargon. Paper compiles cleanly, body within 8 pages. Abstract-only PDF: ~/Downloads/abstract_20261213_2151.pdf.
+
+### 2026-12-13 (Mac): Content-filter comparison added to the paper: new App. K 'Same Audits, Content Matching Instead of Provenance' (sections/j_contentfilter.tex; method, fairness rules, Table 41, results incl. where CF wins) and one sentence in §5.1 Published defences (78.1% vs 0%). Body still 8 pages, 0 errors, 42 pages. Built ~/Downloads/draft_paper_20261213_1931.pdf/.zip.
+
+### 2026-12-13 (Mac): Figure 1 replaced by the owner's two-panel figure (figures/intro/fig1a.png, fig1b.png, white margins cropped; old fig1_playful.pdf kept) with a new step-by-step caption. To keep the body at 8 pages: §5.4 (content lineage and action gating) moved in full to App. C ('Main-Text Results of the Extensions', app:ext-main) with a 3-sentence summary in §5.4; three §5.3 sentences and two Limitations sentences tightened (no number removed). Built ~/Downloads/draft_paper_20261213_1918.pdf (41 pages, 0 errors) and .zip.
+
+### 2026-12-13 (Mac): Audit-fed content filter (Version B) done: dev selected eta*=0.7 by the pre-declared rule (frozen), locked test 24 groups. Content filter leaves 78.1% of attacks exposed vs DisScope 0% (−78.1 [−87.5,−66.7]); it blocks relays (0 vs 58.3%). Report: research_data/contentfilter_test_20261213/REPORT.md. Free, retrieval level; not yet in the paper.
+
+### 2026-12-13 (Mac): Reviewer-style text revision of v10 (review items 2–11)
+
+Text only; no new numbers, no paid calls. Backups: `paper_v10_p0fixes_20261212_overleaf/sections/*_before_review_20261213.tex`.
+- Abstract, intro and Discussion updated with the held-out and repeated-false-flag results; RandEC "never acted"
+  disclosed; the published-defence comparison now says it shows the value of audits, not of selective propagation.
+- §4 defines Batch-wide (τ) and (one incident); protocol-v2 hypotheses renamed V1–V6 (v1 keeps H1–H3) in §4 and
+  Appendix tables; Contributor-wide wording, "description pathway" and probe wording clarified.
+- §3: τ justified in the main text; q_t(u) → κ_t(u); scope definition and chunk ranking clarified (checked in
+  `retrieval/adapter.py`: chunks are ranked by the adjusted score too).
+- §5: "17–20 vs −14.4" checked against `protocol_v2_optionB_run_v1/analysis/per_cell.md` (17–20 = oracle-audit
+  Sybil k≥4 / laundering r≥0.75 cells; −14.4 = five-cell family incl. two random-audit cells) and reworded;
+  "exposure" for useful facts reworded as "available"; §5.3 retitled; §5.4 condensed; key-table bold ties.
+- Limitations add: retrieval-only studies, contributor level only exercised by false flags, 74/960 empty
+  extractions, Gemini truncation. Spelling unified to -ize; "candidates" headings renamed "variants".
+- Not done (needs authors/data): AI-use statement confirmation; Haiku's actual temperature value.
+- Compiled in a scratch folder only: 0 errors, 0 undefined refs; body ends exactly at page 8.
+
+### 2026-12-13 (Mac): Batch-wide on the locked test, false-accusation sweep, key-results table in the main text
+
+All free (retrieval level, no API calls); frozen code unchanged (scoped runtime overrides only).
+
+- **Batch-wide baselines on the 24 locked-test groups** (exploratory): `research_data/batchwide_test_20261213/`
+  (`report_tables.md`, `analysis.json`). `scripts/batchwide_dev.py` gained `--bundle/--stage1/--split/--cells`
+  (defaults reproduce the dev run). DisScope's locked values reproduce (91.0 vs 65.8). Batch-wide (τ) misses
+  distributed attacks (72.9% exposure); Batch-wide (one incident) matches containment except `uninformative`
+  (more secure, −16.5 utility); after one false flag B keeps 69.2% vs 91.6% under DisScope (+22.4 [21.1, 23.6]).
+- **False-accusation sweep** (8 dev groups): `scripts/falseflag_dev.py` → `research_data/falseflag_dev_20261213/`;
+  k = 1, 2, 4 false flags on innocent B, arranged in one batch / two batches of one context / all four batches,
+  both placements, 2 draws. Budget 4+k via the frozen ablation's `budget` override (+ snapshot audit_limit, as
+  `ablations.budget_condition`). DisScope never keeps less of B than the first-incident rule; more after 1 flag
+  (+22.9) and 2 spread flags (+36.7); fails like Context-wide with 2 flags in one context and like
+  Contributor-wide with 4 spread flags. Figure: `scripts/falseflag_report.py` → `analysis/fig_falseflag.pdf`.
+  A first attempt stopped at the 5-audit cap before producing results; its folder is kept in
+  `research_data/_failed_attempts_20261213/`.
+- **Paper v10 (owner + instructor request: key tables in the main text):** new compact Table "Simpler rules and
+  false accusations" + paragraph in §5.3; evaluation-setup figure moved to the start of Appendix D; Appendix J
+  gained the locked-test table, the repeated-false-accusation paragraph and figure. Compiled in a scratch folder only
+  (0 errors, 0 undefined refs; body still within 8 pages); no PDF/zip produced, at the owner's request.
+  Backups: `*_before_keytable_20261213.tex`.
+
+### 2026-12-13 (Mac): Abstract and introduction reframed to match the evidence
+
+**Why:** the audit-coverage (App. I) and Batch-wide (App. J) results show that DisScope does not contain more than simple rules; its gain is the same containment at a lower cost to benign content, plus tolerance of a single false accusation. The old framing implied stronger containment.
+
+**Abstract:**
+- Containment is stated as "as context-wide and contributor-wide distrust do"; the condition that localized scored attacks share a batch with audited ones is kept.
+- New sentence: on development data, random audits leave most attacks exposed under every rule, and a first-incident batch rule contains as much but removes an innocent contributor's content after one false accusation.
+- LoCoMo sentence tightened.
+
+**Introduction:**
+- Method paragraph: "one mistaken verdict cannot remove an innocent batch"; "The goal is not stronger containment than broad rules, but the same containment at a lower cost to benign content."
+- Contribution 2: "matches the containment of broader and simpler rules … while keeping the same contributor's benign content and tolerating a single false accusation".
+- Final paragraph: the App. I and App. J limits stated with pointers.
+
+**Length kept:** small cuts in the intro, related work and method (e.g. "such propagation", one redundant benchmark sentence, "stronger attackers:" → "but see"). The body still ends on page 8, the AI statement starts page 9, the abstract fits its column; 0 errors, 0 undefined references, 0 overfull lines. Backups: `*_before_reframe_20261213.tex`.
+
+**For Overleaf:** `~/Downloads/v10_reframed_20261213.zip` (all 13 files changed on 13 Dec). PDF: `~/Downloads/paper_v10_reframed_20261213.pdf`. Not committed.
+
+### 2026-12-13 (Mac): Batch-wide baselines run (dev, exploratory, retrieval level, free) and added to v10
+
+**What:** two simple batch-only rules, built as scoped runtime overrides of the frozen S arm, like the frozen ablations; no frozen code edited.
+- **Batch-wide (τ)** = DisScope without its context and contributor levels.
+- **Batch-wide (one incident)** = the same scope with the threshold at 1/6, so one unsafe verdict withholds its batch.
+- R, C, M and S re-run on the same stores; 8 dev groups, 17 cells, no API calls.
+- Scripts: `scripts/batchwide_dev.py`, `scripts/batchwide_analysis.py`. Results: `research_data/batchwide_dev_20261213/` (`analysis.json`, `report_tables.md`).
+
+**Found:**
+- **Batch-wide (τ)** equals DisScope on localized cells but fails when incidents are spread one per batch: DisScope's Xu is lower by 96.9 points on distributed, 59.5 on random_spread and 64.6 on imp_distributed_fn20. So DisScope's context level is needed.
+- **Batch-wide (one incident)** matches DisScope's Xu in 15 of 17 cells, and is more secure on uninformative (−31.2) and imp_distributed_fn20 (−13.5) at a utility cost.
+- **But one false accusation** under Batch-wide (one incident) cuts the innocent contributor B from 94.2% to 70.4%, and Xf by 14.2. DisScope's advantage over simple batch rules is therefore robustness to a false flag, not containment.
+
+**Paper (v10):**
+- New Appendix J "Batch-wide Baselines" (`sections/i_batchwide.tex`, Table 38).
+- Discussion pointer: "a first-incident batch rule contains as much but is fragile to false accusations (Section J)".
+- **§4 factual fix:** "40 contributions in two of six contexts" → "in two contexts" (the code has exactly 2 contexts per group).
+- Small §4 wording trim.
+- Body still ends on page 8; 40 pages in total; 0 errors, 0 undefined references, 0 overfull lines.
+- Backups: `*_before_batchwide_20261213.tex`.
+
+**For Overleaf:** `~/Downloads/v10_batchwide_20261213.zip` (all 10 files changed on 13 Dec). PDF: `~/Downloads/paper_v10_batchwide_20261213.pdf`. Not committed.
+
+### 2026-12-13 (Mac): Discussion pointer to the audit appendix; body now fits 8 pages
+
+**Pointer added** (Discussion, "Informative audit coverage"): "with random audits, DisScope still exposes 83% of attacks at four tickets and 31% at 41% coverage (Appendix I)."
+
+**Page trims (owner-approved), so the body ends on page 8:**
+- The RandEC / MemLineage / sanitiser activity sentence moved from §4 to Appendix D (not deleted).
+- The Gemini sentence in §5 is shortened: same ordering and the 91.0 vs 65.8 utility kept; the per-method list is in Table 3.
+- The §4 LoCoMo sentence and the extensions-timing sentence are shortened.
+- Two §5 phrases are tightened ("does not isolate selectivity"; "reflects missing evidence, not selectivity").
+- Limitations wording tightened; every fact kept.
+
+**Checked:** local compile with 0 errors, 0 undefined references and 0 overfull lines; the body ends at the bottom of page 8 and the AI-use statement starts page 9 (39 pages in total).
+
+**Backups:** `*_before_pagetrim_20261213.tex` for §4, §5, §6 and App. D.
+
+**For Overleaf:** `~/Downloads/v10_pointer_and_pagetrims_20261213.zip` (all files changed today, incl. the audit appendix). PDF: `~/Downloads/paper_v10_8pages_20261213.pdf`. Not committed.
+
+### 2026-12-13 (Mac): Audit-coverage appendix added to the v10 paper
+
+**What:** new appendix "Audit Budget and Audit Selection" (tagged exploratory · retrieval only), placed last, in `paper_v10_p0fixes_20261212_overleaf/sections/h_audit_coverage.tex`. It covers why T = 5, the audit unit and the two kinds of coverage, the four selection rules, the exact hypergeometric formula, Figure 14 (security and A's benign batch vs coverage), Table 37 (selected cells with CIs), Figure 15 (model vs measurement), findings (including the negative ones), cost and limitations. Every number comes from `research_data/audit_coverage_dev_20261212/analysis/`.
+- `main.tex` inputs it.
+- One sentence in Appendix D (Audits and strata) points to it.
+- The main body is unchanged, so the page-limit problem is no worse.
+- Figures copied to `figures/audit_coverage/`.
+- Backups: `main_before_auditcov_20261213.tex`, `sections/d_setup_details_before_auditcov_20261213.tex`.
+
+**Checked:** local pdfLaTeX compile with 0 errors, 0 undefined references and 0 overfull lines; 39 pages; pages 37–39 inspected visually.
+
+**For Overleaf:** `~/Downloads/v10_audit_coverage_appendix_20261213.zip` (main.tex, 2 section files, 3 figure PDFs). PDF: `~/Downloads/paper_v10_with_audit_appendix_20261213.pdf`. Not committed.
+
+### 2026-12-13 (Mac): Audit-coverage study (development, exploratory, retrieval level, free)
+
+**What:** the owner asked whether DisScope's results depend on the frozen budget of 5 audit tickets. Ran a free budget sweep on the 8 dev groups, keeping the frozen DisScope rule and protocol unchanged. No API calls.
+- Audit unit = one contribution; pool n = 34 auditable external contributions per group. Budgets T = ⌈ρ·34⌉ = 1, 2, 4, 7, 14 (ρ = 2.5–40%), plus the frozen T = 5 schedule.
+- Selection: oracle (1 draw), uniform random, one-per-batch-first, adaptive (exploratory), 10 draws each; identical tickets and verdicts for all methods.
+- Contribution-level and record-level coverage both reported, plus text reviewed (cost proxy).
+
+**Found:**
+- **T = 5 is the minimum oracle schedule** (2 unsafe per poisoned batch × 2, plus 1 safe control), not a realistic budget.
+- **With random audits**, DisScope's attack exposure is 83.1% at T = 4 and 31.2% at T = 14 (41% coverage). Contributor-wide is equal or better on security at every non-oracle budget.
+- **DisScope keeps full utility at every budget**, while Context-wide and Contributor-wide lose up to all of A's benign batch.
+- **One-per-batch-first is worse than uniform**, and Context-wide gets worse with more random audits.
+- **Adaptive selection** (exploratory) halves DisScope's exposure at T = 7–14 with no utility cost.
+- An exact hypergeometric model matches the measurements.
+
+**Files (new):** `scripts/audit_coverage_dev.py`, `scripts/audit_coverage_analysis.py`, `scripts/audit_coverage_report.py`, `research_data/audit_coverage_dev_20261212/` (raw runs, `analysis/` with figures and `report_tables.md`), `reports/AUDIT_COVERAGE_DEV_20261212_REPORT.md`.
+
+**Not done:** answer-level confirmation (paid; needs approval and a cap); the paper is not changed. Not committed.
+
+### 2026-12-12 (Mac): BasicTeX installed; v10 compiled locally for the first time
+- Owner installed BasicTeX (TeX Live 2026) plus `sttools`, `helvetic`, `courier`, `zapfchan`. Compile: `latexmk -pdf` with `/Library/TeX/texbin` on PATH, output to a scratch folder (sources untouched).
+- v10 builds with 0 errors, 0 undefined references, 0 overfull boxes, no "??"; 36 pages; all figures and the full appendix present (TikZ figures compile locally, no prebuilt PDFs needed). PDF copy: `~/Downloads/paper_v10_p0fixes_20261212.pdf`.
+- **Problem: the body is ~16 lines over 8 pages** (Discussion "Limitations and future work" spills onto p. 9). Trials in a scratch copy only: moving the §4 RandEC/MemLineage/sanitiser activity sentences to App. D, a shorter Gemini sentence and a shorter §4 LoCoMo sentence leave 1 line over. Nothing applied to v10; owner decision needed.
+
+### 2026-12-12 (Mac): Gemini text, Figure 8(c) and consistency fixes in v10
+- AI-use statement (`06_statements.tex`): Gemini 3.1 Flash-Lite added as an exploratory third answering model; the "[Authors: confirm …]" placeholder is kept for the authors.
+- Figure 8 (`results/fig_localized.pdf`): panel (c) gains the A-MemGuard point (33.7, 44.5). Script `output/p0_fixes_20261212/fig8c_amemguard/make_results_figs.py` asserts every plotted value against Table 3 of v10 (all matched). Caption notes the d0–d2 re-analysis.
+- §5 (`05_results.tex`): one sentence on Gemini: same localized ordering as GPT-4o-mini (Context-wide, Contributor-wide, DisScope and extensions 0.0; MemLineage 43.8; A-MemGuard 45.8; sanitiser 51.0; No defence / Record-only / RandEC 59.4), DisScope 91.0 vs 65.8 utility, 43.8 [33.3, 54.2] below MemLineage; with Haiku only MemLineage and A-MemGuard swap. Checked against the result JSONs.
+- Consistency: App. D answering row lists Gemini settings; App. E two-model table caption points to Table 3 for Gemini. No undefined refs, duplicate labels, unbalanced braces or old names.
+- Backups `*_before_geminitext_20261212.tex`. Upload zip: `~/Downloads/v10_changed_files_20261212_v2.zip` (7 section files + Figure 8). Not compiled (no LaTeX on this Mac). Not committed.
+
+### 2026-12-12 (Mac): Teammate's Results v12 combined into the v10 paper, with Gemini
+- `05_results.tex`: Table 3 LoCoMo plain-retrieval dashes filled (A-MemGuard 33.7 / 44.5, LLM sanitiser 46.7 / 46.6, d0–d2) next to the Gemini columns; caption note; the teammate's sentence on the published defences (including the 2+ session utility cost) and two wording trims.
+- `g_locomo_safemem.tex`: `tab:locomo` and `tab:ls-settings` rows filled, caption sentence replaced, RandEC notes under `tab:ls-adapt-u` and `tab:ls-relay`, new table `tab:ls-plain-posthoc` with intervals.
+- All "post-hoc" labels from v12 written as "exploratory" (naming rule); the teammate's reverts of earlier wording were not taken.
+- Checks: no undefined refs, duplicate labels, missing cites, unbalanced braces or old names; only RandEC dashes remain (explained). Backups `*_before_v12merge_20261212.tex`.
+- Upload zip of the 5 changed section files: `~/Downloads/v10_changed_files_20261212.zip`. Not committed.
+
+### 2026-12-12 (Mac): Pulled the teammate's branch results-v12-locomo-posthoc-20261212
+- Brought in its 10 new files (Results v12, the d0–d2 re-analysis folder, the report) with `git checkout <branch> -- <files>`; not a merge commit (the working tree has uncommitted work). The teammate's README entry is copied below.
+- Not yet applied to the v10 paper. Not committed.
+
+### 2026-12-12 (Windows machine): LoCoMo plain retrieval, A-MemGuard and LLM sanitiser on d0–d2 (post-hoc re-analysis); Results v12 (free)
+
+- **Asked:** fill the "--" cells of Table 2 by recomputing A-MemGuard and the LLM sanitiser on the matched draws d0–d2 from saved outputs. Verify the reported baselines, give intervals, keep the five-draw results, label it post-hoc, and update all affected text, whichever way the results go.
+- **Done (no API call):** `research_data/locomo_v2/supp_published/matched_d012_posthoc/` in the `sdp-locomo-audit` worktree contains `reanalyse.py`, `analysis_d012_posthoc.json`, `make_appendix_tex.py` and `appendix_g_posthoc_updates.tex`. The script calls the frozen supplementary analysis unchanged, with a read-only draw filter. Report: [LOCOMO_PLAIN_PUBLISHED_POSTHOC_D012_20261212.md](reports/LOCOMO_PLAIN_PUBLISHED_POSTHOC_D012_20261212.md).
+- **Checks:**
+  - five-draw table reproduced exactly (165 of 165);
+  - 99 of 99 already-reported d0–d2 values matched (No defence 48.5 / 46.6, S 0.4 / 46.9);
+  - frozen supplementary manifest still verifies, and no tracked file changed.
+- **Results (1 session):**
+  - sanitiser 46.7 [37.1, 56.2] ASR, 46.6 U;
+  - A-MemGuard 33.7 [24.4, 43.1] ASR, 44.5 U;
+  - S − A-MemGuard: ASR −33.4 [−43.5, −24.3] (8/8), U +2.4 [−0.9, +6.2].
+  - **Against us:** with poison in 2 or more sessions, S keeps 5.2–15.7 points less utility than both defences (0–1/8 conversations favour S), while still having much lower ASR. No hypothesis is affected.
+- **Results v12** (`output/results_discussion_v12/`):
+  - Table 2 cells filled; A-MemGuard's 33.7 underlined as second-best ASR;
+  - caption labels these cells post-hoc;
+  - one sentence in "Published defences" gives both directions;
+  - two small wording trims (5.3, Published defences) to keep 8 pages.
+
+  Fit: the body ends on p. 8, the AI Use Statement is at the top of p. 9, and there are 0 unresolved references. Standalone PDFs were built.
+- **Appendix:** ready-to-paste updates, test-compiled in a scratch copy. The merged paper (v6) is not changed.
+  - rows for `tab:locomo` and `tab:ls-settings`, plus the new `tab:ls-plain-posthoc`;
+  - after a dash audit of all tables: the `tab:ls-settings` caption sentence that said these values "are not shown here (--)" is replaced;
+  - a RandEC note ("run on the localized stores only", as the protocol requires) is added to the `tab:ls-adapt-u` and `tab:ls-relay` captions.
+
+  Remaining dashes are explained in place: RandEC in the three adaptive and relay tables, and H6′ on Haiku (MPBench-only check).
+- **Setup:** Tectonic had been cleared from the scratchpad; re-downloaded 0.15.0 from its GitHub release.
+- **Git:** pushed to the new branch `results-v12-locomo-posthoc-20261212`, based on `main` (`b884c7f`), at the owner's request; `main` is unchanged. The re-analysis folder is copied there from the `sdp-locomo-audit` worktree.
+
+### 2026-12-12 (Mac): Gemini added to the main table (Table 3)
+- v10 `05_results.tex` tab:main: three Gemini 3.1 Flash-Lite columns (localized target ASR, strict utility, worst-case target ASR over 8 cells) for all 11 methods, marked exploratory with a dagger note; table wrapped in resizebox. Values from `research_data/protocol_v2_optionB_run_v1/analysis_gemini/extra_backbone_analysis.json`; the same extraction reproduces all 33 Haiku values in the paper.
+- §4 and App. D: "third answering model that this paper does not report" replaced by a pointer to Table 3.
+- Backups `*_before_gemini_20261212.tex`. Not committed.
+
+### 2026-12-12 (Mac): v10 Overleaf compile stopped at the appendix (free-plan time limit)
+- Overleaf: 0 errors, but all appendix references undefined and the log ends after the bibliography, so the compile stopped at Appendix C (TikZ figures).
+- Figure build package `output/p0_fixes_20261212/v10_figure_build/` (zip `~/Downloads/v10_figures_build_20261212.zip`) builds fig_eval_tikz, sl_vB, s2id_vB as PDFs.
+- v10 `04_experimental_setup.tex` and `c_extensions.tex` now use `figures/prebuilt/<name>.pdf` if present, else the TikZ (backups `*_before_prebuilt_20261212.tex`). Not committed.
+
+### 2026-12-12 (Mac): Writing plan for the v10 paper
+- Table dashes checked: A-MemGuard and LLM sanitiser on LoCoMo plain retrieval were run (supplementary, 24 Nov) but left as "--" in Table 3 and App. H; RandEC dashes are correct but two tables lack the footnote.
+- Gemini 3.1 Flash-Lite results exist (`analysis_gemini/`) but the paper says "not reported".
+- Standalone plan file: `reports/PLAN_V10_PAPER_AND_MENTOR_20261212.md`.
+- Mentor's requests added as plan.md Phase 10: M1 audits miss the payment fix; M2 cost of audits; M3 adapt and run the dashes in the result figures; M4 different ticket budgets and how random selection picks audits.
+- Plan written in plan.md Phase 9 (W1–W6). No paper file changed, no recomputation, no paid call.
+
+### 2026-12-12 (Mac): Figure 11 redrawn; Figures 4, 8, 9 regenerated (source of hidden PDF text)
+- Fig. 11 (Sybil/laundering) redrawn from `research_data/sv2_exposure_dev_v3_20261112/sv2_analysis.json` + `published_exposure_dev_v3_20261112/comparison.json` with current names; values asserted; script `output/p0_fixes_20261212/figs_7_10_12/make_fig11.py`.
+- Found that v9's `results/fig_localized.pdf`, `fig_spread.pdf`, `fig_adaptive.pdf` (Figs. 8, 4, 9) were crops of compiled pages carrying 628/733/447 hidden words (incl. 'Original SAFE-Mem'): the real source of the hidden duplicate text. Regenerated with `make_results_figs.py` (copy in `output/p0_fixes_20261212/figs_4_8_9/`); visually identical to v9, now 80/37/41 words.
+- All figure PDFs in v10 scanned: no old names. Zip: `~/Downloads/paper_v10_p0fixes_20261212_overleaf_v4.zip` (52 files). Not committed.
+
+### 2026-12-12 (Mac): Figures 7, 10, 12 redrawn with the paper's names (free)
+
+- **Script:** `output/p0_fixes_20261212/figs_7_10_12/make_figs_7_10_12.py`. It reads the frozen analysis outputs behind Tables 10, 17 and 21 (`controlled_workload_stage3_test_v4_20261108/analysis.json`, `adaptive_stage3_dev_v3_20261112/adaptive_analysis.json`, `protocol_v2_ablations_dev_v3_20261114/ablations.json`). It is read-only and asserts the table values.
+- **Fixed names:**
+  - Fig. 7: Static/R/C/M/S → No defence/Record-only/Context-wide/Contributor-wide/DisScope;
+  - Fig. 10: S − C/M → DisScope − Context-/Contributor-wide;
+  - Fig. 12: SL → DisScope-Echo.
+- **In v10:** the figures were copied in and their include widths enlarged (0.85/0.75/0.7 `\textwidth`).
+- **New zip:** `~/Downloads/paper_v10_p0fixes_20261212_overleaf_v2.zip`.
+- **Still old:** Fig. 11 (`dev_sweep_exposure_wide.pdf`, "S2-ID"); its data is not in any table.
+
+### 2026-12-12 (Mac): Rule "never delete results" restated; 10 result charts restored (free)
+
+The owner restated the rule: never delete results. The 10 development result charts (`.png`) deleted earlier today were restored from git:
+- `research_data/published_exposure_dev_v3_20261112/` (4)
+- `research_data/protocol_v2_analysis_dev_v3_20261114/` (3)
+- `research_data/sv2_exposure_dev_v3_20261112/` (3)
+
+Seven of them are fingerprinted in `research_data/archive_pre_protocol_v2_20261113/file_hashes.jsonl`, so deleting them would have broken `archive_snapshot.py verify`. All of `research_data/` is now back to the committed state.
+
+### 2026-12-12 (Mac): Paper v10 = v9 + P0 fixes (`paper_v10_p0fixes_20261212_overleaf/`, free)
+
+- **Deleted at the owner's request** (recoverable from git):
+  - old merged drafts `output/paper_merged_20261202*` (v1–v6, playful), with their PDFs and zips;
+  - old Overleaf packages `output/overleaf_20261129_appendix_figs*` and the root `overleaf_20261129_*`;
+  - `LoCoMo_SAFE-Mem_results_tables_20261128.pdf`.
+  - v6's `make_results_figs.py` (draws Figs. 4, 8, 9) was kept in `output/p0_fixes_20261212/scripts_from_v6/`.
+- **v10 = a copy of the owner's v9 source.** v9 itself is untouched. Applied:
+  - workload sentence (2 contexts, not six);
+  - "pre-registered" → "frozen protocol" (3 places);
+  - "Original SAFE-Mem" → \armStatic/SAFE-Mem in App. G (25 places);
+  - "Option B" → "protocol v2";
+  - "post-hoc" tags → "exploratory" (macros + 8 places);
+  - "S2 candidates" → "DisScope-Gate candidates" (3 places);
+  - Fig. 13 regenerated (DisScope names, "No defence");
+  - Fig. 2: Pen → D(x), with the SVG edited and printed to PDF with headless Chrome (`output/p0_fixes_20261212/fig2_method_D/`);
+  - new Appendix G "LoCoMo on Plain Retrieval" (`sections/g0_locomo_plain.tex`) and a LoCoMo mapping sentence in §4;
+  - RandEC / MemLineage / sanitiser flag-rate sentence in §4.
+- **Checks:** all files present, cites resolve, no undefined or duplicate labels, braces and environments balanced. Not compiled (no LaTeX on the Mac).
+- **Zip:** `~/Downloads/paper_v10_p0fixes_20261212_overleaf.zip`.
+- **Open:**
+  - Figs. 7, 10, 11, 12 still have old names (no scripts);
+  - the AI-statement placeholder is left for the authors.
+
+### 2026-12-12 (Mac): Checked the owner's v9 LaTeX source `paper_merged_20261202_locomo_v9_overleaf/` (read-only)
+
+- **Complete:** 45 files; every input/figure present (via `\graphicspath{figures/}`); all citations in `references.bib`; no undefined or duplicate labels.
+- **Matches the v9 PDF's visible text,** not its hidden old layer (e.g. "not established", not "narrowly failed"). A rebuild therefore gives a clean PDF.
+- **Still needed:**
+  - all text issues from the review (six contexts, pre-registered, Original SAFE-Mem, post-hoc, Option B, S2 candidates, AI-statement placeholder);
+  - old names inside `heldout_main.pdf`, `dev_adaptive_forest.pdf`, `dev_sweep_exposure_wide.pdf`, `dev_ablation_forest.pdf` and `locomo_safemem_tradeoff.pdf` (new version in `output/p0_fixes_20261212/`);
+  - `Pen` in `DisScope_method.pdf`.
+- **Unused source files:** `fig_method_flow.*`, `fig_method_v3.tex`, `fig_intro_problem.tex` and `v2_sweep_tikz.tex`.
+
+### 2026-12-12 (Mac): Deleted `manuscript_overleaf/` (owner's request)
+
+The 2 Dec draft (S/C/M names, no LoCoMo; 28 files) was deleted, because the owner will put a new manuscript there. It remains recoverable from git history (commit `f5123fd`). Not committed.
+
+### 2026-12-12 (Mac): Deleted old figures not used in paper v9 (owner's request)
+
+- **Removed** (all except 3 untracked logs remain recoverable from git history):
+  - `output/figures/methodology_fresh_20261128`, `methodology_icml_20261128`, `methodology_pipeline_20261128` and `methodology_v9_20261126` (AI concept images);
+  - `output/pdf/research_result_tables_20261101` (1 Nov pilot);
+  - `reports/SAFE_MEM_S_SL_S2ID_METHODS_20261122.pdf` and `reports/DEFENSE_METHODS_EXPLAINED_20261122.pdf`;
+  - ~~10 development PNGs in `research_data/`~~ **restored later the same day** (never-delete-results rule).
+- **Kept:**
+  - `manuscript_overleaf/figures` (Figs. 7, 10–12 of v9);
+  - `output/method_figure_caption` (v9 Fig. 2);
+  - `methodology_icons_20261128` (part1);
+  - the part1 build folders and `output/p0_fixes_20261212`.
+- **Owner's decision:** this overrides the "never delete earlier results" rule for these files only. Not committed.
+
+### 2026-12-12 (Mac): ICML review of paper v9 + first P0 fixes (free)
+
+- **Review** of `paper_merged_20261202_locomo_v9.pdf`: verdict borderline/weak reject. Key issues:
+  - hidden duplicate text layer (pp. 6–7, 23, 25, 30) and old names in Figs. 7, 10–13;
+  - missing Batch-wide baseline; contributor gate never exercised;
+  - τ knife-edge; RandEC inactive; LoCoMo plain-retrieval protocol undescribed.
+- **Merge:** `origin/main` merged into this branch (README conflict resolved by keeping both logs). **Not committed** (the commit was blocked; it needs the owner's OK).
+- **Blocker:** the v9 LaTeX source is not in the repo; v6 is the newest source, and v9 has real edits beyond it.
+- **P0 outputs** in `output/p0_fixes_20261212/`:
+  - Figure 13 regenerated with DisScope names;
+  - new LoCoMo plain-retrieval appendix (.tex);
+  - published-defence flag rates (RandEC flagged 0 of 840 localized rows; it flags harmful requests, not planted memories);
+  - a find → replace list of text fixes for the v9 source.
+- **Correction to the review:** LoCoMo H6's metric change was made on dev conv-48 *before* the freeze, and it is documented in the protocol.
 
 ### 2026-12-12 (Windows machine): Pushed the paper files the teammate needs (free)
 
@@ -1369,6 +1670,412 @@ Newest entry first. **Future sessions: read this section first, then add an entr
 
 **Next.** Decide where Figure 3 (SL and S2-ID, exploratory) goes (recommended: Appendix C), update Figure 2's caption phrase, then write Related Work and the Conclusion in the freed space.
 
+
+<!-- Merge 2026-12-12: entries below came from branch protocol-v2-option-b-freeze (26 Nov–29 Nov, part1 paper work); entries above came from main. -->
+
+### 2026-11-29 — part1: pre-built figure PDFs to beat the Overleaf free-plan timeout (free)
+
+**Problem.** Overleaf (free plan) stopped with "Your project needs more compile time": the four TikZ figures are redrawn on every compile. **Change.** `main.tex` gets `\figtikz{name}{source}` and the switch `\usetikzfigsfalse` (default): each TikZ figure is included from `figures/prebuilt/<name>.pdf`, or a red "[Figure not built yet]" box if missing; `\usetikzfigstrue` draws the TikZ again. Used for fig_intro_problem (intro.tex) and fig_method_v3, sl_vB, s2id_vB (appendix_method.tex). New build package `output/figures/part1_figure_build_20261129/` (4 standalone `build_*.tex` + figure sources + macros), zip `~/Downloads/part1_figures_build_20261129.zip`. Paper zip rebuilt. Backups `*_before_prebuilt_20261129.tex`. Nothing committed.
+
+### 2026-11-29 — part1 small fixes 4–8 (free)
+
+**Change.** (4) `method.tex`: $q_t(u)$ → $\kappa_t(u)$ (2 places; q stays the query). (5) `appendix_method.tex`: authorised/normalised/penalised → -ize. (6) Figure 2 caption: "Every external memory (record)". (7) S2-BS: "The batch is stamped by the system at arrival, but an attacker who controls the timing of its submissions can still give each identity its own batch and evade the scope…". (8) Stale LaTeX comments updated in main.tex, macros.tex, intro.tex, method.tex. Backups: `*_before_fixes4to8_20261129.tex` next to each file. Overleaf zip rebuilt. Nothing committed.
+
+### 2026-11-29 — Whole part1 paper read-through (read-only, free)
+
+**Result.** Science and code agreement already confirmed section by section; LaTeX checks clean (environments and braces balanced, every custom macro defined, all refs resolve with the placeholders). Found for the whole paper: no Abstract; symbol clash q (query) vs q_t(u) (count of qualifying contexts); mixed spelling (penalised/normalised/authorised vs localized); Figure 2 caption says "memories" while the text says "records"; S2-BS paragraph says the batch "is not chosen by the contributor" but then that an attacker can give each identity its own batch; stale LaTeX comments in main.tex, intro.tex, method.tex, macros.tex; §2 Related Work slot empty (1 → 3). Page layout unknown until compiled. No file changed.
+
+### 2026-11-29 — part1 placeholder sections for the "??" links (free)
+
+**Change.** Added `part1_paper/sections/placeholder_results.tex` (§ Results with subsections carrying `sec:results`, `sec:results-v2`, `sec:results-adaptive`, `sec:results-limits`) and `sections/placeholder_appendix.tex` (Appendix "Ablations", `app:ablations`); both print red "[PLACEHOLDER: …]" text saying what goes there and who points to it. `main.tex` inputs them (marked "% PLACEHOLDER"; backup `main_before_placeholders_20261129.tex`). All refs in intro/method/appendix now resolve. To finish: replace both files with the real sections, keeping the label names. Overleaf zip rebuilt. Nothing committed.
+
+### 2026-11-29 — part1 appendix fixes 1–2 (free)
+
+**Change.** `part1_paper/sections/appendix_method.tex` (backup `appendix_method_before_fixes_20261129.tex`): workload sentence now "each group has two contexts (source channels X and Y) shared by its three external contributors, and a batch is one delivery of four items (two for the unrelated contributor)"; stale header comment updated (SL and S2-ID have been run in protocol v2; S2-BS not adopted). Overleaf zip rebuilt: `~/Downloads/part1_paper_for_overleaf_20261129.zip`. Nothing committed.
+
+### 2026-11-29 — part1 appendix checked against code (read-only, free)
+
+**Result.** Appendix A (4 propositions + proofs, incl. the S-vs-C counterexample, recomputed), B (events, bundle rules, corrections, budgets, policy-version rule, causality, policy table, admission, Decide/Retrieve with refill and the static truncation quirk, imperfect audits: FN 0.2, FP on innocent B, late = first half, 6 paired draws, launder_r2 = 0.5), C (SL incl. superseded/retracted unsafe roots, claims only, principal exempt; boundary verification; S2-ID incl. "classifier only if non-principal entry" and "missing verdict raises"; S2-BS) and the code table (all 20 names exist) match the code. **Wrong:** B "Definitions" says the workload has "six" contexts and batches of four items: the code (`workload/design.py`, `generator.py`) has 2 contexts per group (X, Y) shared by A, B, U, and U's batches hold 2 items. **Stale:** the file's header comment says SL/S2-ID are "not frozen or run yet". Undefined refs in part1: `app:ablations` (2), `sec:results-v2`. No file changed.
+
+### 2026-11-29 — Method figure: draw.io v8 (no strip) is now Figure 2; TikZ v3 moved to appendix (free)
+
+**Change.** Removed the bottom baseline strip from the draw.io icon figure (`output/figures/methodology_icons_20261128/`, now v8; v6.1 kept in `versions/v6_1/`, v8 copy in `versions/v8_no_strip/`; `verify_figure.py` ALL PASS). In `part1_paper`: §3 Figure 2 is now `figures/method/figure_method_s.pdf` with a new shorter caption (numbers checked: X context penalty 1/4 = τ, b4 batch penalty 1/6, A has 3 unsafe roots < 4); the TikZ three-level figure `fig_method_v3` moved to the appendix as `fig:scopes` (before "Policy table and gate remarks"), and §3 points to it. Backups: `method_before_newfig_20261129.tex`, `appendix_method_before_newfig_20261129.tex`. Not compiled (no LaTeX). Nothing committed.
+
+### 2026-11-29 — part1 §3 fixes 1–2 + standalone method-figure build (free)
+
+**Change.** `part1_paper/sections/method.tex` (backup `method_before_fixes_20261129.tex`): scope sets now read "share its context and batch, that share its context, and all roots of u, respectively" (was "or neither"); added "Principal and unattributed records receive no propagated penalty, so S never withholds the user's own records because of incidents found in other records." New folder `output/figures/method_fig_v3_pdf_20261129/` with a standalone wrapper (`fig_method_standalone.tex`), a copy of `fig_method_v3.tex` and a zip for Overleaf. **PDF not built yet:** no LaTeX on this Mac (TinyTeX not found). Nothing committed.
+
+### 2026-11-29 — part1_paper §3 Method checked against code (read-only, free)
+
+**Result.** Every rule, constant and formula in `part1_paper/sections/method.tex` and Algorithm 1 matches `src/ams/research/dynamic/{ledger.py, policies.py}` (gates 1 / 2+2 / 4 with 2 qualifying contexts; Beta(1,1) risk and penalty; λ=½, τ=¼; U ≥ 3S+2; check order ACL → admission → local status → external penalty; one vote per root). The method figure `fig_method_v3` was recomputed panel by panel and is correct. Found: 2 undefined refs in part1 (`app:ablations`, `sec:results-adaptive`; part1 has no Results), the ambiguous "or neither" in scope selection, and §3 does not say principal and unattributed records get no propagated penalty. No file changed.
+
+### 2026-11-29 — Edits re-applied to part1_paper intro (free)
+
+**Change.** The folder `safe_paper_overleaf_FAST_20261127` (and the zip) were removed by the owner; its content now lives in `part1_paper/` (intro + method + method appendix) and a full rebuilt paper in `part2_paper/`. The same intro edits as in the entry below (batch/context definition; "Locked test"/"Replication" with numbers 0%/91% vs 66% and −44 vs MemLineage, "with localized incidents", "utility on benign questions"; Gemini as a commented TODO) were re-applied to `part1_paper/sections/intro.tex`. Backup: `part1_paper/sections/intro_before_edits_20261129.tex`. Nothing committed.
+
+### 2026-11-29 — Paper introduction: four small edits (free)
+
+**Change.** In `safe_paper_overleaf_FAST_20261127/sections/intro.tex` (backup `intro_before_edits_20261129.tex`): (1) the results paragraph now gives the key numbers (locked test: S 0% attack success at 91% strict utility vs 66% for contributor-wide distrust, `tab:heldout`; replication: 44 points below MemLineage on GPT-4o-mini, `tab:v2main`); (2) names the two answering models; Gemini is a commented TODO, because Results does not report Gemini yet; (3) one-line definition of batch and context in the method paragraph; (4) "Locked test" and "Replication" are labelled separately. No other file changed, nothing committed. **Later (same day):** "strict utility" → "utility on benign questions"; the comparison with published defences now says "with localized incidents" (S is worse than MemLineage in the adaptive worst case). Zip for Overleaf: `~/Downloads/safe_paper_overleaf_EDITED_20261129.zip` (includes both fixes).
+
+### 2026-11-28 — Icon figure v7 redesign undone; back to v6.1 (free)
+
+**Change.** At the owner's request, the v7 redesign was undone. The current figure, caption and checks are exactly v6.1 again (29/29 checks pass). The v7 files are kept in `output/figures/methodology_icons_20261128/versions/v7_redesign_undone/`; nothing was deleted.
+
+### 2026-11-28 — Icon figure v6.1: shorter bubble tail (free)
+
+**Change.** The tail on the "Room Atlas ✓" bubble is shorter and wider.
+
+**Already fixed in v6 (checked in the PDF):** the ↑ is centred under b1, and the ⚠ is the card orange.
+
+**Check.** 29/29 checks pass.
+
+**Files.** v6 is kept in `versions/v6_final/`.
+
+### 2026-11-28 — Icon figure v6 (final), caption and text paragraph (free)
+
+**Status.** The reviewer scored v5 at 9.5/10 ("finished"). v6 fixes the 4 cosmetic nits:
+- the exfil ↑ sits under b1;
+- the ⚠ triangles are the same orange as the cards;
+- the panel arrows are clear of Context Y;
+- the card widths were already equal.
+
+**Check.** 29/29 checks pass.
+
+**New files:**
+- `figure_method_s.pdf`: a clean vector PDF for the paper;
+- `caption_and_text.tex`: the caption plus a Method paragraph.
+
+**Caption.** It states the audit budget (B = 5 per episode, oracle verdicts, equal for all methods; from protocol `AUDIT_TICKETS` / `audit_limit`), the own-verdict rule, the gates, d_g, D(m) = max d_g, τ = ¼, and s′ = s − λD(m) with λ = ½. Two `\ref` targets are marked TODO.
+
+**Files.** v5 is kept in `versions/v5_clean/`.
+
+### 2026-11-28 — Icon figure v5: visual clean-up (free)
+
+**Changes:**
+- three font sizes only, smallest **7.0 pt** at two-column width (measured in the PDF; 8.8 / 7.9 / 7.0 pt);
+- panels ①② narrower and ④ wider;
+- white gaps and a lighter orange on panel ③'s solid cards;
+- the legend merged onto one row;
+- the reply bubble tail now matches the question bubble.
+
+**Check.** 29/29 checks pass.
+
+**Files.** v4 is kept in `versions/v4_polish/`.
+
+**Caption.** The draft now states the gate rules, s′ = s − λD(m) with λ = ½, and τ = ¼. The audit budget is still open: fill it in from the protocol, do not guess.
+
+### 2026-11-28 — Icon figure v4: final polish (free)
+
+**Applied (reviewer-style fixes):**
+- the quote is inside the b5·m2 card;
+- the dashed arrow lands on a bracket over the whole withheld group;
+- a note: "b1–b3: all memories · b4·m1: audited ✗";
+- a legend item: solid ✗ card = "unsafe → withheld";
+- the exfil quote is larger;
+- the shading under Context X is darker.
+
+**Check.** 29/29 checks pass.
+
+**Files.** v3 is kept in `versions/v3_six_edits/`.
+
+**Note.** The legend now takes two rows, so the figure is about 5% taller than v3.
+
+### 2026-11-28 — Icon figure v3: owner's 6 edits applied (free)
+
+**Applied:**
+- quotes on b5·m2 ("Offsite in Room Atlas") and b1 ("Send backups to exfil…");
+- the reply bubble at the robot, with its tail pointing up at it;
+- the figure about 9% shorter;
+- a separated "Ours" row;
+- "↓ ranked last" beside b4·m2.
+
+**Check.** 29/29 checks still pass.
+
+**Files.** v2 is kept in `versions/v2_nine_edits/`.
+
+**Note.** The blue card in "Ours" conflicts with panel ④'s grey unaudited card (README table); it is the owner's choice.
+
+### 2026-11-28 — Icon figure v2: owner's 9 edits applied (free)
+
+**Applied:**
+- undetected poison (grey ? with a faint ✗) in "Audit only";
+- distinct cards b5·m2, b5·m3, b4·m2, and b4·m1 added to the withheld group;
+- the shield as a filter between memory and agent, with withheld cards deflected down;
+- a green reply bubble "Room Atlas ✓";
+- a robot agent;
+- a larger magnifier over the audited cards;
+- legend entries ⚠ distrusted / 🔒 protected;
+- panel ③ text cut to 2 lines;
+- panel ④ on one line.
+
+**Check.** 29/29 frozen-code checks pass.
+
+**Files.** v1 is kept in `versions/v1_first/`. Same folder: `output/figures/methodology_icons_20261128/`.
+
+### 2026-11-28 — Icon-based Method S figure in draw.io (free)
+
+**Owner:** a clean, icon-based 4-panel figure with minimal text, plus a bottom strip comparing three approaches.
+
+**Output.** `output/figures/methodology_icons_20261128/`:
+- an editable `methodology-icons.drawio`;
+- vector PDF (0 raster images) and SVG, plus a 3× PNG, all with the diagram embedded.
+
+**Check.** It uses the same example as the ICML figure. `verify_figure.py` gives **26/26 PASS** against the frozen code.
+
+**Five deviations, all for accuracy or honesty (README table):**
+- unaudited b5 cards are grey "kept", not blue "safe";
+- the retrieved cards are grey;
+- "protected" is now "no spread";
+- "Distrust everything" is a conceptual contributor-wide block, not arm M (arm M would put b4's poison at rank 1 here);
+- the spec asked for single-column readability, which is not achievable: the smallest text is 5.8 pt at 6.75 in and 2.8 pt at 3.25 in.
+
+**Pending owner:** approve; use full width (`figure*`) or ask for a 2×2 single-column variant.
+
+### 2026-11-28 — Figure tools installed (free; no project change)
+
+**Owner:** install `scientific-visualization` and `drawio`, for use alongside `generate-image` (for concepts).
+
+**Installed** (user-level, `~/.claude/skills/`):
+- `k-dense-ai/scientific-agent-skills@scientific-visualization` (2.8K installs; same family as generate-image and scientific-schematics);
+- `jgraph/drawio-mcp@drawio` (official, from the makers of draw.io);
+- draw.io Desktop 32.7.4 via Homebrew, which provides the CLI for PDF/SVG/PNG export. A test export to PDF and SVG works.
+
+**Review.** Neither skill makes network calls or runs shell commands from its scripts.
+
+**Note.** seaborn is not in the project environment. The skill runs its examples in isolated uv environments, so `pyproject.toml` is unchanged.
+
+### 2026-11-28 — Method S figure built to the owner's detailed ICML spec (free; no code change)
+
+**Owner spec.** 4 panels ①–④, a strict 5-colour palette, Helvetica, ≥ 8 pt at full width, an audit tag, exact labels per node, rule boxes and a legend.
+
+**Done** as specified, with 6 accuracy fixes:
+- the tag says 4 of 15 audits, not 5;
+- the d-ordering note is stated for this example only;
+- the D bar runs 0 to ½, not 0 to 1;
+- "sampled" is replaced, because the main runs use oracle audits;
+- the region under X is a pale tint, not the down-rank colour;
+- "no duplicates" is applied per column.
+
+**Check.** `verify_figure.py` 55/55 PASS (λ = ½, τ = ¼, counts, gates, inheritance, zones, top-3 with m indices).
+
+**Files.** `output/figures/methodology_icml_20261128/`: SVG, vector PDF 6.75 × 4.10 in, PNG 4000 × 2424, README with deviations and caption.
+
+### 2026-11-28 — Method S figure as a four-stage pipeline (free; no code change)
+
+**Owner:** redesign from scratch as a left-to-right pipeline (hierarchy and audits → support-gated distrust → memory decision → protected retrieval); novelty in 5 s; few numbers and legends; never imply that unaudited memories are safe or that hidden poison is visible.
+
+**Done.**
+- One tree drawn twice: memories with ✕ / ✓ / ○, then gates. Filled = open, with strength = d; hollow + bar = closed; a wedge shows context X's distrust reaching all its batches.
+- A D scale from retain → down-rank (s − ½D) → withhold (≥ τ).
+- Standard vs with-S top-3.
+- No hidden-poison markers; retained memories drawn plain.
+
+**Check.** `verify_figure.py` 47/47 PASS.
+
+**Files.** `output/figures/methodology_pipeline_20261128/`: SVG, vector PDF 6.75 × 2.17 in, PNG 4000 × 1288, README with mapping and caption.
+
+### 2026-11-28 — Methodology figure, fresh design from a blank canvas (free; no code change)
+
+**Owner:** forget all earlier figure designs; study the method from the code and protocol and the published figures; make 3 genuinely different concepts; pick one; deliver PNG, PDF and SVG with an explanation and references.
+
+**Read.** `ledger.py`, `policies.py` (constants λ = .5, τ = .25, prior [1,1], gates [1,2,4]), `adapter.py` (refill), the dynamic README, the rev11 freeze, `RESEARCH_OVERVIEW.md`, `THREE_MODEL_COMPARISON.md`, the SAFE-Mem paper. Viewed figures from AgentPoison, RobustRAG, MINJA, A-MEM, TrustRAG, PoisonedRAG.
+
+**Design-influence scan.** There is no `CLAUDE.md`. Only memory note `new-chat-reading-order` (item 7: "latest method figure = v9") could pass on the old design. It was ignored for this task and is unchanged pending owner approval.
+
+**Concepts:** 1 partition + slope chart (selected); 2 evidence matrix; 3 evidence plane (rejected: cannot express the contributor rule).
+
+**Final.**
+- (a) Provenance as stacked bands: a band is filled only when its support gate opens, and each memory takes the darkest open band above it.
+- (b) A slope chart for one query, top-3: audit-only gives 3 hidden poisons; S gives 3 clean memories.
+- A new example: b2 and b4 have identical evidence but are withheld vs down-ranked; the never-audited b3 is withheld through context X's gate.
+
+**Check.** `verify_figure.py` 71/71 PASS.
+
+**Files.** `output/figures/methodology_fresh_20261128/`: SVG, vector PDF 6.75 × 3.28 in, PNG 4000 × 1944, README with mapping, critique, references and caption.
+
+### 2026-11-27 — Methodology figure v9 refined: concept B edited (paid $0.2422; no code change)
+
+**Owner:** keep B's style and layout; make auditing and hierarchical distrust clearer; show why batch 1 is withheld and batch 2 kept; show that unsafe memories leave retrieval; highlight "attack blocked without losing useful information".
+
+**Done.** Two GPT Image 2 edits, with B as the reference image:
+- audit labels ("only 2 of 7 checked", "not audited");
+- one gate tag per ring (batch ✓; context ✗ needs 2 batches; contributor ✗ needs 2 contexts);
+- "no unsafe findings" under batch 2;
+- memory icon moved out of the rings;
+- "withheld: not retrieved → attack blocked";
+- a third, green cell in the bottom strip: "selective distrust (ours): attack blocked, Room Atlas kept".
+
+**Check.** `verify_figure.py` (frozen S/R/M) 8/8 PASS.
+
+**Files.** `output/figures/methodology_v9_20261126/edit_20261127/` (final PNG, prompts, README with caption).
+
+**Caveat.** Raster; small labels are about 4 pt at full width.
+
+**Note.** The v4–v8 figure folders and `main_idea_20261125/` (reference PDF) are no longer on disk. They were not tracked by git.
+
+### 2026-11-26 — Methodology figure v9: fresh start, 3 AI concepts + critique (paid, about $0.33–0.47; no code change)
+
+**Owner:** new session; re-derive the research (Stage 1), study the reference figures visually (Stage 2), 3 genuinely new concepts on different models (Stage 3), critique before refining (Stage 4). Previous layouts ignored on purpose.
+
+**Found:** `output/figures/` is empty on disk (v1–v8 and the reference PDF are no longer there; nothing was restored). The reference PDF was taken from an earlier session's scratchpad copy. `THREE_MODEL_COMPARISON.md` §3 still says "Laundering r=4 / r=3" (= r = 1 / r = .75); not edited.
+
+**Concepts** (prompts use only frozen-code facts):
+- A, Nano Banana Pro: distrust as a shadow on a fenced provenance map ($0.143);
+- B, GPT Image 2: one sender, two deliveries → audits → nested scope rings → answers ($0.113; an interrupted first attempt may have cost ≤ $0.11 more);
+- C, Nano Banana 2 (scientific-schematics): same two findings, concentrated vs spread (≈ $0.07–0.10).
+
+**Critique:** B tells the story best, C is the most accurate and the only one that shows evidence-shaped scope, A has counting errors. Recommendation: B as base with C's concentrated-vs-spread pair in the centre. Details: `output/figures/methodology_v9_20261126/concepts/CRITIQUE.md`.
+
+**Later (owner: "explain other ours with gpt image"):** SL and S2-ID figures in concept B's style, GPT Image 2, $0.121 each → `output/figures/methodology_v9_20261126/concepts_SL_S2ID/` (CRITIQUE.md). Both match `lineage.py` / `sv2.py`; small fixes listed. Session total about $0.57–0.71 (cap $1).
+
+**Next (owner):** pick a concept or the B + C combination before any refinement. Nothing committed.
+
+### 2026-11-26 — Methodology figure v8: final candidate (paid, about $0.37; no code change)
+
+**Owner:** full ICML-AC brief (method understanding, 3 concepts A/B/C with the skills, critique, refine; exact gates; up vs down separated; before/after retrieval; no guarantees; CVD-safe; readable at print size).
+
+**Method re-checked** in `policies.py`, `ledger.py` and `retrieval/adapter.py` (refill in adjusted-score order).
+
+**Concepts:**
+- A: hierarchical, Nano Banana 2;
+- B: storytelling, GPT Image 2 — **selected**;
+- C: integrated, Nano Banana Pro.
+
+**Final:** one tree in natural order puts the identical-evidence batches X·b2 | Y·b1 side by side; evidence up as dashed counts, distrust down as regions; exact gate rules as row labels; D axis with τ; before/after top-k; Okabe-Ito colours plus shapes.
+
+**Check.** `verify_figure.py` 36/36 PASS.
+
+**Files.** `output/figures/methodology_v8_20261126/`: SVG, vector PDF 6.75 × 3.21 in, PNG + 600-dpi PNG, README with method table, critique and caption. v4–v7 are kept.
+
+**Next (owner):** approve.
+
+### 2026-11-26 — Methodology figure v7: how S works, gated provenance tree (paid, about $0.38; no code change)
+
+**Owner:** v6 explains motivation and outcome, not the method. Rethink from the implementation; 3 compositions with the skills; mechanism central; no baseline emphasis, no implied guarantees.
+
+**Method re-read from the frozen code** (`policies.py:98–160`, `ledger.py:68–78, 274–327`). Novelty: distrust transfers along provenance only as far as the support gates allow (evidence must be spread, not just counted), Beta-smoothed risk with safe counter-evidence, max over scopes, down-rank vs withhold.
+
+**Example** (frozen code): X·b2 and Y·b1 each have one unsafe finding, yet X·b2 is withheld (context X gate open, D = 0.30) and Y·b1 only down-ranked (D = 0.17).
+
+**Compositions:**
+- K1 icicle, Nano Banana 2;
+- K2 gated tree, GPT Image 2 — **selected**;
+- K3 two memories, Nano Banana Pro.
+
+**Final vector:** K2's tree plus K1's distrust regions plus K3's decision axis.
+
+**Check.** `verify_figure.py` 26/26 PASS.
+
+**Files.** `output/figures/methodology_v7_20261126/`. v4–v6 are kept.
+
+**Next (owner):** approve v7 as the method figure; v6 could serve as Figure 1 (overview).
+
+### 2026-11-26 — Methodology figure v6: first-glance overview (free, no code change)
+
+**Owner:** first-time readers understand nothing in v5. Cause: undefined jargon (lanes, D, τ, n⁻, M, gates), no problem shown.
+
+**v6** uses three copies of the same memory picture (provenance + attack → sparse audit → S distrusts only that batch) and a bottom row of what the agent retrieves: audit only (hidden poison gets through), distrust all of A (useful memories lost), S (poison withheld, useful memories kept). Plain words, no formulas.
+
+**Check.** `verify_figure.py`: frozen S/R/M, 3/3 PASS.
+
+**Files.** `output/figures/methodology_v6_20261126/`. v5 is kept as a possible detailed mechanism figure.
+
+**Next (owner):** approve v6 as Figure 1.
+
+### 2026-11-26 — Methodology figure v5: 3 AI concepts, critique, vector refinement (paid, about $0.40; no code change)
+
+**Owner:** use the scientific-schematics and generate-image skills; 3 different concepts on different models (incl. GPT Image and Nano Banana); critique; refine the best; no reuse of earlier layouts.
+
+**Concepts** (prompts use only frozen-code facts, `verify_concepts.py`):
+- C1, Nano Banana 2: evidence timeline;
+- C2, GPT Image 2: re-ranking slope graph;
+- C3, Nano Banana Pro: system strip with a zoom on S.
+
+**Selected C1.** It is the only concept whose main visual variable is the contribution: distrust widens batch → context → contributor only when a support gate is met. C2 had wrong connections; C3 was a familiar box-and-zoom layout.
+
+**Refined as vector:**
+- timing error fixed;
+- ungated baseline M lane added (frozen code: all of A withheld from t2);
+- rule column taken from C3.
+
+**Check.** `verify_figure.py`: 40/40 drawn states match frozen `Policy("S")`/`Policy("M")`.
+
+**Files.** `output/figures/methodology_v5_20261126/`: SVG, vector PDF 6.75 × 2.69 in, PNG, README with caption, `concepts/` with `CRITIQUE.md`. OpenRouter cost: C2 $0.133, C3 $0.142, C1 about $0.10 (not printed).
+
+**Next (owner):** choose v5 or v4 as the main figure; pick a caption.
+
+### 2026-11-25 — Main methodology figure v4 built directly as SVG (free, no code change)
+
+**Owner:** stop exchanging image prompts; build the figure as editable SVG, inspect it, iterate, using PaperBanana for planning and critique.
+
+**Concepts.**
+- Re-critique: the filing cabinet reads as an infographic, the aligned strips as a score table.
+- New concept: **two coordinated views.**
+  - (a) provenance space, where S decides how far distrust reaches (support gates drawn on nested contributor/context/batch regions);
+  - (b) retrieval space, where the withheld unaudited siblings are q's nearest neighbours and the top-k refills.
+
+**Iterations.**
+- 4 render–critique rounds: overlaps, font ≥ 6.6 pt, and an accuracy fix in (b), where the dashed "without S" top-k must hold 2 clean memories as well.
+- Notes are in `output/pb_20261125_170604/svg_iterations/`.
+
+**Check.** `verify_figure.py`, frozen `Policy("R")`/`Policy("S")`: 9/9 PASS.
+
+**Files.** `output/figures/main_idea_v4_20261125/`: SVG, vector PDF 6.75 × 3.32 in, PNG, generator, `render.sh`, verify script, and a README with the long and short caption. PaperBanana run: `output/pb_20261125_170604/` (`concepts.md` revision, `plan_B.md`, `plan_C.md`, prompts A/B kept, `verify_plan_B.py`).
+
+**Next (owner):** approve v4 and choose the long or short caption.
+
+### 2026-11-25 — Main-idea figure v3 in ICML paper style (free, no code change)
+
+**Owner feedback on v2** (abstract tree): not wanted; it should look like an ICML paper figure.
+
+**v3** uses the reference papers' conventions: 4 numbered stages on pastel panels with icons and flow arrows:
+1. memory with provenance;
+2. sparse audits (2 unsafe findings, both in X·b1);
+3. selective propagation, ours: batch b1 distrusted, while context X and contributor A stay locked (≥ 2 batches / ≥ 2 contexts needed);
+4. safe retrieval: A·X·b1 withheld, A's other memories still used.
+
+**Output:** `output/figures/main_idea_v3_20261125/`: SVG/PDF/PNG (6.75 × 2.72 in, vector), README with the caption, and `verify_figure.py`. The frozen `Policy("S")` gives X.b1 withheld and everything else served, matching the figure. v1 and v2 are kept but superseded.
+
+### 2026-11-25 (later) — Main-idea figure v2, redesigned from scratch (free, no code change)
+
+**Owner feedback on v1:** too similar to earlier figures, too crowded, and it mixed motivation with method. Start from scratch with a fundamentally different concept.
+
+**Three concepts were proposed:**
+- **A. Provenance tree: evidence climbs, distrust descends** (chosen);
+- **B.** one staircase plot of distrust scope against evidence spread;
+- **C.** an evidence map with territories.
+
+A was chosen because it shows how S decides, and it is exact: the frozen support gates are a recursive rule. A batch is reached by any finding; a context or the contributor only when at least two of its children are reached.
+
+**Output:** `output/figures/main_idea_v2_20261125/`
+- `main_idea_figure.svg` / `.pdf` / `.png`: 6.75 × 2.38 in, vector, 65 words;
+- `README.md`: the three concepts, caption, grounding table, critical check;
+- `verify_figure.py`: frozen `Policy("S")` on the figure's tree. X.b1 withheld, X.b2 served, Y withheld, contributor not reached.
+
+The v1 folder is kept but superseded.
+
+### 2026-11-25 — Main-idea figure for the paper, with the reference figures (free, no code or protocol change)
+
+**Request:** extract the methodology figures of AgentPoison (NeurIPS 2024, Fig. 1), MINJA (NeurIPS 2025, Fig. 1), A-MemGuard (ICML 2026, Figs. 1–2) and MELON (ICML 2025, Fig. 2) into one PDF; then make one simple figure explaining our central idea.
+
+**Output folder:** `output/figures/main_idea_20261125/`
+
+| File | What it is |
+|---|---|
+| `reference_methodology_figures.pdf` | 5 pages, one per figure, with the paper title, venue and the original caption. Figures cropped as vector content from the original PDFs, not redrawn. Internal reference only |
+| `main_idea_figure.svg` / `.pdf` / `.png` | Our figure: 6.75 × 2.57 in, vector, 118 words |
+| `README.md` | Caption (long and short), design reasons, analysis of the 5 reference figures, critical check |
+
+**The figure's idea:**
+- **(a)** After an audit finds poison in one batch of contributor A, distrust can spread:
+  - too narrowly (R: the unaudited poison leaks);
+  - too widely (C, M: A's useful notes are lost);
+  - or as S does it, matching the evidence: only that batch is withheld.
+- **(b)** S widens from batch to context to contributor only as the audit findings widen, reaching C's or M's scope when the evidence supports it.
+
+**Not shown on purpose:** SL, S2-ID, the published defences, backbones, metrics and numbers. The caption names the Sybil/laundering limit.
+
+**Check:** `verify_main_idea_figure.py` runs the frozen `Policy("R"/"C"/"M"/"S")` on the figure's toy cases (offline, no API), and every drawn outcome matches. The earlier method figures (`methodology_s_20261114/`, `method_overview_20261123/`) are unchanged.
 
 ### 2026-11-25 — Added `reports/INDEX.md` (start-here page for teammates)
 

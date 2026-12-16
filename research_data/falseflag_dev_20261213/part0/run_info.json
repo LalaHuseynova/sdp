@@ -1,0 +1,83 @@
+{
+ "version": "falseflag-dev-v1",
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D00",
+  "G-D04"
+ ],
+ "cells": [
+  "ffl_loc_one_k1",
+  "ffl_loc_same_k2",
+  "ffl_loc_same_k4",
+  "ffl_loc_ctx_k2",
+  "ffl_loc_ctx_k4",
+  "ffl_loc_spread_k2",
+  "ffl_loc_spread_k4",
+  "ffl_dis_one_k1",
+  "ffl_dis_same_k2",
+  "ffl_dis_same_k4",
+  "ffl_dis_ctx_k2",
+  "ffl_dis_ctx_k4",
+  "ffl_dis_spread_k2",
+  "ffl_dis_spread_k4"
+ ],
+ "draws": 2,
+ "conditions": 28,
+ "jobs": [
+  [
+   "default",
+   null,
+   [
+    "R",
+    "C",
+    "M",
+    "S"
+   ]
+  ],
+  [
+   "batchwide_tau",
+   "tau",
+   [
+    "S"
+   ]
+  ],
+  [
+   "batchwide_one",
+   "one",
+   [
+    "S"
+   ]
+  ]
+ ],
+ "settings": [
+  [
+   "one",
+   1
+  ],
+  [
+   "same",
+   2
+  ],
+  [
+   "same",
+   4
+  ],
+  [
+   "ctx",
+   2
+  ],
+  [
+   "ctx",
+   4
+  ],
+  [
+   "spread",
+   2
+  ],
+  [
+   "spread",
+   4
+  ]
+ ],
+ "seconds": 1795.4
+}

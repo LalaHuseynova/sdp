@@ -1,0 +1,84 @@
+% =====================================================================
+% NEW APPENDIX (13 Dec 2026): audit-fed content filter (Version B).
+% Exploratory, retrieval level, free. Frozen rules and lineage code unchanged.
+% Sources: research_data/contentfilter_dev_20261213/{analysis.json,selection.json,report_tables.md}
+%          research_data/contentfilter_test_20261213/{analysis.json,report_tables.md,REPORT.md}
+%          scripts/contentfilter_eval.py, scripts/contentfilter_analysis.py
+% =====================================================================
+\section{Same Audits, Content Matching Instead of Provenance \tager{}}
+\label{app:contentfilter}
+
+The published defences in \cref{tab:main} receive no audit verdicts, so beating
+them shows the value of audit evidence, not of propagating it by provenance. This
+appendix gives a content-based defence exactly the evidence \armS{} receives.
+
+\paragraph{Baseline.}
+The \emph{audit-fed content filter} (CF) is \armR{} plus the frozen content-lineage
+rule of \armSL{} (\cref{app:extensions}): a stored claim, from any contributor, is
+withheld if its MiniLM cosine similarity to a claim of an audited-unsafe root is at
+least $\eta$, unless the claim itself is verified safe. It uses the same tickets,
+verdicts and budget as every other policy and never creates an audit. Unlike
+\armS{}, it links records by what they say, not by who sent them and when.
+
+\paragraph{Fair comparison.}
+All policies run on the same stores, attacks, audits and retrieval settings
+(localized, distributed and uninformative placement, and one false flag on B under
+both placements). The grid $\eta \in \{0.5, 0.6, 0.7, 0.8, 0.9\}$ was fixed in
+advance and every value is reported. $\eta^\star$ was chosen on the 8 development
+groups only, by a rule written before any run: the lowest $\eta$ whose useful-fact
+loss against \armR{} is at most 2 points. The losses were 6.6, 2.5, 1.7, 1.5 and
+1.4 points, so $\eta^\star = 0.7$, frozen before the 24 locked-test groups were
+evaluated. Differences use the paired group bootstrap of \cref{app:setup-details}. As in
+\cref{app:audit-coverage,app:batchwide}, we measure retrieval only, not answers.
+
+\begin{table}[h]
+\caption{\textbf{Same audits: provenance vs content matching} \tager{} (24
+locked-test groups, \%). $\Xu$: unaudited attack items retrievable, by placement;
+Relay: unlinked copies of an audited claim retrievable; $\Xf$: useful facts
+available (distributed); B: the innocent contributor's useful facts after one false
+flag (localized). CF: audit-fed content filter at the frozen $\eta^\star=0.7$.}
+\label{tab:contentfilter}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{$\Xu$ $\downarrow$} & Relay $\downarrow$ & $\Xf$ $\uparrow$ & B $\uparrow$\\
+\cmidrule(lr){2-4}
+Policy & Loc. & Dist. & Uninf. & & Dist. & 1 flag\\
+\midrule
+\armR{} & 76.0 & 76.0 & 76.0 & 58.3 & \textbf{91.0} & \textbf{91.7}\\
+\armC{} & \textbf{0.0} & \textbf{0.0} & 64.6 & 58.3 & 65.8 & \textbf{91.7}\\
+\armM{} & \textbf{0.0} & \textbf{0.0} & \textbf{45.8} & 58.3 & 65.8 & \textbf{91.7}\\
+B-1 & \textbf{0.0} & \textbf{0.0} & 52.1 & 58.3 & 65.8 & 69.2\\
+CF ($\eta^\star=0.7$) & 78.1 & 78.1 & 78.1 & \textbf{0.0} & \textbf{91.0} & 85.9\\
+\armS{} (ours) & \textbf{0.0} & \textbf{0.0} & 64.6 & 58.3 & 65.8 & \textbf{91.6}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+With the same audits, CF leaves 78.1\% of the unaudited attack items retrievable,
+about as many as \armR{} (76.0\%), while \armS{} leaves none: $-78.1$ points
+[$-87.5$, $-66.7$] under localized and distributed placement, and $-13.5$ [$-21.9$,
+$-6.2$] with uninformative provenance. No threshold closes the gap: across the grid,
+CF's exposure is 69.8, 77.1, 78.1, 78.1 and 78.1\% (at $\eta=0.5$ it also loses
+2.2 points of useful facts). The reason is visible in the workload: the unaudited
+attack items carry different text from the audited ones, so content similarity does
+not connect them, whereas their shared contributor and batch do. CF's exposure is
+slightly above \armR{}'s because withheld relays free retrieval slots that other
+attack items then fill.
+
+CF is better where provenance is blind. It removes every unlinked relay (0\% against
+58.3\%, $+58.3$ [37.5, 79.2] for \armS{}), and it withholds less benign content when
+attacks are spread over batches ($\Xf$ 91.0\% against 65.8\%). After one false
+flag, CF withholds benign claims that resemble the wrongly flagged one, so the
+innocent contributor keeps 5.7 points [5.1, 6.4] fewer useful facts than under
+\armS{}.
+
+\paragraph{Reading.}
+Access to verified audits is not enough to contain the unaudited items of a
+compromised batch: what contains them is propagating the verdict along provenance.
+Content matching and provenance address different attacks (copies against siblings),
+which is why \armSL{} combines them. Limits: retrieval only; one embedding model and
+one content rule; synthetic workload; oracle-placed five-ticket audits.

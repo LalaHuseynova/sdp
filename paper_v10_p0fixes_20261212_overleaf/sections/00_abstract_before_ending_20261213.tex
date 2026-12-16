@@ -1,0 +1,10 @@
+% Abstract after external review + rename to Distrust Scoping (note.md Point 12), 13 Dec 2026.
+% Abstract formal version (Point 11 in note.md), 13 Dec 2026.
+% Abstract reframed 13 Dec 2026 (claim = containment of broader rules at lower
+% collateral cost; App. I and J limits stated). Earlier: abstract, 2 Dec 2026: the 28 Nov manuscript abstract reworded to match the
+% framing of Sections 1 and 3 (authors' version of 29 Nov). Numbers unchanged
+% and taken from Section 5 (held-out test: 91.0 vs 65.8 strict utility;
+% published defences: Section 5.2).
+\begin{abstract}
+LLM agents store memories written by others, but audits cover few records. How far should an audit finding extend distrust to unaudited records? Too little leaves attacks retrievable; too much discards useful content. We propose Distrust Scoping (DisScope), which follows each record's provenance: its contributor, channel, and delivery batch. One finding lowers its batch's retrieval rank; two exclude the batch. Findings in two batches of a channel exclude the channel, and this pattern in two channels excludes the contributor. On 24 held-out MPBench groups where audits reach each poisoned batch, DisScope, like channel- and contributor-wide exclusion, lets no attack succeed, but keeps 91.0\% strict answer utility versus their 65.8\%. With identical audits, content matching leaves 78\% of unaudited attack records retrievable. A batch-only rule misses poison spread across batches; excluding at the first finding contains attacks but, after one wrong verdict, keeps 69\% of an innocent contributor's useful facts, versus 92\% for DisScope. On eight LoCoMo conversations, DisScope also keeps more net utility than both broader rules. In exploratory analyses, randomly placed audits leave many attacks retrievable under every rule, and fake identities or relays via other contributors evade DisScope.
+\end{abstract}

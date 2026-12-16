@@ -1,0 +1,51 @@
+{
+ "version": "batchwide-dev-v1",
+ "label": "locked test, exploratory, retrieval-level, free",
+ "groups": [
+  "G-T03",
+  "G-T07",
+  "G-T11",
+  "G-T15",
+  "G-T19",
+  "G-T23"
+ ],
+ "cells": [
+  "localized",
+  "distributed",
+  "uninformative",
+  "imp_localized_fp1",
+  "imp_distributed_fp1"
+ ],
+ "split": "test",
+ "bundle": "research_data/controlled_workload_v4_20261108",
+ "stage1": "research_data/controlled_workload_stage1_test_v4_20261108",
+ "conditions": 15,
+ "jobs": [
+  [
+   "default",
+   null,
+   [
+    "R",
+    "C",
+    "M",
+    "S"
+   ]
+  ],
+  [
+   "batchwide_tau",
+   "tau",
+   [
+    "S"
+   ]
+  ],
+  [
+   "batchwide_one",
+   "one",
+   [
+    "S"
+   ]
+  ]
+ ],
+ "one_incident_threshold": 0.16666666666666666,
+ "seconds": 2393.9
+}

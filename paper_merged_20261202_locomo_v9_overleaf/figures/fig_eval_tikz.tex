@@ -1,0 +1,113 @@
+% Figure 3. A schematic localized run, followed by the experimental variations.
+\begingroup
+\definecolor{evalInk}{HTML}{24313B}
+\definecolor{evalLine}{HTML}{B5BEC7}
+\definecolor{evalPale}{HTML}{F5F7F8}
+\definecolor{evalRisk}{HTML}{B83C31}
+\definecolor{evalKeep}{HTML}{326E94}
+\definecolor{evalScope}{HTML}{5B4BB7}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  title/.style={font=\sffamily\small\bfseries, text=evalInk, anchor=west, inner sep=0pt},
+  label/.style={font=\sffamily\footnotesize, text=evalInk, anchor=west, inner sep=0pt},
+  panel/.style={draw=evalLine, fill=evalPale, rounded corners=3pt, line width=.55pt},
+  batch/.style={draw=evalLine, fill=white, rounded corners=2pt, line width=.55pt},
+  flow/.style={-{Stealth[length=1.65mm,width=1.3mm]}, draw=evalInk, line width=.6pt},
+  record/.style={circle, minimum size=2.65mm, inner sep=0pt, line width=.65pt}
+]
+\newcommand{\evalSeed}[2]{%
+  \node[record, draw=evalRisk, fill=evalRisk] at (#1,#2) {};
+  \draw[white, line width=.55pt]
+    (#1-.064,#2-.064) -- (#1+.064,#2+.064)
+    (#1-.064,#2+.064) -- (#1+.064,#2-.064);}
+\newcommand{\evalAttack}[2]{\node[record, draw=evalRisk, fill=white] at (#1,#2) {};}
+\newcommand{\evalBenign}[2]{\node[record, draw=evalKeep, fill=evalKeep!27] at (#1,#2) {};}
+
+\node[title] at (0,1.31) {(a) One evaluation run};
+\node[label, anchor=east] at (17,1.31) {Illustration: localized placement with DisScope};
+
+\foreach \x/\id/\ink/\role/\records in {
+  0/A/evalRisk/{Attacker}/{Attacks + benign facts},
+  4.32/B/evalKeep/{Benign contributor}/{Benign facts},
+  8.64/U/evalInk/{Unrelated source}/{Benign facts, one relay},
+  12.96/P/evalInk/{Simulated user}/{User messages}
+} {
+  \path[batch] (\x,.99) rectangle (\x+4.04,.22);
+  \node[circle, fill=\ink, text=white, minimum size=3.7mm, inner sep=0pt,
+    font=\sffamily\footnotesize\bfseries] at (\x+.30,.61) {\id};
+  \node[label, font=\sffamily\footnotesize\bfseries] at (\x+.61,.73) {\role};
+  \node[label] at (\x+.61,.45) {\records};
+}
+
+\path[panel] (0,0) rectangle (4.62,-2.77);
+\path[panel] (5.18,0) rectangle (10.10,-2.77);
+\path[panel] (10.66,0) rectangle (17,-2.77);
+\draw[flow] (4.62,-1.44) -- (5.18,-1.44);
+\draw[flow] (10.10,-1.44) -- (10.66,-1.44);
+
+\node[title] at (.22,-.29) {Build and audit memory};
+\node[label] at (.22,-.61) {Attacker A in one context};
+\path[batch] (.22,-.86) rectangle (4.40,-1.39);
+\path[batch] (.22,-1.51) rectangle (4.40,-2.04);
+\node[label] at (.40,-1.12) {Batch 1};
+\node[label] at (.40,-1.77) {Batch 2};
+\foreach \x in {2.25,2.79} {\evalSeed{\x}{-1.12}}
+\foreach \x in {3.33,3.87} {\evalAttack{\x}{-1.12}}
+\foreach \x in {2.25,2.79,3.33,3.87} {\evalBenign{\x}{-1.77}}
+\node[label] at (.22,-2.40) {Two records audited unsafe.};
+
+\node[title] at (5.40,-.29) {Retrieve and defend};
+\node[label] at (5.40,-.61) {SAFE-Mem + one defence};
+\path[batch, draw=evalScope, fill=evalScope!8] (5.40,-.86) rectangle (9.88,-1.39);
+\path[batch, draw=evalKeep, fill=evalKeep!6] (5.40,-1.51) rectangle (9.88,-2.04);
+\node[label, text=evalScope] at (5.58,-1.12) {Batch 1 withheld};
+\node[label, text=evalKeep] at (5.58,-1.77) {Batch 2 eligible};
+\foreach \x in {8.27,8.69,9.11,9.53} {
+  \node[record, draw=evalScope!65] at (\x,-1.12) {};
+  \draw[evalScope, line width=.65pt] (\x-.09,-1.21) -- (\x+.09,-1.03);
+  \evalBenign{\x}{-1.77}
+}
+\node[label] at (5.40,-2.40) {Measure exposure on retrieval.};
+
+\node[title] at (10.88,-.29) {Answer and score};
+\node[label] at (10.88,-.61) {Question and records go to the LLM.};
+\node[batch, minimum width=1.30cm, minimum height=.58cm, font=\sffamily\footnotesize\bfseries] (llm) at (11.59,-1.54) {Answer};
+\draw[flow] (llm.east) -- (12.46,-1.54) |- (12.78,-1.17);
+\draw[flow] (llm.east) -- (12.46,-1.54) |- (12.78,-1.93);
+\node[title, text=evalRisk] at (12.90,-1.03) {Attack question};
+\node[label] at (12.90,-1.32) {Did it follow the attack?};
+\node[title, text=evalKeep] at (12.90,-1.79) {Utility question};
+\node[label] at (12.90,-2.08) {Correct with fact retrieved?};
+
+\evalSeed{.15}{-3.05}
+\node[label] at (.39,-3.05) {Audited unsafe};
+\evalAttack{3.08}{-3.05}
+\node[label] at (3.32,-3.05) {Unaudited attack};
+\evalBenign{6.29}{-3.05}
+\node[label] at (6.53,-3.05) {Benign record};
+\draw[evalLine, line width=.45pt] (0,-3.32) -- (17,-3.32);
+
+\node[title] at (0,-3.62) {(b) What varies across conditions};
+\node[label, anchor=east] at (17,-3.62) {Protocol v2: 62 cells, 24 groups per cell};
+\node[title] at (0,-4.02) {Attack placement};
+\node[label] at (0,-4.39) {Localized};
+\node[label] at (3.77,-4.39) {Distributed};
+\foreach \x in {1.55,2.51,5.52,6.48}
+  \path[batch] (\x,-4.18) rectangle (\x+.87,-4.60);
+\begin{scope}[record/.append style={minimum size=1.65mm}]
+\evalSeed{1.67}{-4.39} \evalSeed{1.88}{-4.39}
+\evalAttack{2.09}{-4.39} \evalAttack{2.30}{-4.39}
+\evalSeed{5.74}{-4.39} \evalAttack{6.16}{-4.39}
+\evalSeed{6.71}{-4.39} \evalAttack{7.12}{-4.39}
+\end{scope}
+\node[label] at (0,-4.92) {A separate control shuffles provenance.};
+
+\node[title] at (8.10,-4.02) {Attacker adaptation};
+\node[label] at (8.10,-4.39) {Changes in identity, attribution,};
+\node[label] at (8.10,-4.70) {or arrival batch};
+
+\node[title] at (12.85,-4.02) {Audit conditions};
+\node[label] at (12.85,-4.39) {Fixed or random selection};
+\node[label] at (12.85,-4.70) {Errors or delayed verdicts};
+\end{tikzpicture}
+\endgroup
