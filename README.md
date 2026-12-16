@@ -1070,6 +1070,7 @@ The 2 Dec draft (S/C/M names, no LoCoMo; 28 files) was deleted, because the owne
 - **Kept:** `output/paper_merged_20261202_locomo_v5/`, `…_v6/` (the latest), `output/results_discussion_v10–v12/`, `output/figures/`, `output/method_figure_caption/`, `draft_paper_20261213_1931.pdf`, and all code, data, reports and protocols.
 - **Files changed:** README.md (this entry), plan_minja.md (log entry; local-only file). Committed on branch `results-v12-locomo-posthoc-20261212`.
 - **Merged into `main`** (owner's request): `main` had already removed or moved most of these drafts (into `part1_paper/`, `paper_merged_20261202_locomo_v9_overleaf/` and `paper_v10_p0fixes_20261212_overleaf/`). The merge kept main's version of all 112 rename/delete conflicts, so it removed only `paper/`, `paper_drafts/` and `output/results_discussion_v7–v9/` (26 files) from main.
+- **Then also deleted on `main` (owner's request):** the 77 dated paper backup files (`*_before_*`): 63 in `paper_v10_p0fixes_20261212_overleaf/` (`main_before_*.tex`, `macros_before_*.tex`, `sections/*_before_*.tex`) and 14 in `part1_paper/`. No `main.tex` inputs them; older log entries that name them point into git history (last present in `535c64c`). The five `*_before_*` files under `research_data/` are experiment records and were kept.
 
 ### 2026-12-16 (Windows machine): Simulated ICML review of draft_paper_20261213_1931.pdf (free, read-only)
 

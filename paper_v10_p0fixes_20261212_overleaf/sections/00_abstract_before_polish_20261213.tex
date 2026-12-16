@@ -1,8 +1,0 @@
-% Abstract reframed 13 Dec 2026 (claim = containment of broader rules at lower
-% collateral cost; App. I and J limits stated). Earlier: abstract, 2 Dec 2026: the 28 Nov manuscript abstract reworded to match the
-% framing of Sections 1 and 3 (authors' version of 29 Nov). Numbers unchanged
-% and taken from Section 5 (held-out test: 91.0 vs 65.8 strict utility;
-% published defences: Section 5.2).
-\begin{abstract}
-LLM agents store memories written by others, but an auditor can check only a few records. When an audit confirms poison, how far should distrust spread to nearby records? Too little leaves the attacker's other records retrievable; too much discards the same source's useful content. We propose Selective Evidence Propagation (\armS), which widens distrust only as evidence grows: from a confirmed record's delivery batch, to its channel when incidents recur across batches, and to the contributor when they recur across channels. We also build an evaluation setup controlling where incidents fall. On 24 held-out MPBench groups, where audits are correct and each attack shares a batch with an audited record, \armS{} blocks every scored attack, as broader rules do, while keeping 91.0\% of useful answers against 65.8\%; results carry over to eight LoCoMo conversations. Withholding a batch at its first incident blocks as much, but one false accusation removes innocent content (69\% vs.\ 92\% kept). In exploratory analyses, random audits leave most attacks exposed under every rule, and attackers evade \armS{} with fake identities, relays through another contributor, or poison placed where audits do not look.
-\end{abstract}
