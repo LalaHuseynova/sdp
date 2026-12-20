@@ -1,0 +1,45 @@
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+\label{sec:failure}
+% v8 draft (6 Dec 2026): owner's proposed text, tightened to fit 8 pages; the
+% threshold placeholder is filled from Appendix E.5 (tau 0.35 -> Xu +.97/+.94).
+% Revised 16 Dec 2026 (second pass): conclusion states the audit-allocation
+% insight; batch-only caveat now in Section 5.1.
+% Revised 20 Dec 2026 (sdp/output/weakness_fixes_20261220/CHANGES.md): claim
+% narrowed to when each rule fits; batch-only rules and the threshold sweep;
+% audit-aware attacker; limitations list the MPBench subset, protocol v2 as a
+% re-analysis, the post-hoc studies and the oracle audits.
+
+A verified incident is evidence about unaudited records only to the extent
+that the attacker's content follows the provenance structure the audits
+sample. Our results therefore support a claim about \emph{when} distrust
+should spread, not a rule that wins everywhere. Separating where the evidence
+supports distrust from whether it establishes compromise lets \armS{} keep
+benign content when incidents are localized, contain incidents spread over
+batches that a two-incident batch rule misses, and absorb a single false flag
+that a first-incident batch rule does not. No rule and threshold dominates
+across placements (\cref{sec:tradeoff}): the same rule contains an attack or
+leaks depending on where audits land, and one audit at the boundary of a
+suspicion moves \armS{} most of the way to the containment of the broader
+rules. Audit allocation and propagation are one problem. Selective
+propagation fits when provenance is informative and the attacker cannot see
+which items were audited; broader distrust fits when it can, and no
+propagation rule survives Sybil identities, laundering or uncovered retrieval
+paths (\cref{sec:lineage}).
+
+\paragraph{Limitations and future work.}
+\label{sec:limits}
+MPBench enters through 102 of its 3{,}241 attacks, those reachable through
+SAFE-Mem's description pathway, so results concern propagation on a targeted
+subset. With 24 groups the minimum detectable effect is 8--21 points; LoCoMo
+has 8 conversations, one attack template and one answering model. Protocol v2
+re-evaluates the same groups, so it is not an independent confirmation; the SAFE-Mem study, both
+extensions, the batch-only rules and the decision-level analysis came after the
+first results, and the last two measure retrieval or decisions, not answers.
+Audits are simulated and, by default, correct and revealed before the first query;
+the judge lacks human validation. Containment is sensitive to the threshold
+(Proposition~\ref{prop:gate}): $\tau=0.35$ needs five unsafe roots with no safe one and returns
+unaudited-target exposure $\Xu$ to 94--97\% on development data
+(\cref{app:ablations}). Future work needs real auditors such as
+MemAudit~\citep{tan2026memaudit}, audit allocation that targets suspicion
+boundaries, and new data with validated judges.

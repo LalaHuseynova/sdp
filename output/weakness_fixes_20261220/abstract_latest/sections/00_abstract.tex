@@ -1,0 +1,11 @@
+% Abstract, 2 Dec 2026: the 28 Nov manuscript abstract reworded to match the
+% framing of Sections 1 and 3 (authors' version of 29 Nov). Numbers unchanged
+% and taken from Section 5 (held-out test: 91.0 vs 65.8 strict utility;
+% published defences: Section 5.1).
+% Revised 16 Dec 2026 (second pass): shorter, contribution-driven; batch-only
+% and construction caveats moved to Section 5.1. No number changed.
+% Revised 20 Dec 2026: batch-only comparison, audit-aware attacker, no rule
+% dominates (sdp/output/weakness_fixes_20261220/CHANGES.md). No number changed.
+\begin{abstract}
+LLM agents store content written by others in persistent memory, and an auditor can verify only a few stored contributions. When an audit confirms a poisoning attempt, how far should distrust spread to the unaudited records around it? Too little leaves the attacker's other records retrievable; too much discards benign content, including the same contributor's. We introduce an evaluation setup that controls where verified incidents fall relative to an attacker's other content, and Selective Evidence Propagation (\armS), which runs on SAFE-Mem and separates suspicion from established compromise: a single incident only lowers the rank of its arrival batch, and distrust widens to the context and the contributor only as incidents recur across them. With trusted provenance and correct audits, \armS{} matches the containment of context- and contributor-wide distrust on a locked MPBench test (no scored attack succeeds; a batch-only rule makes the same decisions) while keeping strict utility at 91.0\% instead of 65.8\%, and keeps 11--16 more points of utility at equal attack success on eight held-out LoCoMo conversations. When incidents spread over batches, its context level contains what a two-incident batch rule misses, and it absorbs a single false flag that a first-incident batch rule does not. Its advantage is set by audit coverage: when poison extends beyond the audited batches, or the attacker sees which items were audited, \armS{} leaks or converges to the broader rules, and no rule and threshold is best in every placement. Sybil identities and laundering defeat all three propagation rules.
+\end{abstract}
