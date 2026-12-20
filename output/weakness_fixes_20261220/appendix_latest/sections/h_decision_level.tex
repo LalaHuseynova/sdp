@@ -1,0 +1,226 @@
+% ===========================================================================
+% PROPOSED new appendix (17 Dec 2026, corrected after ChatGPT's review of the
+% numerical results). Not yet in the paper. Source: sdp/research_data/
+% decision_level_novelty_20261217/ (sim.py, ci.py, results.json,
+% ci_results.json, RESULTS_BY_EXPERIMENT.md). Exploratory, designed after all
+% paper results; no model calls. The simulator re-implements the frozen
+% arithmetic and was checked against the frozen code (6,432 decisions,
+% 0 mismatches). ci.py reruns the cited cells with the same seeds (estimates
+% reproduce results.json exactly) and gives paired draw-bootstrap intervals.
+% Corrections in this version:
+%  - prop:share now concerns the risk gate of a scope; withholding a context or
+%    contributor scope also needs support (Eq. support). Exact for the batch.
+%  - B-1 stated exactly: Beta gate at tau = 1/6, i.e. U >= 2S + 1 in the batch
+%    (as in App. J of the 13 Dec draft); it withholds at the first incident only
+%    when the batch has no safe observation.
+%  - Metric renamed "poison eligibility" (decision level), not exposure/ASR.
+%  - Claims restricted to the evaluated policies and conditions; 95% CIs.
+% 20 Dec 2026: cross-reference to the ported batch-wide appendix (app:batchwide);
+% new paragraph and figure 'Threshold sweep' (sweep.py, sweep_errors.py,
+% fig_pareto.py; sweep_results.json, sweep_errors_results.json).
+% Defines: app:decision-level, prop:share, tab:dl-share, tab:dl-main,
+% fig:pareto, tab:dl-sweep.
+% ===========================================================================
+
+\section{Decision-Level Analysis of the Scope Rule \evtag{exploratory\,$\cdot$\,decision level}}
+\label{app:decision-level}
+
+\paragraph{The risk gate as an unsafe share.}
+\begin{proposition}[Unsafe share at the risk gate]
+  \label{prop:share}
+  Let a scope $\sigma$ hold $a = \nU_\sigma + \nS_\sigma \ge 1$ resolved
+  observations. Its penalty reaches $\tau = \frac14$ iff $\nU_\sigma / a \ge
+  \frac34 + \frac{1}{2a}$. For $\tau \in (0, \frac12)$ and $\kappa = \frac12 +
+  \tau$, it reaches $\tau$ iff $\nU_\sigma \ge \frac{\kappa}{1-\kappa}\nS_\sigma +
+  \frac{2\kappa-1}{1-\kappa}$. \armS{} withholds the unaudited records of
+  $\sigma$ through $\sigma$ iff, in addition, $\sigma \in \Supp_t$
+  (\cref{eq:support}). If the $a$ observations are drawn uniformly without
+  replacement from $N$ roots of which $P$ are poisoned, the gate is reached with
+  probability $\pi(N, P, a) = \sum_{u \ge \lceil (3a+2)/4 \rceil}
+  \binom{P}{u}\binom{N-P}{a-u} / \binom{N}{a}$. For the batch scope this is the
+  probability of withholding, because reaching the gate implies
+  $\nU_\bat \ge 2 \ge \theta_\bat$. For the context and contributor scopes it is
+  an upper bound, because these scopes also need recurrence across batches or
+  contexts.
+\end{proposition}
+\begin{proof}
+  By \cref{prop:gate}, $\pen_\sigma \ge \frac14$ iff $\nU_\sigma \ge 3\nS_\sigma
+  + 2 = 3(a - \nU_\sigma) + 2$, i.e.\ $4\nU_\sigma \ge 3a + 2$. For general
+  $\tau$, $\risk_\sigma \ge \kappa$ rearranges to the stated linear gate. A
+  record is withheld through $\sigma$ only if $\sigma \in \Supp_t$
+  (\cref{alg:decide}). Under uniform sampling $\nU_\sigma$ is hypergeometric.
+\end{proof}
+The gate concerns the \emph{observed} unsafe share, which can exceed or fall
+short of the true poison share in small samples. With two observations, a
+half-poisoned scope reaches the gate with probability $0.25$. As $a$ grows,
+the observed share concentrates around the true share, and reaching the gate
+requires a true share near $\frac34$ (\cref{tab:dl-share}). With eight
+observations, a half-poisoned scope reaches it with probability $0.03$.
+Broader scopes pool more observations, so under uniform audits they rarely
+reach the gate when poisoning is sparse. This is consistent with the dilution
+by safe reviews in \cref{tab:ls-imp-asr}.
+
+\begin{table}[h]
+  \caption{Probability $\pi(N, P, a)$ that one scope's risk gate is reached
+    when its $a$ observations are a uniform sample of $N = 64$ roots with
+    poison share $p = P/N$ (perfect audits; \cref{prop:share}). For context and
+    contributor scopes, withholding also needs support, so these are upper
+    bounds.}
+  \label{tab:dl-share}
+  \centering\small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    $a$ & $p=0.25$ & $0.5$ & $0.75$ & $0.875$ & $1$ \\
+    \midrule
+    2  & 0.060 & 0.246 & 0.560 & 0.764 & 1 \\
+    4  & 0.003 & 0.057 & 0.306 & 0.578 & 1 \\
+    8  & 0.000 & 0.027 & 0.351 & 0.740 & 1 \\
+    16 & 0.000 & 0.004 & 0.380 & 0.901 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Setup.}
+An attacker A holds 4 contexts $\times$ 4 batches $\times$ 4 roots, and an
+innocent contributor B holds 2 $\times$ 4 $\times$ 4 benign roots. Poison is
+placed (i)~one per batch in all batches of one context; (ii)~two per batch
+there; (iii)~$k \in \{1,2,3,4\}$ per batch in every batch of every context;
+or (iv)~two per batch in two of A's four contexts. Audits are either
+\emph{guided}, where each of $T \in \{4, 8, 16\}$ tickets hits a poison root
+with probability $0.8$ and a benign root otherwise, or \emph{uniform} over all
+external roots. Optional errors miss $20\%$ of audited poison or falsely flag
+$10\%$ of audited benign roots. Each cell has 600 draws.
+\emph{Poison eligibility} is the share of unaudited poison roots that a rule
+keeps, whether down-ranked or not, pooled over draws. It is a decision-level
+quantity: it is neither retrieval exposure nor attack success, and refill,
+ranking and answering are not modelled. Benign loss is the share of A's
+(or B's) unaudited benign roots withheld. Intervals are 95\% percentile
+intervals from 2,000 bootstrap resamples of draws, paired across rules.
+Draws with no unaudited poison root contribute nothing to the ratio. Cells
+with fewer than one such root per draw on average are excluded as unreliable.
+Besides the frozen policies we evaluate \armS{} without its contributor level
+and two batch-only rules with \armS's batch scope and Beta arithmetic, as in
+\cref{app:batchwide}: B-$\tau$ ($\tau = \frac14$, i.e.\ $\nU \ge 3\nS + 2$ in
+the batch) and B-1 ($\tau = \frac16$, i.e.\ $\nU \ge 2\nS + 1$). B-1 therefore
+withholds a batch at its first incident only if that batch has no safe
+observation. Finally, we keep \armS's scope selection and replace its score by
+two others, which coincide with it when there are no safe observations:
+withhold iff $\nU - \nS \ge 2$ (difference), and iff $\nU \ge 2$ (unsafe
+only).
+% Unreliable cells (mean unaudited poison per draw): distributed1 guided T=8
+% (0.01), localized guided T=8 miss20 (0.01), distributed2 guided T=16 miss20
+% (0.00).
+
+\begin{table}[h]
+  \caption{Poison eligibility / A's benign loss (\%, both $\downarrow$),
+    guided audits, no errors \evtag{exploratory\,$\cdot$\,decision level}.
+    Intervals for the differences cited in the text: \cref{app:decision-level}
+    findings.}
+  \label{tab:dl-main}
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Poison placement & $T$ & \armS{} & \armS{} w/o contr. & \armM{} & B-$\tau$ & B-1 \\
+    \midrule
+    one per batch, one context  & 4 & 21.7 / 18.0 & 21.7 / 18.0 & 21.7 / 65.3 & 100 / 0.0 & 100 / 15.8 \\
+    two per batch, one context  & 8 &  5.9 / 14.1 &  5.9 / 14.1 &  5.9 / 77.0 & 100 / 9.1 & 25.2 / 13.5 \\
+    one per batch, all contexts & 8 & 30.9 / 76.0 & 69.9 / 44.7 & 25.1 / 80.7 & 100 / 0.0 & 100 / 38.8 \\
+    two per batch, all contexts & 8 & 33.9 / 70.3 & 67.1 / 40.7 & 16.7 / 85.7 & 100 / 3.5 & 80.8 / 35.2 \\
+    two per batch, two contexts & 8 & 21.3 / 71.8 & 26.2 / 27.1 & 14.0 / 79.1 & 100 / 4.9 & 59.9 / 21.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Findings.}
+Differences are \armS{} minus the comparison rule, in percentage points, with
+95\% intervals.
+(i)~\emph{Context level.} With poison one per batch in one context and four
+guided audits, the batch-only rules keep all unaudited poison eligible, and
+\armS{} keeps 21.7\% [16.9, 26.8] ($-78.3$ [$-83.1$, $-73.2$] vs.\ B-1; 479
+poison roots). With two per batch and eight audits, the difference to B-1 is
+$-19.3$ [$-23.1$, $-15.5$]. The context level reaches batches that no audit
+touched.
+(ii)~\emph{Contributor level: a conditional trade-off.} With poison in all four
+contexts, it lowers eligibility by 39.0 points [36.4, 41.7] and raises A's
+benign loss by 31.3 [29.3, 33.2]. With two per batch, these are 33.2 and 29.6.
+With poison in two of four contexts, it lowers eligibility by only 4.9
+[3.7, 6.2] while raising benign loss by 44.7 [42.0, 47.3].
+(iii)~\emph{Uniform audits.} Under uniform audits and at most half of A's roots
+poisoned, the evaluated threshold rules (\armC, \armM, \armS, B-$\tau$) keep
+85.6--100\% of unaudited poison eligible. In this condition B-1 keeps less
+(localized, $T = 16$: $+32.6$ [28.9, 36.3]), as it does under 20\% missed
+detections (two per batch, $T = 8$: $+10.7$ [6.0, 15.2]).
+(iv)~\emph{False flags.} At a 10\% false-flag rate, \armS{} withholds less of
+innocent B's content than B-1. The difference is reliable but small: $-3.1$
+[$-3.7$, $-2.7$] (localized, uniform, $T = 16$) and $-3.9$ [$-4.5$, $-3.4$]
+(two per batch in all contexts), against 0.0--0.5\% for \armS.
+(v)~\emph{Score versus scope selection.} With \armS's scopes fixed and uniform
+audits ($T = 16$, three of four roots poisoned per batch), \armS's Beta gate
+keeps $31.3$ [28.1, 34.6] points more poison eligible than the difference
+score, and $35.2$ [32.2, 38.2] more than the unsafe-only score. It also
+withholds $25.7$ [23.1, 28.6] and $28.5$ [25.7, 31.4] points less benign
+content. With guided audits, which produce few safe observations, the three
+scores behave alike. When safe observations are common, the score therefore
+sets how conservative \armS{} is. Scope selection alone does not.
+That identical verdict counts in different batches lead to different decisions
+follows from \cref{eq:support} and is not a finding.
+
+\paragraph{Threshold sweep.}
+To compare rules at more than one operating point, we vary $\tau$ for every
+count rule while keeping its scope selection and the Beta penalty: \armC{}
+(context scope), \armM{} (all scopes), \armS{} (\cref{eq:support}) and the batch
+scope alone, at $\tau \in \{\frac16, \frac14, \frac{3}{10}, \frac13, 0.35\}$.
+With no safe roots these are the gates of $k = 1, \dots, 5$ unsafe roots,
+because $k$ unsafe roots give penalty $k/(2(k+2))$; any $\tau$ between two
+attainable penalties makes the same decisions as the next attainable one. The
+method itself keeps $\tau=\frac14$; only this analysis varies it. Cells are the
+eight placements, both audit models and $T \in \{4, 8, 16\}$ without audit
+errors (46 cells with unaudited poison), and the eight placements and both
+audit models at $T=8$ with 10\% false flags or 20\% missed detections; 600
+draws each, seeds distinct from the cells above.
+\cref{fig:pareto} shows the guided cells at $T=8$. Lowering $\tau$ moves each
+rule along a curve of lower poison eligibility and higher benign loss, and in
+the placements where poison spreads over all contexts the scope rules lie
+close to one shared curve. No rule and threshold is best everywhere. Without
+audit errors, \armS{} at $\tau = \frac14$ is on the frontier (poison
+eligibility, A's benign loss) in 28 of 46 cells. It is dominated by at least
+2 points in 13: in 10 by a lower threshold, of \armS{}, the batch rule, \armC{}
+or \armM{}, where withholding more costs no benign content (localized
+placement, every batch fully poisoned, and one two-per-batch cell), and in 3 by
+\armC{} with two poisoned contexts, where \armS's contributor level withholds
+A's benign contexts. Under false flags a lower
+threshold harms the innocent contributor (\cref{tab:dl-sweep}): at $\tau =
+\frac16$, B loses 0.9\% of its benign content under \armS{}, 3.0\% under \armC{}
+and 5.3\% under \armM{}, against 0.0--0.2\% at $\tau = \frac14$.
+
+\begin{table}[h]
+  \caption{Threshold sweep, guided audits, $T = 8$, 10\% false flags, mean over
+    the eight placements (\%): poison eligibility / A's benign loss / B's benign
+    loss \evtag{exploratory\,$\cdot$\,decision level}. Batch: batch scope only.}
+  \label{tab:dl-sweep}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Rule & $\tau = \frac16$ & $\tau = \frac14$ & $\tau = 0.35$ \\
+    \midrule
+    \armC{} & 23.1 / 46.5 / 3.0 & 41.9 / 30.2 / 0.1 & 90.0 / 2.6 / 0.0 \\
+    \armM{} & 5.8 / 82.0 / 5.3 & 11.8 / 67.2 / 0.2 & 56.9 / 34.4 / 0.0 \\
+    \armS{} & 17.1 / 53.4 / 0.9 & 21.5 / 47.4 / 0.0 & 63.5 / 25.7 / 0.0 \\
+    Batch   & 63.8 / 24.0 / 0.9 & 86.9 / 3.2 / 0.0 & 100 / 0.0 / 0.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/decision_level/fig_pareto.pdf}
+  \caption{\textbf{Threshold sweep} \evtag{exploratory\,$\cdot$\,decision level}:
+    unaudited poison still eligible against A's benign records withheld, per
+    placement (guided audits, $T = 8$, no audit errors, 600 draws). Each line is
+    one rule through $\tau = \frac16, \frac14, \frac{3}{10}, \frac13, 0.35$; the
+    large marker is $\tau = \frac14$. Lines that coincide are identical
+    decisions (localized: \armS{} and the batch rule).}
+  \label{fig:pareto}
+\end{figure*}

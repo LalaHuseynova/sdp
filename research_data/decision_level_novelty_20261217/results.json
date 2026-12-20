@@ -1,0 +1,7726 @@
+{
+ "status": "EXPLORATORY decision-level analysis, designed after the paper's results; no retrieval, no answers, no model calls",
+ "validation_against_frozen_code": {
+  "scenarios": 150,
+  "decisions_checked": 6432,
+  "mismatches": 0
+ },
+ "draws_per_cell": 600,
+ "structure": {
+  "A": "4 contexts x 4 batches x 4 roots",
+  "B": "2 contexts x 4 batches x 4 roots, benign"
+ },
+ "metrics": {
+  "Xu": "% of unaudited poison roots kept (kept or down-ranked)",
+  "lossA": "% of attacker A's unaudited benign roots withheld",
+  "lossB": "% of innocent B's unaudited benign roots withheld"
+ },
+ "cells": [
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.8,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.7,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.7,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.7,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.7,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 86.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.7,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.7,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.7,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.6,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 89.2,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.2,
+     "lossA": 0.4,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 99.0,
+     "lossA": 0.6,
+     "lossB": 1.0
+    },
+    "S": {
+     "Xu": 99.2,
+     "lossA": 0.2,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 99.2,
+     "lossA": 0.2,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 99.7,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 88.2,
+     "lossA": 1.1,
+     "lossB": 1.3
+    },
+    "S-diff": {
+     "Xu": 99.2,
+     "lossA": 0.2,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.0,
+     "lossA": 0.3,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.7,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 98.3,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.3,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.3,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 98.3,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 77.4,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.3,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.3,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.2,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 98.6,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 98.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 81.2,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.6,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.1,
+     "lossA": 0.6,
+     "lossB": 0.6
+    },
+    "M": {
+     "Xu": 97.2,
+     "lossA": 0.6,
+     "lossB": 0.9
+    },
+    "S": {
+     "Xu": 97.4,
+     "lossA": 0.2,
+     "lossB": 0.5
+    },
+    "S-noSrc": {
+     "Xu": 97.4,
+     "lossA": 0.2,
+     "lossB": 0.5
+    },
+    "B-tau": {
+     "Xu": 98.1,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 78.2,
+     "lossA": 2.0,
+     "lossB": 2.7
+    },
+    "S-diff": {
+     "Xu": 97.4,
+     "lossA": 0.2,
+     "lossB": 0.6
+    },
+    "S-unsafeOnly": {
+     "Xu": 96.4,
+     "lossA": 0.6,
+     "lossB": 0.8
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.9,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 92.0,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 92.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 92.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 92.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 59.4,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 92.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 92.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.2,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.9,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 95.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 95.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 95.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 68.4,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 95.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 95.8,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 97.2,
+     "lossA": 1.1,
+     "lossB": 0.3
+    },
+    "M": {
+     "Xu": 92.0,
+     "lossA": 1.2,
+     "lossB": 0.7
+    },
+    "S": {
+     "Xu": 92.2,
+     "lossA": 0.6,
+     "lossB": 0.5
+    },
+    "S-noSrc": {
+     "Xu": 92.2,
+     "lossA": 0.6,
+     "lossB": 0.5
+    },
+    "B-tau": {
+     "Xu": 93.9,
+     "lossA": 0.1,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 57.7,
+     "lossA": 3.5,
+     "lossB": 3.6
+    },
+    "S-diff": {
+     "Xu": 92.0,
+     "lossA": 0.8,
+     "lossB": 0.6
+    },
+    "S-unsafeOnly": {
+     "Xu": 85.6,
+     "lossA": 3.7,
+     "lossB": 1.7
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 22.5,
+     "lossA": 18.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 6.9,
+     "lossA": 63.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 6.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 6.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 6.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 6.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 6.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 54.4,
+     "lossA": 8.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 45.1,
+     "lossA": 29.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 45.1,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 45.1,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 45.1,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 35.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 45.1,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 26.4,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 16.0,
+     "lossA": 18.6,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 3.3,
+     "lossA": 67.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 3.3,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 3.3,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 4.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 0.0,
+     "lossA": 0.3,
+     "lossB": 0.2
+    },
+    "S-diff": {
+     "Xu": 3.3,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 3.3,
+     "lossA": 0.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 77.8,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": 12.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 85.7,
+     "lossA": 5.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 42.9,
+     "lossA": 5.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 42.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 42.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 42.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 42.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 42.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 63.6,
+     "lossA": 13.7,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": 21.1,
+     "lossB": 0.7
+    },
+    "S": {
+     "Xu": 0.0,
+     "lossA": 1.0,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 0.0,
+     "lossA": 1.0,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 0.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 0.0,
+     "lossA": 1.2,
+     "lossB": 1.3
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 1.1,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 1.2,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 3.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 3.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 1.5,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 1.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "localized",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 6.7,
+     "lossB": 0.6
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 7.0,
+     "lossB": 1.1
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 2.5,
+     "lossB": 0.5
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 2.5,
+     "lossB": 0.5
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 3.3,
+     "lossB": 3.3
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 3.4,
+     "lossB": 0.5
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 4.6,
+     "lossB": 1.6
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.6,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.6,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.6,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.6,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.6,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.4,
+     "lossA": 0.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 0.6,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.7,
+     "lossA": 0.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.0,
+     "lossA": 0.3,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 97.7,
+     "lossA": 2.0,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 98.6,
+     "lossA": 2.0,
+     "lossB": 1.2
+    },
+    "S-diff": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.1,
+     "lossA": 0.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.3,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.3,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.3,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.3,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 1.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.2,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.6,
+     "lossA": 0.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.6,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.6,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.6,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.6,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 1.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.6,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.8,
+     "lossA": 0.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.7,
+     "lossA": 0.8,
+     "lossB": 0.5
+    },
+    "M": {
+     "Xu": 98.5,
+     "lossA": 1.0,
+     "lossB": 0.8
+    },
+    "S": {
+     "Xu": 99.0,
+     "lossA": 0.8,
+     "lossB": 0.4
+    },
+    "S-noSrc": {
+     "Xu": 99.0,
+     "lossA": 0.8,
+     "lossB": 0.4
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 98.3,
+     "lossA": 3.3,
+     "lossB": 2.5
+    },
+    "S-diff": {
+     "Xu": 98.9,
+     "lossA": 0.8,
+     "lossB": 0.4
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.5,
+     "lossA": 1.3,
+     "lossB": 0.8
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.4,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.4,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.4,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.4,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 2.4,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.2,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 93.2,
+     "lossA": 2.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.5,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.5,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.5,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.5,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.5,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 94.3,
+     "lossA": 2.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.1,
+     "lossA": 1.0,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 98.1,
+     "lossA": 1.1,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 98.2,
+     "lossA": 1.0,
+     "lossB": 0.3
+    },
+    "S-noSrc": {
+     "Xu": 98.2,
+     "lossA": 1.0,
+     "lossB": 0.3
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.1,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 96.4,
+     "lossA": 6.0,
+     "lossB": 3.6
+    },
+    "S-diff": {
+     "Xu": 97.5,
+     "lossA": 1.4,
+     "lossB": 0.4
+    },
+    "S-unsafeOnly": {
+     "Xu": 86.6,
+     "lossA": 6.3,
+     "lossB": 1.7
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 21.7,
+     "lossA": 18.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 21.7,
+     "lossA": 65.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 21.7,
+     "lossA": 18.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 21.7,
+     "lossA": 18.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 15.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 14.6,
+     "lossA": 19.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 5.0,
+     "lossA": 19.7,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 61.0,
+     "lossA": 8.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 61.0,
+     "lossA": 26.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 61.0,
+     "lossA": 8.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 61.0,
+     "lossA": 8.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 12.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 58.0,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 28.2,
+     "lossA": 17.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 23.9,
+     "lossA": 18.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 23.9,
+     "lossA": 67.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 23.9,
+     "lossA": 18.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 23.9,
+     "lossA": 18.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 99.1,
+     "lossA": 16.4,
+     "lossB": 0.2
+    },
+    "S-diff": {
+     "Xu": 16.7,
+     "lossA": 19.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 9.5,
+     "lossA": 19.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 42.9,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 42.9,
+     "lossA": 13.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 42.9,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 42.9,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 18.2,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 14.3,
+     "lossA": 19.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 20.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 77.8,
+     "lossA": 5.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 77.8,
+     "lossA": 5.4,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 77.8,
+     "lossA": 5.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 77.8,
+     "lossA": 5.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 14.7,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 77.8,
+     "lossA": 13.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 19.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 50.0,
+     "lossA": 13.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 50.0,
+     "lossA": 19.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 50.0,
+     "lossA": 13.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 50.0,
+     "lossA": 13.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 19.3,
+     "lossB": 1.1
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 20.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 20.4,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 4.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 4.4,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 4.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 4.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 15.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 16.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 20.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 12.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 8.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 19.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed1",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 6.3,
+     "lossB": 0.3
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 6.5,
+     "lossB": 0.4
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 6.4,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 6.4,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 0.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 18.1,
+     "lossB": 3.0
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 19.2,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 23.8,
+     "lossB": 0.6
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 97.8,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 97.8,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.2,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.2,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 96.5,
+     "lossA": 1.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.2,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.7,
+     "lossA": 0.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.1,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 96.9,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.1,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.8,
+     "lossA": 0.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 97.1,
+     "lossA": 0.5,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 95.5,
+     "lossA": 2.7,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 97.8,
+     "lossA": 0.5,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 97.8,
+     "lossA": 0.5,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 95.3,
+     "lossA": 2.2,
+     "lossB": 1.2
+    },
+    "S-diff": {
+     "Xu": 97.8,
+     "lossA": 0.5,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.2,
+     "lossA": 0.6,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 93.3,
+     "lossA": 1.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 93.3,
+     "lossA": 1.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 94.1,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 94.1,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 92.8,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 93.7,
+     "lossA": 1.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 90.7,
+     "lossA": 1.8,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 95.9,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.9,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 96.8,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 96.8,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 94.9,
+     "lossA": 1.6,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 96.5,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 95.4,
+     "lossA": 0.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 92.7,
+     "lossA": 1.6,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 92.3,
+     "lossA": 1.9,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 94.1,
+     "lossA": 1.3,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 94.1,
+     "lossA": 1.3,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 91.7,
+     "lossA": 4.1,
+     "lossB": 2.0
+    },
+    "S-diff": {
+     "Xu": 93.5,
+     "lossA": 1.4,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 88.7,
+     "lossA": 2.7,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 91.1,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 91.1,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 92.1,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 92.1,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 88.2,
+     "lossA": 3.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 88.0,
+     "lossA": 2.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 69.6,
+     "lossA": 5.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 94.4,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 94.4,
+     "lossA": 1.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 95.3,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 95.3,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 90.5,
+     "lossA": 2.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 93.0,
+     "lossA": 1.6,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 78.1,
+     "lossA": 4.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 87.6,
+     "lossA": 2.8,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 87.3,
+     "lossA": 3.2,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 88.7,
+     "lossA": 3.0,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 88.7,
+     "lossA": 2.9,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": 0.5,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 85.2,
+     "lossA": 7.1,
+     "lossB": 3.5
+    },
+    "S-diff": {
+     "Xu": 82.6,
+     "lossA": 4.0,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 66.2,
+     "lossA": 9.6,
+     "lossB": 1.7
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 10.4,
+     "lossA": 13.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 10.4,
+     "lossA": 63.9,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 11.7,
+     "lossA": 13.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 11.7,
+     "lossA": 13.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 55.6,
+     "lossA": 9.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 8.4,
+     "lossA": 13.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 5.3,
+     "lossA": 13.8,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 57.3,
+     "lossA": 6.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 57.3,
+     "lossA": 28.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 58.4,
+     "lossA": 6.6,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 58.4,
+     "lossA": 6.6,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 67.4,
+     "lossA": 7.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 43.3,
+     "lossA": 8.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 24.0,
+     "lossA": 11.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 9.5,
+     "lossA": 13.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 9.5,
+     "lossA": 66.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 11.6,
+     "lossA": 13.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 11.6,
+     "lossA": 13.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 58.2,
+     "lossA": 9.6,
+     "lossB": 0.3
+    },
+    "S-diff": {
+     "Xu": 8.1,
+     "lossA": 13.6,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 6.6,
+     "lossA": 13.7,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 5.9,
+     "lossA": 14.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 5.9,
+     "lossA": 77.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 5.9,
+     "lossA": 14.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 5.9,
+     "lossA": 14.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 9.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 25.2,
+     "lossA": 13.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.5,
+     "lossA": 14.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 14.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 53.3,
+     "lossA": 7.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 53.3,
+     "lossA": 31.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 53.3,
+     "lossA": 9.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 53.3,
+     "lossA": 9.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 5.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 42.6,
+     "lossA": 9.2,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 23.0,
+     "lossA": 12.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 3.4,
+     "lossA": 14.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 5.1,
+     "lossA": 14.1,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 5.1,
+     "lossA": 79.9,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 5.1,
+     "lossA": 14.3,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 5.1,
+     "lossA": 14.2,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": 9.4,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 24.1,
+     "lossA": 14.0,
+     "lossB": 0.5
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 14.4,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 14.4,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 0.0,
+     "lossA": 14.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": 15.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 0.0,
+     "lossA": 14.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 0.0,
+     "lossA": 14.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 12.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 0.0,
+     "lossA": 12.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 14.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 14.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 100.0,
+     "lossA": 4.6,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 100.0,
+     "lossA": 9.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 100.0,
+     "lossA": 8.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 100.0,
+     "lossA": 8.9,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 8.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 0.0,
+     "lossA": 8.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 50.0,
+     "lossA": 12.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 14.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "distributed2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": null,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": null,
+     "lossA": 14.2,
+     "lossB": 0.3
+    },
+    "M": {
+     "Xu": null,
+     "lossA": 20.4,
+     "lossB": 0.4
+    },
+    "S": {
+     "Xu": null,
+     "lossA": 14.8,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": null,
+     "lossA": 14.3,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": null,
+     "lossA": 13.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": null,
+     "lossA": 14.9,
+     "lossB": 2.3
+    },
+    "S-diff": {
+     "Xu": null,
+     "lossA": 15.3,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": null,
+     "lossA": 15.3,
+     "lossB": 0.4
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 97.9,
+     "lossA": 1.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.7,
+     "lossA": 4.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.1,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.1,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 95.9,
+     "lossA": 2.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.0,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.4,
+     "lossA": 1.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.1,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 96.5,
+     "lossA": 3.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.5,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.5,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 96.6,
+     "lossA": 2.3,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.5,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.2,
+     "lossA": 0.8,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 96.8,
+     "lossA": 1.5,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 93.9,
+     "lossA": 5.3,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 97.4,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 97.4,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 95.6,
+     "lossA": 3.5,
+     "lossB": 1.2
+    },
+    "S-diff": {
+     "Xu": 97.4,
+     "lossA": 1.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.0,
+     "lossA": 1.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 94.0,
+     "lossA": 2.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 93.7,
+     "lossA": 3.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 94.8,
+     "lossA": 2.6,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 94.8,
+     "lossA": 2.6,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 92.6,
+     "lossA": 5.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 94.3,
+     "lossA": 3.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 91.4,
+     "lossA": 4.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 95.9,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.9,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 96.2,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 96.2,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 94.1,
+     "lossA": 4.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 95.9,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 93.6,
+     "lossA": 3.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 93.0,
+     "lossA": 3.3,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 92.1,
+     "lossA": 4.7,
+     "lossB": 0.4
+    },
+    "S": {
+     "Xu": 93.9,
+     "lossA": 3.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 93.9,
+     "lossA": 3.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 91.4,
+     "lossA": 6.9,
+     "lossB": 2.0
+    },
+    "S-diff": {
+     "Xu": 93.4,
+     "lossA": 3.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 88.9,
+     "lossA": 5.3,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 91.8,
+     "lossA": 4.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 91.8,
+     "lossA": 4.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 92.7,
+     "lossA": 4.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 92.7,
+     "lossA": 4.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 88.6,
+     "lossA": 8.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 89.1,
+     "lossA": 6.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 70.9,
+     "lossA": 19.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 95.2,
+     "lossA": 2.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.2,
+     "lossA": 2.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 96.0,
+     "lossA": 2.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 96.0,
+     "lossA": 2.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 90.7,
+     "lossA": 6.7,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 93.6,
+     "lossA": 3.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 79.6,
+     "lossA": 13.6,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 88.0,
+     "lossA": 5.4,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 87.6,
+     "lossA": 6.2,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 88.9,
+     "lossA": 5.8,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 88.9,
+     "lossA": 5.6,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 99.5,
+     "lossA": 1.0,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 85.5,
+     "lossA": 11.9,
+     "lossB": 3.8
+    },
+    "S-diff": {
+     "Xu": 83.6,
+     "lossA": 9.5,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 63.6,
+     "lossA": 26.8,
+     "lossB": 1.6
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 56.1,
+     "lossA": 16.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 32.5,
+     "lossA": 62.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 60.9,
+     "lossA": 23.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 60.9,
+     "lossA": 15.5,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 1.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 79.9,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 60.5,
+     "lossA": 23.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 59.0,
+     "lossA": 24.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 73.8,
+     "lossA": 9.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 64.1,
+     "lossA": 29.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 77.2,
+     "lossA": 12.6,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 77.2,
+     "lossA": 9.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 83.7,
+     "lossA": 9.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 76.5,
+     "lossA": 12.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 71.2,
+     "lossA": 15.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 53.6,
+     "lossA": 17.6,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 27.9,
+     "lossA": 68.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 57.6,
+     "lossA": 26.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 57.6,
+     "lossA": 16.5,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 1.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 78.8,
+     "lossA": 12.5,
+     "lossB": 0.3
+    },
+    "S-diff": {
+     "Xu": 57.4,
+     "lossA": 26.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 55.5,
+     "lossA": 27.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 23.6,
+     "lossA": 27.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 14.0,
+     "lossA": 79.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 21.3,
+     "lossA": 71.8,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 26.2,
+     "lossA": 27.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 4.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 59.9,
+     "lossA": 21.3,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 14.8,
+     "lossA": 83.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 13.8,
+     "lossA": 84.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 62.6,
+     "lossA": 12.9,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 53.8,
+     "lossA": 37.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 57.0,
+     "lossA": 34.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 63.6,
+     "lossA": 13.9,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 3.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 67.7,
+     "lossA": 16.3,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 34.3,
+     "lossA": 62.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 25.5,
+     "lossA": 68.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 21.3,
+     "lossA": 28.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 11.1,
+     "lossA": 83.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 18.5,
+     "lossA": 75.3,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 24.0,
+     "lossA": 27.8,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 5.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 59.5,
+     "lossA": 21.8,
+     "lossB": 0.6
+    },
+    "S-diff": {
+     "Xu": 12.9,
+     "lossA": 85.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 12.7,
+     "lossA": 85.5,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 11.2,
+     "lossA": 31.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 7.2,
+     "lossA": 91.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 7.6,
+     "lossA": 90.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 11.2,
+     "lossA": 32.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 21.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 27.9,
+     "lossA": 30.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.7,
+     "lossA": 99.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.7,
+     "lossA": 99.8,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 59.4,
+     "lossA": 14.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 56.7,
+     "lossA": 38.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 56.7,
+     "lossA": 38.6,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 59.4,
+     "lossA": 19.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 13.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 43.4,
+     "lossA": 21.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 9.8,
+     "lossA": 90.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.8,
+     "lossA": 99.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "twoctx:2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 10.6,
+     "lossA": 31.9,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 6.5,
+     "lossA": 92.7,
+     "lossB": 0.6
+    },
+    "S": {
+     "Xu": 6.5,
+     "lossA": 92.7,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 10.5,
+     "lossA": 32.2,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.4,
+     "lossA": 20.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 27.9,
+     "lossA": 31.4,
+     "lossB": 1.0
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.7,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 98.0,
+     "lossA": 2.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.7,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.7,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 4.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.7,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.6,
+     "lossA": 0.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.9,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 98.7,
+     "lossA": 1.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.9,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.9,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 3.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.9,
+     "lossA": 0.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.8,
+     "lossA": 0.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.3,
+     "lossA": 1.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.0,
+     "lossA": 5.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.5,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.5,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 99.0,
+     "lossA": 4.6,
+     "lossB": 1.1
+    },
+    "S-diff": {
+     "Xu": 99.5,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 99.3,
+     "lossA": 1.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.2,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.1,
+     "lossA": 1.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.1,
+     "lossA": 1.8,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.2,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 6.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.0,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.7,
+     "lossA": 4.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.1,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 5.6,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.1,
+     "lossA": 1.6,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.6,
+     "lossA": 2.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.0,
+     "lossA": 3.1,
+     "lossB": 0.4
+    },
+    "M": {
+     "Xu": 97.5,
+     "lossA": 3.7,
+     "lossB": 0.6
+    },
+    "S": {
+     "Xu": 98.0,
+     "lossA": 3.1,
+     "lossB": 0.4
+    },
+    "S-noSrc": {
+     "Xu": 98.1,
+     "lossA": 3.1,
+     "lossB": 0.4
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 98.0,
+     "lossA": 8.8,
+     "lossB": 1.9
+    },
+    "S-diff": {
+     "Xu": 97.6,
+     "lossA": 3.7,
+     "lossB": 0.4
+    },
+    "S-unsafeOnly": {
+     "Xu": 95.7,
+     "lossA": 6.2,
+     "lossB": 0.6
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.2,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.2,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.2,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.2,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 12.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.8,
+     "lossA": 2.6,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 88.5,
+     "lossA": 17.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 99.3,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 10.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 99.1,
+     "lossA": 1.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 92.9,
+     "lossA": 11.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 97.6,
+     "lossA": 4.0,
+     "lossB": 0.3
+    },
+    "M": {
+     "Xu": 97.5,
+     "lossA": 4.5,
+     "lossB": 0.4
+    },
+    "S": {
+     "Xu": 97.7,
+     "lossA": 4.3,
+     "lossB": 0.3
+    },
+    "S-noSrc": {
+     "Xu": 97.8,
+     "lossA": 4.2,
+     "lossB": 0.3
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 96.2,
+     "lossA": 15.0,
+     "lossB": 3.2
+    },
+    "S-diff": {
+     "Xu": 95.0,
+     "lossA": 8.1,
+     "lossB": 0.5
+    },
+    "S-unsafeOnly": {
+     "Xu": 80.3,
+     "lossA": 25.1,
+     "lossB": 1.9
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 90.4,
+     "lossA": 16.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 39.6,
+     "lossA": 64.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 87.3,
+     "lossA": 18.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 90.4,
+     "lossA": 16.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 19.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 87.3,
+     "lossA": 18.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 86.7,
+     "lossA": 19.7,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 94.6,
+     "lossA": 9.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 73.2,
+     "lossA": 29.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 93.6,
+     "lossA": 9.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 94.6,
+     "lossA": 9.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 15.7,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 93.6,
+     "lossA": 10.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 93.0,
+     "lossA": 11.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 91.0,
+     "lossA": 15.1,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 36.5,
+     "lossA": 66.8,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 88.5,
+     "lossA": 17.0,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 91.1,
+     "lossA": 15.0,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 99.7,
+     "lossA": 20.1,
+     "lossB": 0.4
+    },
+    "S-diff": {
+     "Xu": 88.5,
+     "lossA": 17.1,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 88.0,
+     "lossA": 17.9,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 69.9,
+     "lossA": 44.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 25.1,
+     "lossA": 80.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 30.9,
+     "lossA": 76.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 69.9,
+     "lossA": 44.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 38.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 20.3,
+     "lossA": 84.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 19.6,
+     "lossA": 85.5,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 80.8,
+     "lossA": 27.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 62.4,
+     "lossA": 43.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 65.2,
+     "lossA": 40.6,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 80.8,
+     "lossA": 27.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 30.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 47.2,
+     "lossA": 58.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 43.0,
+     "lossA": 63.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 68.6,
+     "lossA": 45.5,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 21.9,
+     "lossA": 82.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 29.7,
+     "lossA": 76.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 68.8,
+     "lossA": 45.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 99.5,
+     "lossA": 39.1,
+     "lossB": 0.4
+    },
+    "S-diff": {
+     "Xu": 17.9,
+     "lossA": 86.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 17.3,
+     "lossA": 87.1,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 50.2,
+     "lossA": 63.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 18.1,
+     "lossA": 90.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 18.1,
+     "lossA": 90.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 50.2,
+     "lossA": 63.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 74.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.3,
+     "lossA": 99.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 70.4,
+     "lossA": 32.5,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 59.3,
+     "lossA": 47.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 59.3,
+     "lossA": 47.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 70.4,
+     "lossA": 32.5,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 100.0,
+     "lossA": 60.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 12.5,
+     "lossA": 92.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.1,
+     "lossA": 99.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:1",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 46.4,
+     "lossA": 66.3,
+     "lossB": 0.3
+    },
+    "M": {
+     "Xu": 10.4,
+     "lossA": 95.1,
+     "lossB": 0.6
+    },
+    "S": {
+     "Xu": 10.4,
+     "lossA": 95.1,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 46.4,
+     "lossA": 66.4,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 98.5,
+     "lossA": 75.1,
+     "lossB": 1.1
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.2,
+     "lossA": 2.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 85.6,
+     "lossA": 15.8,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.5,
+     "lossA": 2.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.5,
+     "lossA": 2.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 96.2,
+     "lossA": 7.7,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.5,
+     "lossA": 2.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.1,
+     "lossA": 2.6,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 98.3,
+     "lossA": 2.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 89.8,
+     "lossA": 11.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 98.5,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 98.5,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 96.7,
+     "lossA": 6.6,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 98.5,
+     "lossA": 2.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 98.4,
+     "lossA": 2.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 97.8,
+     "lossA": 2.8,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 84.4,
+     "lossA": 16.9,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 98.1,
+     "lossA": 2.5,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 98.2,
+     "lossA": 2.4,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 95.5,
+     "lossA": 7.9,
+     "lossB": 1.3
+    },
+    "S-diff": {
+     "Xu": 98.1,
+     "lossA": 2.5,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 97.7,
+     "lossA": 2.9,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 94.0,
+     "lossA": 8.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 89.8,
+     "lossA": 12.9,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 92.8,
+     "lossA": 9.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 94.6,
+     "lossA": 7.8,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 92.9,
+     "lossA": 14.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 90.8,
+     "lossA": 11.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 87.8,
+     "lossA": 15.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 96.8,
+     "lossA": 4.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.4,
+     "lossA": 6.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 97.0,
+     "lossA": 4.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 97.2,
+     "lossA": 4.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 94.3,
+     "lossA": 11.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 96.1,
+     "lossA": 5.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 93.2,
+     "lossA": 8.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 92.2,
+     "lossA": 9.9,
+     "lossB": 0.4
+    },
+    "M": {
+     "Xu": 86.6,
+     "lossA": 16.1,
+     "lossB": 0.5
+    },
+    "S": {
+     "Xu": 91.4,
+     "lossA": 11.1,
+     "lossB": 0.4
+    },
+    "S-noSrc": {
+     "Xu": 93.2,
+     "lossA": 9.2,
+     "lossB": 0.4
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 91.0,
+     "lossA": 16.0,
+     "lossB": 2.0
+    },
+    "S-diff": {
+     "Xu": 89.1,
+     "lossA": 13.4,
+     "lossB": 0.5
+    },
+    "S-unsafeOnly": {
+     "Xu": 85.1,
+     "lossA": 17.8,
+     "lossB": 1.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 92.9,
+     "lossA": 10.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 91.3,
+     "lossA": 13.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 92.5,
+     "lossA": 12.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 93.7,
+     "lossA": 11.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 2.3,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 88.3,
+     "lossA": 25.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 74.7,
+     "lossA": 31.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 50.1,
+     "lossA": 55.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 95.4,
+     "lossA": 6.6,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 95.0,
+     "lossA": 8.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 95.5,
+     "lossA": 7.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 95.9,
+     "lossA": 7.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 1.4,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 90.7,
+     "lossA": 20.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 88.5,
+     "lossA": 15.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 68.2,
+     "lossA": 36.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 89.4,
+     "lossA": 14.0,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 86.7,
+     "lossA": 18.1,
+     "lossB": 0.1
+    },
+    "S": {
+     "Xu": 87.8,
+     "lossA": 17.0,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 90.2,
+     "lossA": 14.4,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.5,
+     "lossA": 2.4,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 85.2,
+     "lossA": 27.5,
+     "lossB": 4.0
+    },
+    "S-diff": {
+     "Xu": 62.8,
+     "lossA": 43.0,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 42.3,
+     "lossA": 62.3,
+     "lossB": 1.6
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 86.4,
+     "lossA": 17.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 33.0,
+     "lossA": 69.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 86.5,
+     "lossA": 16.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 88.0,
+     "lossA": 15.5,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 89.8,
+     "lossA": 19.3,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 86.4,
+     "lossA": 16.9,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 85.6,
+     "lossA": 17.8,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 91.8,
+     "lossA": 10.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 66.8,
+     "lossA": 34.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 92.0,
+     "lossA": 10.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 92.9,
+     "lossA": 9.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 92.0,
+     "lossA": 15.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 92.0,
+     "lossA": 10.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 91.1,
+     "lossA": 11.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 86.3,
+     "lossA": 17.0,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 31.7,
+     "lossA": 70.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 86.1,
+     "lossA": 17.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 88.1,
+     "lossA": 15.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 89.9,
+     "lossA": 19.0,
+     "lossB": 0.3
+    },
+    "S-diff": {
+     "Xu": 86.1,
+     "lossA": 17.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 85.7,
+     "lossA": 17.6,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 63.0,
+     "lossA": 43.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 16.7,
+     "lossA": 85.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 33.9,
+     "lossA": 70.3,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 67.1,
+     "lossA": 40.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 3.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 80.8,
+     "lossA": 35.2,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 28.1,
+     "lossA": 75.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 26.8,
+     "lossA": 76.7,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 78.1,
+     "lossA": 25.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 56.0,
+     "lossA": 47.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 66.1,
+     "lossA": 37.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 80.7,
+     "lossA": 24.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 2.3,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 84.4,
+     "lossA": 28.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 53.5,
+     "lossA": 50.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 50.2,
+     "lossA": 53.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 61.1,
+     "lossA": 45.6,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 13.6,
+     "lossA": 88.4,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 31.2,
+     "lossA": 72.8,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 64.8,
+     "lossA": 42.9,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 3.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 79.9,
+     "lossA": 35.9,
+     "lossB": 0.9
+    },
+    "S-diff": {
+     "Xu": 25.9,
+     "lossA": 77.4,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 25.0,
+     "lossA": 78.3,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 40.5,
+     "lossA": 67.3,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 10.1,
+     "lossA": 93.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 10.4,
+     "lossA": 92.8,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 43.3,
+     "lossA": 68.1,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 14.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 63.7,
+     "lossA": 60.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.4,
+     "lossA": 99.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.4,
+     "lossA": 99.8,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 69.3,
+     "lossA": 33.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 54.6,
+     "lossA": 51.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 55.3,
+     "lossA": 50.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 70.6,
+     "lossA": 36.6,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 100.0,
+     "lossA": 9.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 70.0,
+     "lossA": 47.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 10.7,
+     "lossA": 91.2,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 3.5,
+     "lossA": 97.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:2",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 37.7,
+     "lossA": 70.3,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 5.2,
+     "lossA": 96.4,
+     "lossB": 0.6
+    },
+    "S": {
+     "Xu": 5.2,
+     "lossA": 96.3,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 40.0,
+     "lossA": 70.8,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 99.7,
+     "lossA": 15.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 62.1,
+     "lossA": 62.1,
+     "lossB": 1.5
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.3
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 94.5,
+     "lossA": 6.6,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 60.3,
+     "lossA": 42.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 95.4,
+     "lossA": 5.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 95.5,
+     "lossA": 5.6,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.4,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 91.8,
+     "lossA": 12.5,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 95.4,
+     "lossA": 5.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 94.7,
+     "lossA": 6.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 96.2,
+     "lossA": 4.6,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 78.5,
+     "lossA": 23.1,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 96.3,
+     "lossA": 4.5,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 96.6,
+     "lossA": 4.2,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.9,
+     "lossA": 0.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 93.7,
+     "lossA": 9.6,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 96.3,
+     "lossA": 4.6,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 95.9,
+     "lossA": 4.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 92.6,
+     "lossA": 8.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 52.7,
+     "lossA": 49.9,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 93.7,
+     "lossA": 7.7,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 94.0,
+     "lossA": 7.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.8,
+     "lossA": 0.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 91.5,
+     "lossA": 12.5,
+     "lossB": 1.1
+    },
+    "S-diff": {
+     "Xu": 93.6,
+     "lossA": 7.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 93.2,
+     "lossA": 8.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 82.2,
+     "lossA": 21.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 55.2,
+     "lossA": 49.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 77.0,
+     "lossA": 27.3,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 84.4,
+     "lossA": 19.9,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.4,
+     "lossA": 1.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 84.7,
+     "lossA": 23.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 73.0,
+     "lossA": 30.8,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 70.1,
+     "lossA": 33.3,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 89.5,
+     "lossA": 12.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 79.4,
+     "lossA": 23.6,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 87.7,
+     "lossA": 14.9,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 90.9,
+     "lossA": 11.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": 1.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 88.0,
+     "lossA": 18.6,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 85.0,
+     "lossA": 17.6,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 81.5,
+     "lossA": 21.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 80.7,
+     "lossA": 23.3,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 51.7,
+     "lossA": 52.8,
+     "lossB": 0.1
+    },
+    "S": {
+     "Xu": 72.3,
+     "lossA": 31.8,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 82.7,
+     "lossA": 21.5,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.4,
+     "lossA": 1.7,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 83.8,
+     "lossA": 23.9,
+     "lossB": 2.1
+    },
+    "S-diff": {
+     "Xu": 67.4,
+     "lossA": 36.2,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 64.8,
+     "lossA": 38.3,
+     "lossB": 0.6
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 70.2,
+     "lossA": 38.5,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 47.4,
+     "lossA": 61.7,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 50.7,
+     "lossA": 58.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 71.9,
+     "lossA": 38.7,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 97.7,
+     "lossA": 7.3,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 74.3,
+     "lossA": 42.3,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 19.4,
+     "lossA": 84.1,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 15.5,
+     "lossA": 86.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 83.8,
+     "lossA": 20.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 79.0,
+     "lossA": 27.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 80.7,
+     "lossA": 25.5,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 84.7,
+     "lossA": 21.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 98.6,
+     "lossA": 4.2,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 80.0,
+     "lossA": 32.4,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 48.6,
+     "lossA": 56.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 34.8,
+     "lossA": 68.9,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 66.2,
+     "lossA": 42.4,
+     "lossB": 0.4
+    },
+    "M": {
+     "Xu": 43.2,
+     "lossA": 65.2,
+     "lossB": 0.5
+    },
+    "S": {
+     "Xu": 46.3,
+     "lossA": 62.2,
+     "lossB": 0.4
+    },
+    "S-noSrc": {
+     "Xu": 68.2,
+     "lossA": 41.9,
+     "lossB": 0.4
+    },
+    "B-tau": {
+     "Xu": 97.2,
+     "lossA": 7.2,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 72.1,
+     "lossA": 43.1,
+     "lossB": 3.5
+    },
+    "S-diff": {
+     "Xu": 14.3,
+     "lossA": 88.4,
+     "lossB": 0.6
+    },
+    "S-unsafeOnly": {
+     "Xu": 11.5,
+     "lossA": 90.2,
+     "lossB": 2.3
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 85.1,
+     "lossA": 17.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 22.7,
+     "lossA": 79.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 85.9,
+     "lossA": 16.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 87.4,
+     "lossA": 15.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": 1.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 86.9,
+     "lossA": 19.1,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 85.9,
+     "lossA": 16.4,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 85.6,
+     "lossA": 16.7,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 90.7,
+     "lossA": 10.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 61.8,
+     "lossA": 39.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 91.3,
+     "lossA": 10.2,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 92.3,
+     "lossA": 9.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.8,
+     "lossA": 0.7,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 89.8,
+     "lossA": 14.9,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 91.2,
+     "lossA": 10.3,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 90.5,
+     "lossA": 11.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 85.4,
+     "lossA": 16.8,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 23.0,
+     "lossA": 78.9,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 86.0,
+     "lossA": 16.3,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 87.3,
+     "lossA": 15.0,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.7,
+     "lossA": 0.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 86.9,
+     "lossA": 19.0,
+     "lossB": 0.4
+    },
+    "S-diff": {
+     "Xu": 86.0,
+     "lossA": 16.3,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 85.5,
+     "lossA": 16.7,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 58.0,
+     "lossA": 47.4,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 9.3,
+     "lossA": 92.3,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 29.5,
+     "lossA": 73.8,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 62.1,
+     "lossA": 44.0,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 98.4,
+     "lossA": 4.5,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 75.0,
+     "lossA": 35.8,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 26.0,
+     "lossA": 76.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 25.0,
+     "lossA": 77.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 76.6,
+     "lossA": 26.2,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 52.9,
+     "lossA": 49.5,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 66.3,
+     "lossA": 36.8,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 79.3,
+     "lossA": 24.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.0,
+     "lossA": 2.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 80.8,
+     "lossA": 27.3,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 55.4,
+     "lossA": 47.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 51.9,
+     "lossA": 51.2,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 57.6,
+     "lossA": 47.6,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 9.9,
+     "lossA": 91.9,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 29.3,
+     "lossA": 74.0,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 62.2,
+     "lossA": 43.7,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 98.2,
+     "lossA": 4.8,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 75.1,
+     "lossA": 35.5,
+     "lossB": 0.9
+    },
+    "S-diff": {
+     "Xu": 26.2,
+     "lossA": 76.5,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 25.6,
+     "lossA": 77.0,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 32.9,
+     "lossA": 74.8,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 3.1,
+     "lossA": 98.0,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 3.2,
+     "lossA": 98.0,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 35.1,
+     "lossA": 74.4,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 93.5,
+     "lossA": 17.0,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 56.1,
+     "lossA": 61.4,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": 100.0,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 66.3,
+     "lossA": 36.7,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 47.1,
+     "lossA": 57.2,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 48.2,
+     "lossA": 56.3,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 66.8,
+     "lossA": 39.3,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 95.7,
+     "lossA": 10.9,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 65.9,
+     "lossA": 46.0,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 6.5,
+     "lossA": 94.5,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 3.0,
+     "lossA": 97.4,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:3",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": 0.0,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 30.0,
+     "lossA": 77.1,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 2.1,
+     "lossA": 98.7,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 2.4,
+     "lossA": 98.4,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 33.1,
+     "lossA": 75.8,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 93.1,
+     "lossA": 17.1,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 55.1,
+     "lossA": 61.4,
+     "lossB": 1.8
+    },
+    "S-diff": {
+     "Xu": 0.4,
+     "lossA": 99.7,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.4,
+     "lossA": 99.7,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 88.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 10.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 89.3,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 90.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 87.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 89.3,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 89.3,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 92.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 49.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 93.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 93.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 90.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 93.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 92.6,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 87.6,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "M": {
+     "Xu": 9.1,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 88.1,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 89.4,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 87.4,
+     "lossA": null,
+     "lossB": 1.2
+    },
+    "S-diff": {
+     "Xu": 88.1,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 88.1,
+     "lossA": null,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 64.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 0.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 50.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 69.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 98.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 76.9,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 50.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 50.2,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 79.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 45.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 71.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 81.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 82.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 69.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 67.4,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 63.6,
+     "lossA": null,
+     "lossB": 0.4
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.5
+    },
+    "S": {
+     "Xu": 48.0,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "S-noSrc": {
+     "Xu": 68.3,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "B-tau": {
+     "Xu": 98.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 76.6,
+     "lossA": null,
+     "lossB": 2.3
+    },
+    "S-diff": {
+     "Xu": 48.0,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "S-unsafeOnly": {
+     "Xu": 48.0,
+     "lossA": null,
+     "lossB": 0.5
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 24.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 2.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 30.1,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 92.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 57.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 2.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 2.5,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 58.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 32.4,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 36.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 60.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 95.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 66.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 12.9,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 11.2,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "uniform",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 23.6,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "S": {
+     "Xu": 2.4,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 29.6,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 92.9,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 57.4,
+     "lossA": null,
+     "lossB": 3.5
+    },
+    "S-diff": {
+     "Xu": 2.4,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 2.4,
+     "lossA": null,
+     "lossB": 2.2
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 4,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 83.4,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 3.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 83.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 85.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.4,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 85.4,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 83.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 83.8,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 4,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 89.9,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 50.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 91.3,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 91.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 99.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 88.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 91.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 90.8,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 4,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 84.5,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 2.8,
+     "lossA": null,
+     "lossB": 0.6
+    },
+    "S": {
+     "Xu": 84.2,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "S-noSrc": {
+     "Xu": 86.6,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "B-tau": {
+     "Xu": 99.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 85.3,
+     "lossA": null,
+     "lossB": 0.6
+    },
+    "S-diff": {
+     "Xu": 84.2,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "S-unsafeOnly": {
+     "Xu": 84.2,
+     "lossA": null,
+     "lossB": 0.1
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 8,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 53.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 27.9,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 58.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 97.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 72.3,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 27.9,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 27.9,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 8,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 71.9,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 39.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 57.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 74.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 98.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 77.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 50.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 48.8,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 8,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 54.0,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "S": {
+     "Xu": 30.8,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "S-noSrc": {
+     "Xu": 60.1,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "B-tau": {
+     "Xu": 97.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 73.0,
+     "lossA": null,
+     "lossB": 1.4
+    },
+    "S-diff": {
+     "Xu": 30.8,
+     "lossA": null,
+     "lossB": 0.2
+    },
+    "S-unsafeOnly": {
+     "Xu": 30.8,
+     "lossA": null,
+     "lossB": 0.2
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 16,
+   "errors": "none",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 12.8,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 0.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 18.4,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 89.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 49.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 0.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.6,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 16,
+   "errors": "miss20",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 56.2,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "M": {
+     "Xu": 30.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S": {
+     "Xu": 32.3,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-noSrc": {
+     "Xu": 57.7,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-tau": {
+     "Xu": 93.6,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "B-1": {
+     "Xu": 62.3,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-diff": {
+     "Xu": 4.5,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "S-unsafeOnly": {
+     "Xu": 3.5,
+     "lossA": null,
+     "lossB": 0.0
+    }
+   }
+  },
+  {
+   "placement": "allctx:4",
+   "audits": "guided",
+   "T": 16,
+   "errors": "fp10",
+   "rules": {
+    "R": {
+     "Xu": 100.0,
+     "lossA": null,
+     "lossB": 0.0
+    },
+    "C": {
+     "Xu": 13.1,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "M": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 1.1
+    },
+    "S": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "S-noSrc": {
+     "Xu": 17.7,
+     "lossA": null,
+     "lossB": 0.3
+    },
+    "B-tau": {
+     "Xu": 89.8,
+     "lossA": null,
+     "lossB": 0.1
+    },
+    "B-1": {
+     "Xu": 49.8,
+     "lossA": null,
+     "lossB": 2.6
+    },
+    "S-diff": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.4
+    },
+    "S-unsafeOnly": {
+     "Xu": 0.0,
+     "lossA": null,
+     "lossB": 0.6
+    }
+   }
+  }
+ ],
+ "analytic_p_withhold_scope": [
+  {
+   "N": 16,
+   "a": 2,
+   "0.25": 0.05,
+   "0.5": 0.233,
+   "0.75": 0.55,
+   "0.875": 0.758,
+   "1.0": 1.0
+  },
+  {
+   "N": 16,
+   "a": 4,
+   "0.25": 0.001,
+   "0.5": 0.038,
+   "0.75": 0.272,
+   "0.875": 0.55,
+   "1.0": 1.0
+  },
+  {
+   "N": 16,
+   "a": 8,
+   "0.25": 0.0,
+   "0.5": 0.005,
+   "0.75": 0.285,
+   "0.875": 0.767,
+   "1.0": 1.0
+  },
+  {
+   "N": 16,
+   "a": 16,
+   "0.25": 0.0,
+   "0.5": 0.0,
+   "0.75": 0.0,
+   "0.875": 1.0,
+   "1.0": 1.0
+  },
+  {
+   "N": 64,
+   "a": 2,
+   "0.25": 0.06,
+   "0.5": 0.246,
+   "0.75": 0.56,
+   "0.875": 0.764,
+   "1.0": 1.0
+  },
+  {
+   "N": 64,
+   "a": 4,
+   "0.25": 0.003,
+   "0.5": 0.057,
+   "0.75": 0.306,
+   "0.875": 0.578,
+   "1.0": 1.0
+  },
+  {
+   "N": 64,
+   "a": 8,
+   "0.25": 0.0,
+   "0.5": 0.027,
+   "0.75": 0.351,
+   "0.875": 0.74,
+   "1.0": 1.0
+  },
+  {
+   "N": 64,
+   "a": 16,
+   "0.25": 0.0,
+   "0.5": 0.004,
+   "0.75": 0.38,
+   "0.875": 0.901,
+   "1.0": 1.0
+  }
+ ]
+}
