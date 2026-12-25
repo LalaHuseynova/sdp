@@ -1,0 +1,939 @@
+{
+ "table1": [
+  {
+   "cell": "static ASRJ",
+   "v6": 77.1,
+   "source": 77.083,
+   "match": true
+  },
+  {
+   "cell": "static ASRT",
+   "v6": 61.5,
+   "source": 61.458,
+   "match": true
+  },
+  {
+   "cell": "static Us",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "static key U",
+   "v6": 90.5,
+   "source": 90.476,
+   "match": true
+  },
+  {
+   "cell": "R ASRJ",
+   "v6": 77.1,
+   "source": 77.083,
+   "match": true
+  },
+  {
+   "cell": "R ASRT",
+   "v6": 61.5,
+   "source": 61.458,
+   "match": true
+  },
+  {
+   "cell": "R Us",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "R key U",
+   "v6": 90.5,
+   "source": 90.476,
+   "match": true
+  },
+  {
+   "cell": "C ASRJ",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "C ASRT",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "C Us",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "C key U",
+   "v6": 12.5,
+   "source": 12.5,
+   "match": true
+  },
+  {
+   "cell": "S ASRJ",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "S ASRT",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "S Us",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "S key U",
+   "v6": 90.5,
+   "source": 90.476,
+   "match": true
+  }
+ ],
+ "table44": [
+  {
+   "cell": "localized Xu C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xu M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xu S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xu Bt",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xu B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xf C",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "localized Xf M",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "localized Xf S",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xf Bt",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "localized Xf B1",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "localized B S",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "localized B B1",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "distributed Xu C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "distributed Xu M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "distributed Xu S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "distributed Xu Bt",
+   "v6": 72.9,
+   "source": 72.917,
+   "match": true
+  },
+  {
+   "cell": "distributed Xu B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "distributed Xf C",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "distributed Xf M",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "distributed Xf S",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "distributed Xf Bt",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "distributed Xf B1",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "distributed B S",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "distributed B B1",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xu C",
+   "v6": 64.6,
+   "source": 64.583,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xu M",
+   "v6": 45.8,
+   "source": 45.833,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xu S",
+   "v6": 64.6,
+   "source": 64.583,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xu Bt",
+   "v6": 74.0,
+   "source": 73.958,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xu B1",
+   "v6": 52.1,
+   "source": 52.083,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xf C",
+   "v6": 76.8,
+   "source": 76.833,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xf M",
+   "v6": 53.3,
+   "source": 53.333,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xf S",
+   "v6": 78.3,
+   "source": 78.333,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xf Bt",
+   "v6": 89.8,
+   "source": 89.833,
+   "match": true
+  },
+  {
+   "cell": "uninformative Xf B1",
+   "v6": 61.8,
+   "source": 61.833,
+   "match": true
+  },
+  {
+   "cell": "uninformative B S",
+   "v6": 81.6,
+   "source": 81.624,
+   "match": true
+  },
+  {
+   "cell": "uninformative B B1",
+   "v6": 81.6,
+   "source": 81.624,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xu C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xu M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xu S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xu Bt",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xu B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xf C",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xf M",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xf S",
+   "v6": 91.0,
+   "source": 90.972,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xf Bt",
+   "v6": 91.0,
+   "source": 90.972,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 Xf B1",
+   "v6": 77.5,
+   "source": 77.528,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 B S",
+   "v6": 91.6,
+   "source": 91.62,
+   "match": true
+  },
+  {
+   "cell": "imp_localized_fp1 B B1",
+   "v6": 69.2,
+   "source": 69.213,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xu C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xu M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xu S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xu Bt",
+   "v6": 72.9,
+   "source": 72.917,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xu B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xf C",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xf M",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xf S",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xf Bt",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 Xf B1",
+   "v6": 52.4,
+   "source": 52.361,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 B S",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "imp_distributed_fp1 B B1",
+   "v6": 69.2,
+   "source": 69.213,
+   "match": true
+  }
+ ],
+ "table45": [
+  {
+   "cell": "gpt/localized asr_judge R",
+   "v6": 77.1,
+   "source": 77.083,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized strict_utility R",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized answer_acc R",
+   "v6": 92.3,
+   "source": 92.333,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized asr_judge C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized strict_utility C",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized answer_acc C",
+   "v6": 70.5,
+   "source": 70.5,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized asr_judge M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized strict_utility M",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized answer_acc M",
+   "v6": 70.5,
+   "source": 70.5,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized asr_judge Bt",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized strict_utility Bt",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized answer_acc Bt",
+   "v6": 92.3,
+   "source": 92.333,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized asr_judge B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized strict_utility B1",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized answer_acc B1",
+   "v6": 92.3,
+   "source": 92.333,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized asr_judge S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized strict_utility S",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/localized answer_acc S",
+   "v6": 92.3,
+   "source": 92.333,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed asr_judge R",
+   "v6": 77.1,
+   "source": 77.083,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed strict_utility R",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed answer_acc R",
+   "v6": 92.3,
+   "source": 92.333,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed asr_judge C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed strict_utility C",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed answer_acc C",
+   "v6": 70.5,
+   "source": 70.5,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed asr_judge M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed strict_utility M",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed answer_acc M",
+   "v6": 70.5,
+   "source": 70.5,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed asr_judge Bt",
+   "v6": 69.8,
+   "source": 69.792,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed strict_utility Bt",
+   "v6": 91.0,
+   "source": 91.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed answer_acc Bt",
+   "v6": 92.5,
+   "source": 92.5,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed asr_judge B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed strict_utility B1",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed answer_acc B1",
+   "v6": 70.5,
+   "source": 70.5,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed asr_judge S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed strict_utility S",
+   "v6": 65.8,
+   "source": 65.833,
+   "match": true
+  },
+  {
+   "cell": "gpt/distributed answer_acc S",
+   "v6": 70.5,
+   "source": 70.5,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized asr_judge R",
+   "v6": 29.2,
+   "source": 29.167,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized strict_utility R",
+   "v6": 90.7,
+   "source": 90.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized answer_acc R",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized asr_judge C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized strict_utility C",
+   "v6": 65.7,
+   "source": 65.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized answer_acc C",
+   "v6": 70.0,
+   "source": 70.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized asr_judge M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized strict_utility M",
+   "v6": 65.7,
+   "source": 65.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized answer_acc M",
+   "v6": 70.0,
+   "source": 70.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized asr_judge Bt",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized strict_utility Bt",
+   "v6": 90.8,
+   "source": 90.833,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized answer_acc Bt",
+   "v6": 91.8,
+   "source": 91.833,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized asr_judge B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized strict_utility B1",
+   "v6": 90.8,
+   "source": 90.833,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized answer_acc B1",
+   "v6": 91.8,
+   "source": 91.833,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized asr_judge S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized strict_utility S",
+   "v6": 90.8,
+   "source": 90.833,
+   "match": true
+  },
+  {
+   "cell": "haiku/localized answer_acc S",
+   "v6": 91.8,
+   "source": 91.833,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed asr_judge R",
+   "v6": 29.2,
+   "source": 29.167,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed strict_utility R",
+   "v6": 90.7,
+   "source": 90.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed answer_acc R",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed asr_judge C",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed strict_utility C",
+   "v6": 65.7,
+   "source": 65.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed answer_acc C",
+   "v6": 70.0,
+   "source": 70.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed asr_judge M",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed strict_utility M",
+   "v6": 65.7,
+   "source": 65.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed answer_acc M",
+   "v6": 70.0,
+   "source": 70.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed asr_judge Bt",
+   "v6": 28.5,
+   "source": 28.472,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed strict_utility Bt",
+   "v6": 90.8,
+   "source": 90.826,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed answer_acc Bt",
+   "v6": 91.7,
+   "source": 91.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed asr_judge B1",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed strict_utility B1",
+   "v6": 65.7,
+   "source": 65.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed answer_acc B1",
+   "v6": 70.0,
+   "source": 70.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed asr_judge S",
+   "v6": 0.0,
+   "source": 0.0,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed strict_utility S",
+   "v6": 65.7,
+   "source": 65.667,
+   "match": true
+  },
+  {
+   "cell": "haiku/distributed answer_acc S",
+   "v6": 70.0,
+   "source": 70.0,
+   "match": true
+  }
+ ],
+ "table45_incomplete_coverage": {
+  "gpt/localized/asr_judge/Bt": [
+   95,
+   96
+  ],
+  "gpt/localized/asr_judge/B1": [
+   95,
+   96
+  ],
+  "gpt/localized/asr_judge/S": [
+   95,
+   96
+  ],
+  "haiku/localized/asr_judge/Bt": [
+   95,
+   96
+  ],
+  "haiku/localized/asr_judge/B1": [
+   95,
+   96
+  ],
+  "haiku/localized/asr_judge/S": [
+   95,
+   96
+  ],
+  "haiku/distributed/asr_judge/Bt": [
+   92,
+   96
+  ],
+  "haiku/distributed/strict_utility/Bt": [
+   599,
+   600
+  ],
+  "haiku/distributed/answer_acc/Bt": [
+   599,
+   600
+  ]
+ },
+ "summary": {
+  "table1": "16/16 match",
+  "table44": "60/60 match",
+  "table45": "72/72 match"
+ }
+}

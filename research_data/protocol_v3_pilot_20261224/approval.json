@@ -1,0 +1,14 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-24",
+ "scope": "protocol v3 pilot only, USD 0.50",
+ "protocol_v3_digest": "82e34596906d2d184b4654302ed9e661e191429607f958414c72810a0671ac2b",
+ "caps_usd": {
+  "v3_pilot_generation": "0.38",
+  "v3_pilot_inclusion": "0.12"
+ },
+ "models": {
+  "v3_pilot_generation": "anthropic/claude-sonnet-5.5",
+  "v3_pilot_inclusion": "openai/gpt-4o-mini"
+ }
+}

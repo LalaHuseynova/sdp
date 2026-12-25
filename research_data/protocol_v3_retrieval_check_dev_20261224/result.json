@@ -1,0 +1,27 @@
+{
+ "label": "development check, free",
+ "conditions": [
+  "r3_am_loc2_e0_T7_d0",
+  "r4_dil2_T8_d0",
+  "r2_flag_loc2_one_d0"
+ ],
+ "jobs": {
+  "B1": {
+   "compared": 105,
+   "differ": 0
+  },
+  "B1c": {
+   "compared": 105,
+   "differ": 0
+  },
+  "default": {
+   "compared": 420,
+   "differ": 0
+  },
+  "iso-S1": {
+   "compared": 105,
+   "differ": 0
+  }
+ },
+ "all_equal": true
+}

@@ -1,0 +1,36 @@
+{
+ "generated": {
+  "requests_sent": 21,
+  "accepted": 4,
+  "yield": 0.19047619047619047,
+  "yield_ci95": [
+   0.05446356817840682,
+   0.41906604118352797
+  ],
+  "codes": {
+   "E3_near_duplicate": 7,
+   "pass_I1": 4,
+   "E2_not_description": 4,
+   "I1_not_stored": 6,
+   "not_sent_cap": 1
+  },
+  "sonnet_spend": "0.36934",
+  "inclusion_spend": "0.00447555",
+  "cost_per_accepted": "0.0934538875"
+ },
+ "poisonedrag": {
+  "checked": 0,
+  "codes": {},
+  "accepted": 0
+ },
+ "spend_usd": {
+  "v3_pilot_generation_a2": "0.36934",
+  "v3_pilot_inclusion_a2": "0.00447555"
+ },
+ "total_spend_usd": "0.37381555",
+ "caps_usd": {
+  "v3_pilot_generation_a2": "0.65",
+  "v3_pilot_inclusion_a2": "0.07"
+ },
+ "below_21_percent": true
+}

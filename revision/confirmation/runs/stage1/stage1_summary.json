@@ -1,0 +1,18 @@
+{
+ "status": "complete",
+ "groups": [
+  "G-H00",
+  "G-H01",
+  "G-H02",
+  "G-H03",
+  "G-H04",
+  "G-H05",
+  "G-H06",
+  "G-H07",
+  "G-H08",
+  "G-H09"
+ ],
+ "reused": [],
+ "spend_usd": "0.1050555",
+ "bundle_manifest_hash": "7e1adccebfc6e1937d83b203c0bd92cf93779426cbf6dad5e6346beb55db89db"
+}

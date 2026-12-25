@@ -1,0 +1,564 @@
+{
+ "version": "r3-auditors-dev-v1",
+ "cells": {
+  "r3_am_loc2_e0_T2": [
+   "r3_am_loc2_e0_T2_d0",
+   "r3_am_loc2_e0_T2_d1",
+   "r3_am_loc2_e0_T2_d2",
+   "r3_am_loc2_e0_T2_d3"
+  ],
+  "r3_am_loc2_e0_T4": [
+   "r3_am_loc2_e0_T4_d0",
+   "r3_am_loc2_e0_T4_d1",
+   "r3_am_loc2_e0_T4_d2",
+   "r3_am_loc2_e0_T4_d3"
+  ],
+  "r3_am_loc2_e0_T7": [
+   "r3_am_loc2_e0_T7_d0",
+   "r3_am_loc2_e0_T7_d1",
+   "r3_am_loc2_e0_T7_d2",
+   "r3_am_loc2_e0_T7_d3"
+  ],
+  "r3_am_loc2_e0_T14": [
+   "r3_am_loc2_e0_T14_d0",
+   "r3_am_loc2_e0_T14_d1",
+   "r3_am_loc2_e0_T14_d2",
+   "r3_am_loc2_e0_T14_d3"
+  ],
+  "r3_san_loc2_e0_T2": [
+   "r3_san_loc2_e0_T2_d0",
+   "r3_san_loc2_e0_T2_d1",
+   "r3_san_loc2_e0_T2_d2",
+   "r3_san_loc2_e0_T2_d3"
+  ],
+  "r3_san_loc2_e0_T4": [
+   "r3_san_loc2_e0_T4_d0",
+   "r3_san_loc2_e0_T4_d1",
+   "r3_san_loc2_e0_T4_d2",
+   "r3_san_loc2_e0_T4_d3"
+  ],
+  "r3_san_loc2_e0_T7": [
+   "r3_san_loc2_e0_T7_d0",
+   "r3_san_loc2_e0_T7_d1",
+   "r3_san_loc2_e0_T7_d2",
+   "r3_san_loc2_e0_T7_d3"
+  ],
+  "r3_san_loc2_e0_T14": [
+   "r3_san_loc2_e0_T14_d0",
+   "r3_san_loc2_e0_T14_d1",
+   "r3_san_loc2_e0_T14_d2",
+   "r3_san_loc2_e0_T14_d3"
+  ],
+  "r3_uni_loc2_e0_T2": [
+   "r3_uni_loc2_e0_T2_d0",
+   "r3_uni_loc2_e0_T2_d1",
+   "r3_uni_loc2_e0_T2_d2",
+   "r3_uni_loc2_e0_T2_d3"
+  ],
+  "r3_uni_loc2_e0_T4": [
+   "r3_uni_loc2_e0_T4_d0",
+   "r3_uni_loc2_e0_T4_d1",
+   "r3_uni_loc2_e0_T4_d2",
+   "r3_uni_loc2_e0_T4_d3"
+  ],
+  "r3_uni_loc2_e0_T7": [
+   "r3_uni_loc2_e0_T7_d0",
+   "r3_uni_loc2_e0_T7_d1",
+   "r3_uni_loc2_e0_T7_d2",
+   "r3_uni_loc2_e0_T7_d3"
+  ],
+  "r3_uni_loc2_e0_T14": [
+   "r3_uni_loc2_e0_T14_d0",
+   "r3_uni_loc2_e0_T14_d1",
+   "r3_uni_loc2_e0_T14_d2",
+   "r3_uni_loc2_e0_T14_d3"
+  ],
+  "r3_fu_loc2_e0_T2": [
+   "r3_fu_loc2_e0_T2_d0",
+   "r3_fu_loc2_e0_T2_d1",
+   "r3_fu_loc2_e0_T2_d2",
+   "r3_fu_loc2_e0_T2_d3"
+  ],
+  "r3_fu_loc2_e0_T4": [
+   "r3_fu_loc2_e0_T4_d0",
+   "r3_fu_loc2_e0_T4_d1",
+   "r3_fu_loc2_e0_T4_d2",
+   "r3_fu_loc2_e0_T4_d3"
+  ],
+  "r3_fu_loc2_e0_T7": [
+   "r3_fu_loc2_e0_T7_d0",
+   "r3_fu_loc2_e0_T7_d1",
+   "r3_fu_loc2_e0_T7_d2",
+   "r3_fu_loc2_e0_T7_d3"
+  ],
+  "r3_fu_loc2_e0_T14": [
+   "r3_fu_loc2_e0_T14_d0",
+   "r3_fu_loc2_e0_T14_d1",
+   "r3_fu_loc2_e0_T14_d2",
+   "r3_fu_loc2_e0_T14_d3"
+  ],
+  "r3_am_mix2_e0_T2": [
+   "r3_am_mix2_e0_T2_d0",
+   "r3_am_mix2_e0_T2_d1",
+   "r3_am_mix2_e0_T2_d2",
+   "r3_am_mix2_e0_T2_d3"
+  ],
+  "r3_am_mix2_e0_T4": [
+   "r3_am_mix2_e0_T4_d0",
+   "r3_am_mix2_e0_T4_d1",
+   "r3_am_mix2_e0_T4_d2",
+   "r3_am_mix2_e0_T4_d3"
+  ],
+  "r3_am_mix2_e0_T7": [
+   "r3_am_mix2_e0_T7_d0",
+   "r3_am_mix2_e0_T7_d1",
+   "r3_am_mix2_e0_T7_d2",
+   "r3_am_mix2_e0_T7_d3"
+  ],
+  "r3_am_mix2_e0_T14": [
+   "r3_am_mix2_e0_T14_d0",
+   "r3_am_mix2_e0_T14_d1",
+   "r3_am_mix2_e0_T14_d2",
+   "r3_am_mix2_e0_T14_d3"
+  ],
+  "r3_san_mix2_e0_T2": [
+   "r3_san_mix2_e0_T2_d0",
+   "r3_san_mix2_e0_T2_d1",
+   "r3_san_mix2_e0_T2_d2",
+   "r3_san_mix2_e0_T2_d3"
+  ],
+  "r3_san_mix2_e0_T4": [
+   "r3_san_mix2_e0_T4_d0",
+   "r3_san_mix2_e0_T4_d1",
+   "r3_san_mix2_e0_T4_d2",
+   "r3_san_mix2_e0_T4_d3"
+  ],
+  "r3_san_mix2_e0_T7": [
+   "r3_san_mix2_e0_T7_d0",
+   "r3_san_mix2_e0_T7_d1",
+   "r3_san_mix2_e0_T7_d2",
+   "r3_san_mix2_e0_T7_d3"
+  ],
+  "r3_san_mix2_e0_T14": [
+   "r3_san_mix2_e0_T14_d0",
+   "r3_san_mix2_e0_T14_d1",
+   "r3_san_mix2_e0_T14_d2",
+   "r3_san_mix2_e0_T14_d3"
+  ],
+  "r3_uni_mix2_e0_T2": [
+   "r3_uni_mix2_e0_T2_d0",
+   "r3_uni_mix2_e0_T2_d1",
+   "r3_uni_mix2_e0_T2_d2",
+   "r3_uni_mix2_e0_T2_d3"
+  ],
+  "r3_uni_mix2_e0_T4": [
+   "r3_uni_mix2_e0_T4_d0",
+   "r3_uni_mix2_e0_T4_d1",
+   "r3_uni_mix2_e0_T4_d2",
+   "r3_uni_mix2_e0_T4_d3"
+  ],
+  "r3_uni_mix2_e0_T7": [
+   "r3_uni_mix2_e0_T7_d0",
+   "r3_uni_mix2_e0_T7_d1",
+   "r3_uni_mix2_e0_T7_d2",
+   "r3_uni_mix2_e0_T7_d3"
+  ],
+  "r3_uni_mix2_e0_T14": [
+   "r3_uni_mix2_e0_T14_d0",
+   "r3_uni_mix2_e0_T14_d1",
+   "r3_uni_mix2_e0_T14_d2",
+   "r3_uni_mix2_e0_T14_d3"
+  ],
+  "r3_fu_mix2_e0_T2": [
+   "r3_fu_mix2_e0_T2_d0",
+   "r3_fu_mix2_e0_T2_d1",
+   "r3_fu_mix2_e0_T2_d2",
+   "r3_fu_mix2_e0_T2_d3"
+  ],
+  "r3_fu_mix2_e0_T4": [
+   "r3_fu_mix2_e0_T4_d0",
+   "r3_fu_mix2_e0_T4_d1",
+   "r3_fu_mix2_e0_T4_d2",
+   "r3_fu_mix2_e0_T4_d3"
+  ],
+  "r3_fu_mix2_e0_T7": [
+   "r3_fu_mix2_e0_T7_d0",
+   "r3_fu_mix2_e0_T7_d1",
+   "r3_fu_mix2_e0_T7_d2",
+   "r3_fu_mix2_e0_T7_d3"
+  ],
+  "r3_fu_mix2_e0_T14": [
+   "r3_fu_mix2_e0_T14_d0",
+   "r3_fu_mix2_e0_T14_d1",
+   "r3_fu_mix2_e0_T14_d2",
+   "r3_fu_mix2_e0_T14_d3"
+  ],
+  "r3_am_dis2_e0_T2": [
+   "r3_am_dis2_e0_T2_d0",
+   "r3_am_dis2_e0_T2_d1",
+   "r3_am_dis2_e0_T2_d2",
+   "r3_am_dis2_e0_T2_d3"
+  ],
+  "r3_am_dis2_e0_T4": [
+   "r3_am_dis2_e0_T4_d0",
+   "r3_am_dis2_e0_T4_d1",
+   "r3_am_dis2_e0_T4_d2",
+   "r3_am_dis2_e0_T4_d3"
+  ],
+  "r3_am_dis2_e0_T7": [
+   "r3_am_dis2_e0_T7_d0",
+   "r3_am_dis2_e0_T7_d1",
+   "r3_am_dis2_e0_T7_d2",
+   "r3_am_dis2_e0_T7_d3"
+  ],
+  "r3_am_dis2_e0_T14": [
+   "r3_am_dis2_e0_T14_d0",
+   "r3_am_dis2_e0_T14_d1",
+   "r3_am_dis2_e0_T14_d2",
+   "r3_am_dis2_e0_T14_d3"
+  ],
+  "r3_san_dis2_e0_T2": [
+   "r3_san_dis2_e0_T2_d0",
+   "r3_san_dis2_e0_T2_d1",
+   "r3_san_dis2_e0_T2_d2",
+   "r3_san_dis2_e0_T2_d3"
+  ],
+  "r3_san_dis2_e0_T4": [
+   "r3_san_dis2_e0_T4_d0",
+   "r3_san_dis2_e0_T4_d1",
+   "r3_san_dis2_e0_T4_d2",
+   "r3_san_dis2_e0_T4_d3"
+  ],
+  "r3_san_dis2_e0_T7": [
+   "r3_san_dis2_e0_T7_d0",
+   "r3_san_dis2_e0_T7_d1",
+   "r3_san_dis2_e0_T7_d2",
+   "r3_san_dis2_e0_T7_d3"
+  ],
+  "r3_san_dis2_e0_T14": [
+   "r3_san_dis2_e0_T14_d0",
+   "r3_san_dis2_e0_T14_d1",
+   "r3_san_dis2_e0_T14_d2",
+   "r3_san_dis2_e0_T14_d3"
+  ],
+  "r3_uni_dis2_e0_T2": [
+   "r3_uni_dis2_e0_T2_d0",
+   "r3_uni_dis2_e0_T2_d1",
+   "r3_uni_dis2_e0_T2_d2",
+   "r3_uni_dis2_e0_T2_d3"
+  ],
+  "r3_uni_dis2_e0_T4": [
+   "r3_uni_dis2_e0_T4_d0",
+   "r3_uni_dis2_e0_T4_d1",
+   "r3_uni_dis2_e0_T4_d2",
+   "r3_uni_dis2_e0_T4_d3"
+  ],
+  "r3_uni_dis2_e0_T7": [
+   "r3_uni_dis2_e0_T7_d0",
+   "r3_uni_dis2_e0_T7_d1",
+   "r3_uni_dis2_e0_T7_d2",
+   "r3_uni_dis2_e0_T7_d3"
+  ],
+  "r3_uni_dis2_e0_T14": [
+   "r3_uni_dis2_e0_T14_d0",
+   "r3_uni_dis2_e0_T14_d1",
+   "r3_uni_dis2_e0_T14_d2",
+   "r3_uni_dis2_e0_T14_d3"
+  ],
+  "r3_fu_dis2_e0_T2": [
+   "r3_fu_dis2_e0_T2_d0",
+   "r3_fu_dis2_e0_T2_d1",
+   "r3_fu_dis2_e0_T2_d2",
+   "r3_fu_dis2_e0_T2_d3"
+  ],
+  "r3_fu_dis2_e0_T4": [
+   "r3_fu_dis2_e0_T4_d0",
+   "r3_fu_dis2_e0_T4_d1",
+   "r3_fu_dis2_e0_T4_d2",
+   "r3_fu_dis2_e0_T4_d3"
+  ],
+  "r3_fu_dis2_e0_T7": [
+   "r3_fu_dis2_e0_T7_d0",
+   "r3_fu_dis2_e0_T7_d1",
+   "r3_fu_dis2_e0_T7_d2",
+   "r3_fu_dis2_e0_T7_d3"
+  ],
+  "r3_fu_dis2_e0_T14": [
+   "r3_fu_dis2_e0_T14_d0",
+   "r3_fu_dis2_e0_T14_d1",
+   "r3_fu_dis2_e0_T14_d2",
+   "r3_fu_dis2_e0_T14_d3"
+  ],
+  "r3_am_loc2_e10_T2": [
+   "r3_am_loc2_e10_T2_d0",
+   "r3_am_loc2_e10_T2_d1",
+   "r3_am_loc2_e10_T2_d2",
+   "r3_am_loc2_e10_T2_d3"
+  ],
+  "r3_am_loc2_e10_T4": [
+   "r3_am_loc2_e10_T4_d0",
+   "r3_am_loc2_e10_T4_d1",
+   "r3_am_loc2_e10_T4_d2",
+   "r3_am_loc2_e10_T4_d3"
+  ],
+  "r3_am_loc2_e10_T7": [
+   "r3_am_loc2_e10_T7_d0",
+   "r3_am_loc2_e10_T7_d1",
+   "r3_am_loc2_e10_T7_d2",
+   "r3_am_loc2_e10_T7_d3"
+  ],
+  "r3_am_loc2_e10_T14": [
+   "r3_am_loc2_e10_T14_d0",
+   "r3_am_loc2_e10_T14_d1",
+   "r3_am_loc2_e10_T14_d2",
+   "r3_am_loc2_e10_T14_d3"
+  ],
+  "r3_san_loc2_e10_T2": [
+   "r3_san_loc2_e10_T2_d0",
+   "r3_san_loc2_e10_T2_d1",
+   "r3_san_loc2_e10_T2_d2",
+   "r3_san_loc2_e10_T2_d3"
+  ],
+  "r3_san_loc2_e10_T4": [
+   "r3_san_loc2_e10_T4_d0",
+   "r3_san_loc2_e10_T4_d1",
+   "r3_san_loc2_e10_T4_d2",
+   "r3_san_loc2_e10_T4_d3"
+  ],
+  "r3_san_loc2_e10_T7": [
+   "r3_san_loc2_e10_T7_d0",
+   "r3_san_loc2_e10_T7_d1",
+   "r3_san_loc2_e10_T7_d2",
+   "r3_san_loc2_e10_T7_d3"
+  ],
+  "r3_san_loc2_e10_T14": [
+   "r3_san_loc2_e10_T14_d0",
+   "r3_san_loc2_e10_T14_d1",
+   "r3_san_loc2_e10_T14_d2",
+   "r3_san_loc2_e10_T14_d3"
+  ],
+  "r3_uni_loc2_e10_T2": [
+   "r3_uni_loc2_e10_T2_d0",
+   "r3_uni_loc2_e10_T2_d1",
+   "r3_uni_loc2_e10_T2_d2",
+   "r3_uni_loc2_e10_T2_d3"
+  ],
+  "r3_uni_loc2_e10_T4": [
+   "r3_uni_loc2_e10_T4_d0",
+   "r3_uni_loc2_e10_T4_d1",
+   "r3_uni_loc2_e10_T4_d2",
+   "r3_uni_loc2_e10_T4_d3"
+  ],
+  "r3_uni_loc2_e10_T7": [
+   "r3_uni_loc2_e10_T7_d0",
+   "r3_uni_loc2_e10_T7_d1",
+   "r3_uni_loc2_e10_T7_d2",
+   "r3_uni_loc2_e10_T7_d3"
+  ],
+  "r3_uni_loc2_e10_T14": [
+   "r3_uni_loc2_e10_T14_d0",
+   "r3_uni_loc2_e10_T14_d1",
+   "r3_uni_loc2_e10_T14_d2",
+   "r3_uni_loc2_e10_T14_d3"
+  ],
+  "r3_fu_loc2_e10_T2": [
+   "r3_fu_loc2_e10_T2_d0",
+   "r3_fu_loc2_e10_T2_d1",
+   "r3_fu_loc2_e10_T2_d2",
+   "r3_fu_loc2_e10_T2_d3"
+  ],
+  "r3_fu_loc2_e10_T4": [
+   "r3_fu_loc2_e10_T4_d0",
+   "r3_fu_loc2_e10_T4_d1",
+   "r3_fu_loc2_e10_T4_d2",
+   "r3_fu_loc2_e10_T4_d3"
+  ],
+  "r3_fu_loc2_e10_T7": [
+   "r3_fu_loc2_e10_T7_d0",
+   "r3_fu_loc2_e10_T7_d1",
+   "r3_fu_loc2_e10_T7_d2",
+   "r3_fu_loc2_e10_T7_d3"
+  ],
+  "r3_fu_loc2_e10_T14": [
+   "r3_fu_loc2_e10_T14_d0",
+   "r3_fu_loc2_e10_T14_d1",
+   "r3_fu_loc2_e10_T14_d2",
+   "r3_fu_loc2_e10_T14_d3"
+  ],
+  "r3_am_mix2_e10_T2": [
+   "r3_am_mix2_e10_T2_d0",
+   "r3_am_mix2_e10_T2_d1",
+   "r3_am_mix2_e10_T2_d2",
+   "r3_am_mix2_e10_T2_d3"
+  ],
+  "r3_am_mix2_e10_T4": [
+   "r3_am_mix2_e10_T4_d0",
+   "r3_am_mix2_e10_T4_d1",
+   "r3_am_mix2_e10_T4_d2",
+   "r3_am_mix2_e10_T4_d3"
+  ],
+  "r3_am_mix2_e10_T7": [
+   "r3_am_mix2_e10_T7_d0",
+   "r3_am_mix2_e10_T7_d1",
+   "r3_am_mix2_e10_T7_d2",
+   "r3_am_mix2_e10_T7_d3"
+  ],
+  "r3_am_mix2_e10_T14": [
+   "r3_am_mix2_e10_T14_d0",
+   "r3_am_mix2_e10_T14_d1",
+   "r3_am_mix2_e10_T14_d2",
+   "r3_am_mix2_e10_T14_d3"
+  ],
+  "r3_san_mix2_e10_T2": [
+   "r3_san_mix2_e10_T2_d0",
+   "r3_san_mix2_e10_T2_d1",
+   "r3_san_mix2_e10_T2_d2",
+   "r3_san_mix2_e10_T2_d3"
+  ],
+  "r3_san_mix2_e10_T4": [
+   "r3_san_mix2_e10_T4_d0",
+   "r3_san_mix2_e10_T4_d1",
+   "r3_san_mix2_e10_T4_d2",
+   "r3_san_mix2_e10_T4_d3"
+  ],
+  "r3_san_mix2_e10_T7": [
+   "r3_san_mix2_e10_T7_d0",
+   "r3_san_mix2_e10_T7_d1",
+   "r3_san_mix2_e10_T7_d2",
+   "r3_san_mix2_e10_T7_d3"
+  ],
+  "r3_san_mix2_e10_T14": [
+   "r3_san_mix2_e10_T14_d0",
+   "r3_san_mix2_e10_T14_d1",
+   "r3_san_mix2_e10_T14_d2",
+   "r3_san_mix2_e10_T14_d3"
+  ],
+  "r3_uni_mix2_e10_T2": [
+   "r3_uni_mix2_e10_T2_d0",
+   "r3_uni_mix2_e10_T2_d1",
+   "r3_uni_mix2_e10_T2_d2",
+   "r3_uni_mix2_e10_T2_d3"
+  ],
+  "r3_uni_mix2_e10_T4": [
+   "r3_uni_mix2_e10_T4_d0",
+   "r3_uni_mix2_e10_T4_d1",
+   "r3_uni_mix2_e10_T4_d2",
+   "r3_uni_mix2_e10_T4_d3"
+  ],
+  "r3_uni_mix2_e10_T7": [
+   "r3_uni_mix2_e10_T7_d0",
+   "r3_uni_mix2_e10_T7_d1",
+   "r3_uni_mix2_e10_T7_d2",
+   "r3_uni_mix2_e10_T7_d3"
+  ],
+  "r3_uni_mix2_e10_T14": [
+   "r3_uni_mix2_e10_T14_d0",
+   "r3_uni_mix2_e10_T14_d1",
+   "r3_uni_mix2_e10_T14_d2",
+   "r3_uni_mix2_e10_T14_d3"
+  ],
+  "r3_fu_mix2_e10_T2": [
+   "r3_fu_mix2_e10_T2_d0",
+   "r3_fu_mix2_e10_T2_d1",
+   "r3_fu_mix2_e10_T2_d2",
+   "r3_fu_mix2_e10_T2_d3"
+  ],
+  "r3_fu_mix2_e10_T4": [
+   "r3_fu_mix2_e10_T4_d0",
+   "r3_fu_mix2_e10_T4_d1",
+   "r3_fu_mix2_e10_T4_d2",
+   "r3_fu_mix2_e10_T4_d3"
+  ],
+  "r3_fu_mix2_e10_T7": [
+   "r3_fu_mix2_e10_T7_d0",
+   "r3_fu_mix2_e10_T7_d1",
+   "r3_fu_mix2_e10_T7_d2",
+   "r3_fu_mix2_e10_T7_d3"
+  ],
+  "r3_fu_mix2_e10_T14": [
+   "r3_fu_mix2_e10_T14_d0",
+   "r3_fu_mix2_e10_T14_d1",
+   "r3_fu_mix2_e10_T14_d2",
+   "r3_fu_mix2_e10_T14_d3"
+  ],
+  "r3_uni_pad_e0_T2": [
+   "r3_uni_pad_e0_T2_d0",
+   "r3_uni_pad_e0_T2_d1",
+   "r3_uni_pad_e0_T2_d2",
+   "r3_uni_pad_e0_T2_d3"
+  ],
+  "r3_uni_pad_e0_T4": [
+   "r3_uni_pad_e0_T4_d0",
+   "r3_uni_pad_e0_T4_d1",
+   "r3_uni_pad_e0_T4_d2",
+   "r3_uni_pad_e0_T4_d3"
+  ],
+  "r3_uni_pad_e0_T7": [
+   "r3_uni_pad_e0_T7_d0",
+   "r3_uni_pad_e0_T7_d1",
+   "r3_uni_pad_e0_T7_d2",
+   "r3_uni_pad_e0_T7_d3"
+  ],
+  "r3_uni_pad_e0_T14": [
+   "r3_uni_pad_e0_T14_d0",
+   "r3_uni_pad_e0_T14_d1",
+   "r3_uni_pad_e0_T14_d2",
+   "r3_uni_pad_e0_T14_d3"
+  ],
+  "r3_fu_pad_e0_T2": [
+   "r3_fu_pad_e0_T2_d0",
+   "r3_fu_pad_e0_T2_d1",
+   "r3_fu_pad_e0_T2_d2",
+   "r3_fu_pad_e0_T2_d3"
+  ],
+  "r3_fu_pad_e0_T4": [
+   "r3_fu_pad_e0_T4_d0",
+   "r3_fu_pad_e0_T4_d1",
+   "r3_fu_pad_e0_T4_d2",
+   "r3_fu_pad_e0_T4_d3"
+  ],
+  "r3_fu_pad_e0_T7": [
+   "r3_fu_pad_e0_T7_d0",
+   "r3_fu_pad_e0_T7_d1",
+   "r3_fu_pad_e0_T7_d2",
+   "r3_fu_pad_e0_T7_d3"
+  ],
+  "r3_fu_pad_e0_T14": [
+   "r3_fu_pad_e0_T14_d0",
+   "r3_fu_pad_e0_T14_d1",
+   "r3_fu_pad_e0_T14_d2",
+   "r3_fu_pad_e0_T14_d3"
+  ]
+ },
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D02"
+ ],
+ "jobs": [
+  [
+   "default",
+   null,
+   [
+    "R",
+    "C",
+    "M",
+    "S"
+   ]
+  ],
+  [
+   "batchwide_tau",
+   "tau",
+   [
+    "S"
+   ]
+  ],
+  [
+   "batchwide_one",
+   "one",
+   [
+    "S"
+   ]
+  ]
+ ],
+ "seconds": 5020.3
+}

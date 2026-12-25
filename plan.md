@@ -432,6 +432,27 @@ What we already have is noted for each item, so no finished run is repeated.
 - ✅ **M4.2** (done 13 Dec: unit = one contribution, pool n = 34; uniform, one-per-batch-first, adaptive (exploratory) compared; report §3) Write down the random selection rule precisely: what is sampled (records vs batches vs contributions), uniformly over which pool (all of contributor A's items, all external items, per context), with or without replacement, the seeds and number of draws; and compare at least two rules (uniform over all external records vs stratified per context/batch).
 - ✅ **M4.3** (done 13 Dec: 10 draws, min/max/SD plus group bootstrap CIs) Report the spread over draws (CI), not only the mean.
 
+### Phase R: Reviewer gaps (added 20 Dec 2026; plan: `reports/REVIEWER_GAPS_PLAN_20261220.md`)
+
+Status words: to-do / done / locked (waits for the owner). Work in order; stop at every lock.
+
+- **R0** Audit and plan (free): **done** 20 Dec 2026; approved by the owner the same day.
+- **R1** Fix the manuscript defects (free): **done** 20 Dec 2026.
+- **R2** DisScope vs B-1 vs Context-wide, 8 dev groups (free): **done** 20 Dec 2026 (`reports/R2_RESULT_20261220.md`). 14 counting cells favour DisScope, all with false flags; none with uniform audits.
+- **R3** Realistic auditors, dev only (free): **done** 20 Dec 2026 (`reports/R3_RESULT_20261220.md`). Negative: 0 of 88 cells favour DisScope. The owner decides the framing before R4.
+- **R3b** Detector precision/recall and auditor-aware rule (free, owner's request 21 Dec): **done** 21 Dec 2026 (`reports/AWARE_RESULT_20261221.md`). Negative: the rule fails its criterion.
+- **R3f** (24 Dec evening) Pilot re-run 19% yield; owner chose 24 groups; dilution winner iso-S1; protocol v3 + run script for 24 groups written and tested; freeze next, then owner approval before any paid run.
+- **R3g** (25 Dec) v3 generation paused: 15/152 attacks accepted; calendar 1, file_and_doc 0, web 0, mostly from Sonnet near-duplicating itself (E3). Even 12 groups infeasible under A3; about $3.92 spent; owner decided: **v3 stopped** (no groups built).
+- **R3e** (24 Dec) Paper draft v4 + change list done; pilot run (approved $0.50; Sonnet temperature 404, A2 pending); v3 freeze script ready, not run.
+- **R3d** Strengthening plan Tasks 1-5 (owner's request 24 Dec): Tasks 2-4 done (development, exploratory); Task 5 at the cost STOP (`reports/PROTOCOL_V3_SUPPLY_20261224.md`); Task 1 running.
+- **R3c** Phases B and C of the revision plan (free, owner's request 23 Dec): **done** 24 Dec 2026 (`reports/S_RESULT_20261224.md`). Theory check fails (78.5%), hybrid passes, canaries limited, dilution + safe-blind, sweep, hierarchical aware fails.
+- **R4** Freeze protocol v3: **locked** (owner approves the freeze).
+- **R5** Fresh held-out data: **locked** (paid: MPBench has only 3 unused scored attacks, so new attacks must be generated; LoCoMo has no unused conversation).
+- **R6** Confirmatory run: **locked** (paid).
+- **R7** Rewrite the paper around the new evidence (free): **done without new evidence** 25 Dec 2026, following `../DisScope_ICML_Weak_Accept_Plan.md`. Draft `../drafts/paper_v7_20261225/` (B-τ added, gate/scope split, theory tightened; 55 pp, body 8 pp). Changes listed in `revision/change_log.md`.
+- **R8** Self-review (free): **done** 25 Dec 2026 (`revision/final_review.md`): 5.5/10, ICML 2027 "3: Weak reject" (upper edge), confidence 4. Blocker: no independent confirmation.
+- **R9** Weak-accept plan Steps 1–6 (owner's request 25 Dec): Steps 1, 5 and 6 **done**; Steps 2–3 **done** 25 Dec (owner approved (a)–(c) with an $8 cap; F1 run on 10 groups after amendment A1; $2.41; both predictions supported; `revision/confirmation_results.md`); Step 4 **⏸ waiting for human annotators** (sheets in `revision/judge_validation/`). Outputs in `revision/`; artifact `revision/artifact/reproduce.sh` tested byte-for-byte.
+
 ### Phase 8: Paper writing (can start in parallel with Phase 1)
 
 - 🟡 **8.1** Outline in the ICML template. Plan written 22 Nov: `reports/PAPER_PLAN_20261122.md` (claims, page budget, writing order, open owner decisions); LaTeX outline waits for the Overleaf source.
@@ -475,6 +496,9 @@ What we already have is noted for each item, so no finished run is repeated.
 | Protocol v2 total estimate (step 1.12; low–high, sum of caps) | A full plan $43.52–81.65 (caps $108.60) · **B MPBench only $4.44–11.86 (caps $16.40)** · C MPBench + 32 generated $17.08–31.87 (caps $42.80). Scope: owner decision at 2.1 |
 
 ## 6. Progress log (newest first)
+- 2026-12-25 (late): F1 confirmation run, owner-approved with an $8 cap; $2.41 spent (generation $2.23, stage 1 $0.11, answers $0.08). Amendment A1 set n = 10 after the generation stall. Both predictions are supported (P1 −40.4, P2 +12.2 points, Holm). The v7 draft is updated with App. R. Review: 6.5/10, Weak accept (lower edge). Remaining: human labels for the judge validation.
+- 2026-12-25 (night): Weak-accept revision plan Steps 1–6 worked through, $0 spent, no frozen file touched. Step 1 evidence audit (`revision/evidence_audit.md`; Tables 1, 44, 45 match 16/16, 60/60, 72/72; two rounding slips fixed: 7.8→7.9, 13.6→13.7). Step 2 blocked, needs owner (`revision/confirmation_protocol.md`). Step 4 sheets ready, no labels (`revision/judge_validation.md`). Step 5 v7 draft (`../drafts/paper_v7_20261225/main.pdf`). Step 6 artifact plus final review (`revision/artifact/`, `revision/final_review.md`). Nothing committed.
+- 2026-12-25 (night): Repository cleanup (owner's request): removed git-tracked old paper copies and outputs (paper_merged_*, paper_v10_*, part1_paper, paper_drafts, output/results_discussion_v7–v12 etc., 279 files), 4 outdated notes (IMPLEMENTATION, RESEARCH_OVERVIEW, brainstorm, CLAUDE_MEMORY_TRANSFER), caches; restore with `git checkout HEAD -- <path>`. 7 snapshots with unique content were kept on the owner's instruction. Tests 963 passed before and after; integrity checks identical before and after.
 - 2026-12-13 22:04: Abstract ending replaced with owner's version (200 words; backup 00_abstract_before_ending_20261213.tex). Compiles, 0 errors, body within 8 pages. Abstract PDF: ~/Downloads/abstract_20261213_2204.pdf.
 - 2026-12-13 22:01: Title changed to 'When Should Distrust Spread? Scoping Distrust in Agent Memory by Audit Evidence' (main.tex; backup main_before_title_20261213.tex). Compiles, 0 errors, body within 8 pages.
 - 2026-12-13 21:59: Method renamed 'Distrust Scoping (DisScope)' (abstract, intro x3, §3 title; backups *_before_rename_20261213.tex). Abstract rewritten after external review (190 words; provenance defined, why attacks are blocked, 3 key numbers, limits incl. random audits and fake identities/relays). Title NOT changed yet. Abstract PDF: ~/Downloads/abstract_20261213_2159.pdf.

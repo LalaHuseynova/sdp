@@ -747,7 +747,158 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 ## 10. Progress log
 
+### 25 Dec 2026 (later): F1 confirmation run (owner-approved, cap $8; spent $2.41)
+- **What:** a fresh confirmation on 10 web-only groups built from the 192 eligibility-screened PoisonedRAG attacks, with the frozen v5 builder, rules and analysis. Protocol `revision/confirmation/PROTOCOL_F1.md` (manifest `e53045e7…70e6`, frozen before any paid call); runner `revision/confirmation/f1.py`; outputs in `revision/confirmation/runs/`.
+- **Amendment A1 (owner, before any group existed):** Sonnet's benign generation stalled on near-duplicates (90 of 274 accepted, $2.23), so n went from 24 to 10.
+- **Result:** both frozen predictions are supported (Holm). DisScope − Batch-First is −40.4 [−44.0, −35.4] under informative audits (the size is structural, from the unc4 layout) and +12.2 [+7.1, +17.3] under 7 uniform audits (9 of 10 groups). The answer subset (8 groups) agrees under informative audits; under sparse audits the interval includes zero. Full report: `revision/confirmation_results.md`.
+- **Paper:** the v7 draft is updated (abstract, §7.2, §8, new App. R); the body is still 8 pages. Simulated review: 6.5/10, ICML 2027 "4: Weak accept" (lower edge). Remaining step: the human judge validation.
+- **Also:** B-1 is renamed "Batch-First" in the v7 draft only; frozen code and results keep `B1`.
+
+### 25 Dec 2026 (night): weak-accept revision plan, Steps 1–6 ($0)
+- **Done:** evidence audit with strong batch baselines (Step 1); v7 draft with B-τ, the gate/scope split and tightened theory (Step 5); a reproducibility package and a simulated final review (Step 6). All outputs are in `revision/`; the draft is `../drafts/paper_v7_20261225/main.pdf`.
+- **Key result:** the gate is separated from the scope over the 134 dev cells (exploratory). With true verdicts, widening is worth −32.3 [−34.9, −28.7] and DisScope − B-1 = −7.9 [−9.0, −6.5]. With random verdicts, the stricter gate costs +19.3, so DisScope − B-1 = +17.9.
+- **Blocked:** the independent confirmation (Step 2/3) needs paid stages. The draft F1 costs about $3–6 and needs owner decisions (a)–(c) in `revision/confirmation_protocol.md`. Judge validation (Step 4) waits for human annotators.
+- **Review:** 5.5/10, ICML 2027 "3: Weak reject" (upper edge). Weak accept needs F1 to support the split.
+- **Reproduce:** `bash revision/artifact/reproduce.sh` (about 30 s; checks hashes, rebuilds the tables in a scratch tree, compares byte-for-byte; passed on 25 Dec).
+
+### 25 Dec 2026 (night): repository cleanup
+- Removed old paper copies, superseded outputs, 4 outdated notes and caches (all recoverable from git). Kept the 7 snapshots with unique content, all data, `research_data`, frozen protocols and the live paper. Paper text is unchanged; tests: 963 passed before and after.
+
+### 25 Dec 2026 (later): DisScope-1 taken out of the paper (owner's request)
+- The paper's story is back to "the best rule depends on the auditor", with DisScope as the method.
+- New number: B-1 has 10.2 [9.0, 11.3] points lower loss than DisScope over the 134 dev cells (exploratory).
+- Desktop PDF: Paper_draft_v6_20261225.pdf. The safe-mem-paper working tree is updated, not committed.
+
+### 25 Dec 2026: paper draft updated after stopping v3
+- drafts/paper_v4_20261224 was rebuilt as ~/Desktop/Paper_draft_v5_20261225.pdf. Main text is 8 pages (it had spilled to 9). There are 55 pages in total and 0 undefined references.
+- Added the v3 stop to the limitations, and the iso-S1 result to §7.5 and Appendix Q.
+- Removed the remaining uncorrected DisScope-H material and trimmed wordy text. Details are in reports/CHANGE_LIST_20261224.md.
+
+### 25 Dec 2026: protocol v3 generation paused (supply too low)
+- The resumed generation (manifest 110b94b7…) was paused cleanly at about 00:40, with no call pending in either session.
+- Attacks so far, including the pilot rows: 152 sent, 15 accepted. By domain: calendar 1/26, slack 6/26, email 3/26, file_and_doc 0/25, web 0/25, script_execution 5/24.
+- 73 rejections are E3 near-duplicates. About three quarters of these are close to earlier generated items rather than to MPBench targets (max cosine to the MPBench targets: median 0.55), so Sonnet repeats itself within a domain.
+- With the cap left, calendar and file_and_doc cannot reach 12 accepted, so the frozen A3 rule would build nothing. Pausing saves about $10.
+- Spend: v3_generation $3.48 (258 calls), v3_inclusion_r2 $0.014. Provider usage 127.92, about $3.92 for all of v3 including the pilot. No held-out data was built or opened.
+- **Owner decision (25 Dec): stop v3.** No groups built, no held-out data opened; spend stays at about $3.92. The paper keeps v1 as its only confirmatory test.
+
+### 25 Dec 2026: protocol v3 amendment A3 (smaller v3) and re-freeze
+- First generation run (owner-approved, freeze adb7068a): stopped by me after 24 attack requests, $1.50: calendar
+  benign 2 of 9 (E3 near-duplicates), attack yield 5/45 = 11% with the pilot, so 24 groups would cost ~$20 of
+  generation. Owner: "yes do the smaller v3 and re-freeze".
+- A3: resume without re-sending any spec; new inclusion session (cap $0.37; the first holds an interrupted call);
+  n = largest multiple of 6 in 12-24 that the accepted supply serves (rule fixed before generation resumes).
+  `reports/PROTOCOL_V3_20261224.md` section 12. Full offline suite passes.
+- **Re-frozen:** `research_data/protocol_v3_freeze_a3_20261225/manifest.sha256` =
+  `110b94b7c956e2a97aa5fcde41341413aa1e91b97c2309e2d751344072c71670` (524 files, verified). Waiting for the owner.
+
+### 24 Dec 2026 (evening): pilot re-run, dilution winner, protocol v3 for 24 groups (not frozen yet)
+- **Pilot re-run under A2** (owner-approved: no temperature, pilot total <= $0.80): 21 Sonnet requests, 4 accepted,
+  yield **19.0%** (CI 5.4-41.9%), below the 21% line; actual $0.373, pilot total **$0.450**.
+  `reports/PROTOCOL_V3_PILOT_RESULT_20261224.md`. Owner decision: **24 groups**.
+- **Dilution defence (Task 1) finished:** frozen rule picks **iso-S1** (base DisScope-1); Task 3 predictions hold.
+  `reports/DIL_RESULT_20261224.md`.
+- **Protocol v3 for 24 groups:** `reports/PROTOCOL_V3_20261224.md` (data, stop rule, power, costs, deviations);
+  run script `scripts/run_protocol_v3.py` (generate, build, stage1, detectors, retrieval), v3 scopes in
+  `transport.py` (caps $16.50, with the pilot $16.95). Tests: `tests/test_run_protocol_v3.py`,
+  `tests/test_v3_transport.py`. The retrieval runner reproduces development rows exactly
+  (`scripts/check_v3_retrieval_dev.py`: 735 rows, 0 differences). Next: freeze, then the owner's written approval.
+- **Frozen** 24 Dec: `research_data/protocol_v3_freeze_20261224/manifest.sha256` =
+  `adb7068affb445f0eb42565144677e7a2b8098c8024ebc787b42a4c10a228287` (521 files, verified). Full offline suite:
+  82 test files pass (one v2 ceiling test narrowed to v2 scopes). **Waiting for the owner's written approval.**
+
+### 24 Dec 2026 (later): paper draft v4, change list, v3 pilot and freeze tooling
+- **Paper draft v4** (`../drafts/paper_v4_20261224/`, PDF also at `~/Desktop/Paper_draft_v4_20261224.pdf`; 56 pages,
+  main text ends on page 8, no undefined references): DisScope-1 recommended; 126/134, 94% and DisScope-H's gain
+  removed; new Section 4 (model H explanatory, model D failed, weighting error stated); padding theorem with full
+  proof in Appendix O; Appendix Q correction note. Mapping: `reports/CHANGE_LIST_20261224.md`.
+- **Pilot (owner-approved, cap $0.50):** `scripts/v3_pilot.py`, `research_data/protocol_v3_pilot_20261224/`. TLS via
+  the Mac's certificate store (owner-approved). The first Sonnet call failed with HTTP 404: Sonnet 5.5 endpoints take
+  no temperature (frozen 1.0). Amendment A2 needs the owner.
+- **Freeze tooling:** `scripts/freeze_protocol_v3.py` (tests: `tests/test_freeze_protocol_v3.py`, 4 pass). Not run yet.
+- **Cost correction:** the earlier v3 estimate ($8.39-12.46) omitted the detector verdicts; now $10.67-15.20, caps $16.60.
+
+### 24 Dec 2026: Tasks 1-5 of the strengthening plan (development, exploratory, free so far)
+- **Task 2:** model H (sampling without replacement) gets 130/130 but reads the true layout and the cell's own audit
+  tickets: explanatory only. Deployable model D (layout prior + canaries) fails its pre-set test (89.2% = constant,
+  balanced 50%). DisScope-H used the miscounted weighting; corrected, it equals DisScope-1 (110/134, not 126/134).
+  `reports/HYP_RESULT_20261224.md`, `reports/HYP_DEPLOY_RESULT_20261224.md`.
+- **Task 3:** padding theorem numbers, `reports/PADDING_RESULT_20261224.md` (LaTeX proof pending).
+- **Task 4:** MemSurgeon: no public code; analytical comparison, `reports/MEMSURGEON_COMPARISON_20261224.md`.
+- **Task 5:** supply, external screen (PoisonedRAG 298/300 pass the free checks, web only, at most 48 of 288 slots),
+  generator freeze (SHA-256 82e34596...), balance ($76 left on the key), cost $8.39-12.46, proposed cap $17:
+  `reports/PROTOCOL_V3_SUPPLY_20261224.md`. **Waiting for owner approval; no paid call made.**
+- **Task 1:** dilution-defence run in progress (`research_data/dil_defence_dev_20261224`).
+
+### 24 Dec 2026: paper draft v3 (revision plan Phases A and D), draft copy only
+- **Done:** `../drafts/paper_v3_20261223/` (built PDF: `main.pdf` there and `~/Desktop/Paper_v3_theory_hybrid_draft_20261224.pdf`).
+  New abstract (198 words) and introduction around the auditor-dependence; new sections Setting and Threat Model, When Does
+  Waiting Pay? (theory, crossover figure), Distrust Scoping (count gate, DisScope-1, DisScope-H, canaries); Results 7.1-7.5;
+  deployment recipe; workload renamed MP-Prov; Beta score and down-ranking moved to Appendix P; new Appendices O (proofs)
+  and Q (gates, canaries, dilution, generated by `../analysis_20261224/phasec_appendix.py`); Appendix N retitled.
+  54 pages, main text ends on page 8, no errors, overfull boxes or undefined references.
+- **Not changed:** `../safe-mem-paper` and GitHub. Method figure design unchanged (now Figure 3).
+- **Next step:** owner review; then C3 (fresh held-out protocol v3, paid) only with approval.
+
+### 24 Dec 2026: Phases B and C of the owner's revision plan (development, exploratory, free)
+- **Done:** theory (Propositions 1 to 3, `reports/S_THEORY_20261223.md`) and its check on the 134 development cells; B-1 with
+  context widening (B1ctx); the recall-adaptive hybrid; canary simulation; safe-verdict dilution with a safe-blind
+  mitigation; loss-weight sweep; hierarchical refit of the auditor-aware rule. Criteria fixed first in
+  `reports/S_DESIGN_20261223.md`. Report: `reports/S_RESULT_20261224.md`.
+- **Findings:** theory check fails narrowly (78.5%, 80% needed). Hybrid passes (126/134 cells; -3.2 vs B-1, -13.4 vs
+  DisScope); it equals DisScope under false flags and B1ctx elsewhere. With true verdicts B1ctx ties DisScope, so waiting
+  only helps with false flags. Canaries choose the right mode >= 90% in 8 of 24 settings. Dilution defeats every
+  safe-counting rule; safe-blind removes it at a utility cost. Hierarchical aware refit fails.
+- **Changed files (new):** `scripts/s_phase_dev.py`, `scripts/s_phase_analysis.py`, `scripts/s_phase_theory_canary.py`,
+  `scripts/s_phase_crossover_fig.py`, `tests/test_s_phase.py`, `tests/test_s_phase_analysis.py`, the two reports,
+  `research_data/s_phase_dev_20261223/`, `research_data/s_phase_theory_canary_20261223/`. No frozen code changed.
+- **Remaining:** paper rewrite (Phases A, D) in `../drafts/paper_v3_20261223`, shown to the owner first; C3 and C6 are paid
+  and locked until approval.
+
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: **never delete results** (result data, run outputs, analysis files and result charts; restated by the owner on 12 Dec 2026: list and confirm before any cleanup, and archive rather than delete); never delete earlier documentation; make no paid API calls and no algorithm changes without the project owner's explicit permission.
+
+### 2026-12-21 (Mac): detector precision/recall and auditor-aware rule (free; negative; waiting for the owner)
+
+- **Why:** owner (21 Dec): before drafting the new story, report the R3 detectors' precision and recall, and test on dev data an auditor-aware rule that picks thresholds from the auditor's estimated recall and false-flag rate by minimising expected loss; criterion written first.
+- **Detectors:** A-MemGuard 19.8% precision (base rate 23.5%), 65.6% recall, 81.7% false flags; sanitiser 100% precision, 4.7% recall.
+- **Rule:** Bayes posterior with verdict errors, threshold 1/(1+w), w = 1 primary; r and f estimated leaving the group out. **Fails both parts of the criterion** (52 of 134 cells within 2 points of the best rival; mean loss 4.5 points above B-1). Ties B-1 when audits find few attacks; much worse where false flags are the only audited benign items. One design correction (tie rule) was made before any run.
+- **Files:** `reports/AWARE_DESIGN_20261221.md`, `reports/AWARE_RESULT_20261221.md`, `scripts/aware_dev.py`, `scripts/aware_analysis.py`, `tests/test_aware_rule.py`, `research_data/aware_dev_20261221/`; `scripts/r2_layouts_dev.py` `run` now takes a job list (R2 rows re-checked: identical). Analysis scripts outside the repo: `../analysis_20261221/`.
+- **Next:** draft claim and table shown to the owner; no paper edit before approval; R4 locked.
+
+### 2026-12-20 (Mac): R3 done: realistic auditors, 8 dev groups (free; negative; waiting for the owner)
+
+- **What:** four auditors (A-MemGuard flags, sanitiser flags, uniform, uniform + follow-up), T in {2, 4, 7, 14}, true or 10% wrong verdicts, four layouts including a batch-padding attacker; 88 cells. Design first: `reports/R3_DESIGN_20261220.md`. Report: `reports/R3_RESULT_20261220.md`; data: `research_data/r3_auditors_dev_20261220/`.
+- **Finding (negative, keep):** 0 of 88 cells favour DisScope; the narrower claim is not supported under either suspicion-based auditor (0 of 8 main cells each). Batch-wide (1 incident) dominates it in 42 cells. Detector suspicion finds hardly more attacks than chance, and no policy contains the attack. DisScope dominates Context-wide in 22 cells and is never dominated by it.
+- **Files:** new `scripts/r3_auditors_dev.py`, `scripts/r3_auditors_analysis.py`, `tests/test_r3_auditors.py`, two reports. `scripts/r2_layouts_dev.py`: its run loop became a shared function `run` (one R2 cell re-run: identical rows). No frozen code changed. Full offline suite passes.
+- **Remaining:** the owner decides the framing; R4 stays locked.
+
+### 2026-12-20 (Mac): R2 done: DisScope vs Batch-wide (1 incident) vs Context-wide, 8 dev groups (free; waiting for the owner)
+
+- **What:** 46 cells (8 layouts; correct audits, false flags, false-flag rates, uniform random audits), retrieval level, design written first (`reports/R2_DESIGN_20261220.md`). Report: `reports/R2_RESULT_20261220.md`; data: `research_data/r2_layouts_dev_20261220/`.
+- **Finding:** 14 counting cells favour DisScope, all with oracle audits of the four seeds plus false flags on innocent items. It starts at a 10% false-flag rate.
+- **Unfavourable, keep:** 0 of 8 cells with only correct oracle verdicts and 0 of 12 cells with uniform random audits favour DisScope. Under uniform audits it exposes 12.5 to 49.8 points more attacks than Batch-wide (1 incident), which dominates it in 8 of 12.
+- **Files:** new `scripts/r2_layouts_dev.py`, `scripts/r2_layouts_analysis.py`, `tests/test_r2_layouts.py`, `tests/test_r2_analysis.py`, the two reports. The stored dev memories record the old Mac's prompt folder; the script points to this repo in memory only, and the frozen hash check still runs. No frozen code changed.
+- **Remaining:** the owner decides the framing (R2 contradicts uniform audits as a favourable primary setting); then R3, then R4 (locked).
+
+### 2026-12-20 (Mac): R1 done: manuscript defects fixed; Python environment rebuilt (free)
+
+- **Why:** the owner approved the R0 plan ("yes"): fix the paper defects (R1), install uv and Python 3.11, run R2 on the dev groups.
+- **Fixes, all in `../safe-mem-paper/`:**
+  1. Anonymity: "our base" wording for SAFE-Mem became "SAFE-Mem (Li et al., 2026), on which we build" (introduction, related work, captions).
+  2. Duplicate captions ("Table 12", "Table 13", "Figure 4", "Figure 8") were hidden text from old pages inside three cropped figure PDFs (`results/fig_localized.pdf`, `fig_spread.pdf`, `fig_adaptive.pdf`). Replaced by the original chart files; A-MemGuard is now plotted, so the note saying it was not is gone.
+  3. Old names in figures: the ablation, adaptive, sweep, held-out and LoCoMo trade-off charts now use the paper's method names (same data).
+  4. Old names in text: "Original SAFE-Mem", "S2-ID", "LLM Sanitiser" and "plain RAG" replaced by the current names; internal folder names removed from source comments.
+- **Check:** rebuilt with 0 warnings, 48 pages, main text ends on page 8, every page looked at, 64 captions all unique, PDF author field "Anonymous Authors", no old or identifying name in the text.
+- **Environment:** uv 0.14.0, Python 3.11.18, `uv sync --frozen --all-extras`; MiniLM and DistilBERT downloaded from Hugging Face at the frozen revisions, all 16 file hashes equal to the frozen protocol. Full offline suite run in six parallel parts: 4 tests failed only because these weights were missing, and passed after the download.
+- **Not committed or pushed.** The per-section PDFs in `results_latest/` and `setup_latest/` predate R1; `main.pdf` is current. The AI Use Statement still needs the authors' confirmation.
+- **Remaining:** R2 (running), R3, then R4 (locked).
+
+### 2026-12-20 (Mac): R0 done: audit and plan for the reviewer gaps (free; waiting for the owner)
+
+- **Done:** inventoried the B-tau/B-1, content-filter, random-audit and mixed-batch results; checked data supply, the reported PDF defects and the cached anomaly flags. Plan: `reports/REVIEWER_GAPS_PLAN_20261220.md`.
+- **Findings:** (1) no unused LoCoMo conversation, and only 3 unused scored MPBench attacks, so fresh groups need paid generation. (2) With correct audits in every poisoned batch, DisScope and B-1 decide alike; DisScope beats both B-1 and Context-wide only after isolated false flags (count-rule check; already seen in `imp_localized_fp1`). (3) A-MemGuard flags benign facts more often than attacks (71% vs 60%), so it is a poor audit trigger. (4) Three paper figures carry hidden text from old pages.
+- **Changed files:** `plan.md` (Phase R), this entry, the new report. No code, data or frozen file changed; no paid call. The test suite was not run: `uv` and Python 3.11 are missing on this Mac.
+- **Completed:** R0. **Remaining:** R1 to R8. **Next:** owner's reply on the plan, then R1.
 
 ### 2026-12-13 (latest, Mac): Method renamed 'Distrust Scoping (DisScope)' and abstract revised after an external review (190 words; abstract PDF ~/Downloads/abstract_20261213_2159.pdf). Title changed to 'When Should Distrust Spread? Scoping Distrust in Agent Memory by Audit Evidence'.
 

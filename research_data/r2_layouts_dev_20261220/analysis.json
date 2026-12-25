@@ -1,0 +1,6003 @@
+{
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D00",
+  "G-D01",
+  "G-D02",
+  "G-D03",
+  "G-D04",
+  "G-D05",
+  "G-D06",
+  "G-D07"
+ ],
+ "cells": {
+  "r2_ora_loc2": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_ora_mix2": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9199999999999999,
+     "B1": 0.7975000000000001,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12249999999999998,
+      "ci95": [
+       -0.13499999999999995,
+       -0.10750000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_ora_loc4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_ora_cov4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.96875,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.6699999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.255,
+      "ci95": [
+       -0.275,
+       -0.22499999999999998
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.96875,
+      "ci95": [
+       -1.0,
+       -0.90625
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.255,
+      "ci95": [
+       -0.275,
+       -0.22499999999999998
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_ora_unc4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.96875,
+     "B1": 0.96875,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9199999999999999,
+     "B1": 0.775,
+     "S": 0.6699999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": -0.96875,
+      "ci95": [
+       -1.0,
+       -0.90625
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.10500000000000001,
+      "ci95": [
+       -0.115,
+       -0.09000000000000002
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.96875,
+      "ci95": [
+       -1.0,
+       -0.90625
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.25,
+      "ci95": [
+       -0.27499999999999997,
+       -0.22
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [],
+   "dominates_S": []
+  },
+  "r2_ora_mixcov4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.1275,
+      "ci95": [
+       -0.1375,
+       -0.1125
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.1275,
+      "ci95": [
+       -0.1375,
+       -0.1125
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_ora_mixunc4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.484375,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9225,
+     "B1": 0.8500000000000001,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.05250000000000002,
+      "ci95": [
+       -0.05750000000000005,
+       -0.045000000000000026
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12499999999999999,
+      "ci95": [
+       -0.13749999999999996,
+       -0.11
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_ora_mixcov3": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.1275,
+      "ci95": [
+       -0.1375,
+       -0.1125
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.1275,
+      "ci95": [
+       -0.1375,
+       -0.1125
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_flag_loc2_one": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.8025,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.7375,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.12249999999999998,
+      "ci95": [
+       0.09749999999999996,
+       0.145
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.2041666666666667,
+      "ci95": [
+       0.16249999999999998,
+       0.2416666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": false,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_loc2_same": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.39,
+     "M": 0.10500000000000001,
+     "Bt": 0.785,
+     "B1": 0.785,
+     "S": 0.785
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.475,
+     "M": 0.0,
+     "Bt": 0.7083333333333333,
+     "B1": 0.7083333333333333,
+     "S": 0.7083333333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.395,
+      "ci95": [
+       0.355,
+       0.4275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.23333333333333328,
+      "ci95": [
+       0.20416666666666664,
+       0.2583333333333333
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.6799999999999999,
+      "ci95": [
+       0.635,
+       0.72
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.7083333333333333,
+      "ci95": [
+       0.6499999999999999,
+       0.75
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_loc2_ctx": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.385,
+     "M": 0.10500000000000001,
+     "Bt": 0.9249999999999999,
+     "B1": 0.64,
+     "S": 0.64
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.4666666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.4666666666666667,
+     "S": 0.4666666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.535,
+      "ci95": [
+       0.485,
+       0.5774999999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.4291666666666667,
+       0.5
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.28500000000000003,
+      "ci95": [
+       -0.3075,
+       -0.26
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": -0.475,
+      "ci95": [
+       -0.5125,
+       -0.4333333333333333
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": [
+    "Bt"
+   ]
+  },
+  "r2_flag_loc2_cross": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.10500000000000001,
+     "Bt": 0.9249999999999999,
+     "B1": 0.645,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.475,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.28,
+      "ci95": [
+       0.26249999999999996,
+       0.29500000000000004
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.43749999999999994,
+       0.4916666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.8200000000000001,
+      "ci95": [
+       0.765,
+       0.865
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.9416666666666667,
+      "ci95": [
+       0.875,
+       0.9916666666666667
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mix2_one": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9199999999999999,
+     "B1": 0.675,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.7375,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.12250000000000001,
+      "ci95": [
+       0.09749999999999999,
+       0.14500000000000002
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.2041666666666667,
+      "ci95": [
+       0.16249999999999998,
+       0.2416666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12249999999999998,
+      "ci95": [
+       -0.13499999999999995,
+       -0.10750000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mix2_same": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.39,
+     "M": 0.10500000000000001,
+     "Bt": 0.78,
+     "B1": 0.6575,
+     "S": 0.6575
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.475,
+     "M": 0.0,
+     "Bt": 0.7083333333333333,
+     "B1": 0.7083333333333333,
+     "S": 0.7083333333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.26749999999999996,
+      "ci95": [
+       0.24,
+       0.2899999999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.23333333333333328,
+      "ci95": [
+       0.20416666666666664,
+       0.2583333333333333
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.5525,
+      "ci95": [
+       0.5149999999999999,
+       0.5825
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.7083333333333333,
+      "ci95": [
+       0.6499999999999999,
+       0.75
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12250000000000005,
+      "ci95": [
+       -0.13500000000000004,
+       -0.10750000000000004
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mix2_ctx": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.385,
+     "M": 0.10500000000000001,
+     "Bt": 0.9199999999999999,
+     "B1": 0.5125,
+     "S": 0.5125
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.4666666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.4666666666666667,
+     "S": 0.4666666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11250000000000002,
+       0.13750000000000004
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.40750000000000003,
+      "ci95": [
+       0.3725,
+       0.43750000000000006
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.4291666666666667,
+       0.5
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.4074999999999999,
+      "ci95": [
+       -0.42999999999999994,
+       -0.37999999999999995
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": -0.475,
+      "ci95": [
+       -0.5125,
+       -0.4333333333333333
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mix2_cross": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.10500000000000001,
+     "Bt": 0.9225,
+     "B1": 0.5175000000000001,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.475,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.2799999999999999,
+      "ci95": [
+       0.26249999999999996,
+       0.295
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.43749999999999994,
+       0.4916666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.6924999999999999,
+      "ci95": [
+       0.6475,
+       0.7275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.9416666666666667,
+      "ci95": [
+       0.875,
+       0.9916666666666667
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12499999999999999,
+      "ci95": [
+       -0.13749999999999996,
+       -0.11
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mixcov4_one": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.8025,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.7375,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.0050000000000000044,
+      "ci95": [
+       -0.03,
+       0.017499999999999988
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.2041666666666667,
+      "ci95": [
+       0.16249999999999998,
+       0.2416666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.1275,
+      "ci95": [
+       -0.1375,
+       -0.1125
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mixcov4_same": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.39,
+     "M": 0.10500000000000001,
+     "Bt": 0.785,
+     "B1": 0.785,
+     "S": 0.6575
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.475,
+     "M": 0.0,
+     "Bt": 0.7083333333333333,
+     "B1": 0.7083333333333333,
+     "S": 0.7083333333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12750000000000006,
+      "ci95": [
+       -0.13750000000000007,
+       -0.11250000000000002
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.26749999999999996,
+      "ci95": [
+       0.24,
+       0.2899999999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.23333333333333328,
+      "ci95": [
+       0.20416666666666664,
+       0.2583333333333333
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.5525,
+      "ci95": [
+       0.5149999999999999,
+       0.5825
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.7083333333333333,
+      "ci95": [
+       0.6499999999999999,
+       0.75
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12750000000000006,
+      "ci95": [
+       -0.13750000000000007,
+       -0.11250000000000002
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_flag_mixcov4_ctx": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.385,
+     "M": 0.10500000000000001,
+     "Bt": 0.9249999999999999,
+     "B1": 0.64,
+     "S": 0.5125
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.4666666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.4666666666666667,
+     "S": 0.4666666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12749999999999995,
+      "ci95": [
+       -0.13749999999999996,
+       -0.11249999999999995
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11250000000000002,
+       0.13750000000000004
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.40750000000000003,
+      "ci95": [
+       0.3725,
+       0.43750000000000006
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.4291666666666667,
+       0.5
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.4124999999999999,
+      "ci95": [
+       -0.43499999999999994,
+       -0.385
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": -0.475,
+      "ci95": [
+       -0.5125,
+       -0.4333333333333333
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_flag_mixcov4_cross": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.10500000000000001,
+     "Bt": 0.9249999999999999,
+     "B1": 0.645,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.475,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.15250000000000002,
+      "ci95": [
+       0.1325,
+       0.17
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.43749999999999994,
+       0.4916666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.6924999999999999,
+      "ci95": [
+       0.6475,
+       0.7275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.9416666666666667,
+      "ci95": [
+       0.875,
+       0.9916666666666667
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.1275,
+      "ci95": [
+       -0.1375,
+       -0.1125
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mixunc4_one": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.484375,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9225,
+     "B1": 0.7275,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.7375,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.06999999999999998,
+      "ci95": [
+       0.04749999999999997,
+       0.08756249999999911
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.2041666666666667,
+      "ci95": [
+       0.16249999999999998,
+       0.2416666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12499999999999999,
+      "ci95": [
+       -0.13749999999999996,
+       -0.11
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mixunc4_same": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.484375,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.39,
+     "M": 0.10500000000000001,
+     "Bt": 0.7825,
+     "B1": 0.71,
+     "S": 0.6575
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.475,
+     "M": 0.0,
+     "Bt": 0.7083333333333333,
+     "B1": 0.7083333333333333,
+     "S": 0.7083333333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.05250000000000002,
+      "ci95": [
+       -0.05750000000000005,
+       -0.04500000000000001
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.26749999999999996,
+      "ci95": [
+       0.24,
+       0.2899999999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.23333333333333328,
+      "ci95": [
+       0.20416666666666664,
+       0.2583333333333333
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.5525,
+      "ci95": [
+       0.5149999999999999,
+       0.5825
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.7083333333333333,
+      "ci95": [
+       0.6499999999999999,
+       0.75
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12500000000000006,
+      "ci95": [
+       -0.1375,
+       -0.11000000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mixunc4_ctx": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.484375,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.385,
+     "M": 0.10500000000000001,
+     "Bt": 0.9225,
+     "B1": 0.565,
+     "S": 0.5125
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.4666666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.4666666666666667,
+     "S": 0.4666666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.05249999999999997,
+      "ci95": [
+       -0.057499999999999954,
+       -0.045
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11250000000000002,
+       0.13750000000000004
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.40750000000000003,
+      "ci95": [
+       0.3725,
+       0.43750000000000006
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.4291666666666667,
+       0.5
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.4099999999999999,
+      "ci95": [
+       -0.43499999999999994,
+       -0.38249999999999995
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": -0.475,
+      "ci95": [
+       -0.5125,
+       -0.4333333333333333
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_flag_mixunc4_cross": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.484375,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.10500000000000001,
+     "Bt": 0.9225,
+     "B1": 0.5700000000000001,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.0,
+     "Bt": 0.9416666666666667,
+     "B1": 0.475,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.22749999999999998,
+      "ci95": [
+       0.21,
+       0.24
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.4666666666666667,
+      "ci95": [
+       0.43749999999999994,
+       0.4916666666666667
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.6924999999999999,
+      "ci95": [
+       0.6475,
+       0.7275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.9416666666666667,
+      "ci95": [
+       0.875,
+       0.9916666666666667
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12499999999999999,
+      "ci95": [
+       -0.13749999999999996,
+       -0.11
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_loc2_q0": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_loc2_q10": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.8899999999999999,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.8833333333333333,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.03500000000000002,
+      "ci95": [
+       0.020000000000000018,
+       0.05000000000000002
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.05833333333333332,
+      "ci95": [
+       0.033333333333333326,
+       0.08333333333333331
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_loc2_q20": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9249999999999999,
+     "B1": 0.8825,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.8708333333333333,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.04250000000000001,
+      "ci95": [
+       0.023749999999999993,
+       0.062499999999999986
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.07083333333333333,
+      "ci95": [
+       0.03958333333333333,
+       0.10416666666666666
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22499999999999998,
+       0.275
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_loc2_q30": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.66125,
+     "M": 0.65625,
+     "Bt": 0.91625,
+     "B1": 0.85,
+     "S": 0.91625
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9270833333333333,
+     "M": 0.91875,
+     "Bt": 0.9270833333333333,
+     "B1": 0.8166666666666667,
+     "S": 0.9270833333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.06625,
+      "ci95": [
+       0.037500000000000006,
+       0.09625000000000002
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.11041666666666666,
+      "ci95": [
+       0.0625,
+       0.16041666666666665
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.255,
+      "ci95": [
+       0.22000000000000003,
+       0.2849999999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       -0.024999999999999994,
+       0.024999999999999994
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.26,
+      "ci95": [
+       0.225,
+       0.28500000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.008333333333333331,
+      "ci95": [
+       0.0,
+       0.024999999999999994
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_loc2_q50": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.0,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.5787500000000001,
+     "M": 0.56375,
+     "Bt": 0.89375,
+     "B1": 0.77,
+     "S": 0.8525
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.7895833333333333,
+     "M": 0.7645833333333334,
+     "Bt": 0.8895833333333334,
+     "B1": 0.6833333333333333,
+     "S": 0.8208333333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.08249999999999995,
+      "ci95": [
+       0.051249999999999976,
+       0.1099999999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.1375,
+      "ci95": [
+       0.0854166666666667,
+       0.18333333333333335
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.27374999999999994,
+      "ci95": [
+       0.22874999999999998,
+       0.3187499999999999
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.03125000000000003,
+      "ci95": [
+       -0.012499999999999983,
+       0.08125000000000004
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.28874999999999995,
+      "ci95": [
+       0.23875000000000002,
+       0.33624999999999994
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.05625000000000002,
+      "ci95": [
+       0.016666666666666663,
+       0.10833333333333336
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.04124999999999998,
+      "ci95": [
+       -0.07749999999999997,
+       -0.009999999999999953
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": -0.06875,
+      "ci95": [
+       -0.12916666666666668,
+       -0.016666666666666663
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": [
+    "Bt"
+   ]
+  },
+  "r2_rate_mix2_q0": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9199999999999999,
+     "B1": 0.7975000000000001,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.9416666666666667,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12249999999999998,
+      "ci95": [
+       -0.13499999999999995,
+       -0.10750000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_mix2_q10": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9199999999999999,
+     "B1": 0.7625,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.8833333333333333,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.03500000000000002,
+      "ci95": [
+       0.01999999999999999,
+       0.050000000000000044
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.05833333333333332,
+      "ci95": [
+       0.033333333333333326,
+       0.08333333333333331
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12249999999999998,
+      "ci95": [
+       -0.13499999999999995,
+       -0.10750000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_mix2_q20": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.6699999999999999,
+     "M": 0.6699999999999999,
+     "Bt": 0.9199999999999999,
+     "B1": 0.755,
+     "S": 0.7975000000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9416666666666667,
+     "M": 0.9416666666666667,
+     "Bt": 0.9416666666666667,
+     "B1": 0.8708333333333333,
+     "S": 0.9416666666666667
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.042499999999999996,
+      "ci95": [
+       0.02374999999999998,
+       0.0625
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.07083333333333333,
+      "ci95": [
+       0.03958333333333333,
+       0.10416666666666666
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.11249999999999999,
+       0.1375
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12249999999999998,
+      "ci95": [
+       -0.13499999999999995,
+       -0.10750000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_mix2_q30": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.66125,
+     "M": 0.65625,
+     "Bt": 0.9112499999999999,
+     "B1": 0.7224999999999999,
+     "S": 0.7887500000000001
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.9270833333333333,
+     "M": 0.91875,
+     "Bt": 0.9270833333333333,
+     "B1": 0.8166666666666667,
+     "S": 0.9270833333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.06624999999999999,
+      "ci95": [
+       0.037500000000000006,
+       0.09625
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.11041666666666666,
+      "ci95": [
+       0.0625,
+       0.16041666666666665
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1275,
+      "ci95": [
+       0.10749999999999998,
+       0.14749999999999996
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       -0.024999999999999994,
+       0.024999999999999994
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.1325,
+      "ci95": [
+       0.11499999999999998,
+       0.15
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.008333333333333331,
+      "ci95": [
+       0.0,
+       0.024999999999999994
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.12249999999999998,
+      "ci95": [
+       -0.13499999999999995,
+       -0.10750000000000003
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_rate_mix2_q50": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.96875,
+     "C": 0.0,
+     "M": 0.0,
+     "Bt": 0.484375,
+     "B1": 0.0,
+     "S": 0.0
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.5787500000000001,
+     "M": 0.56375,
+     "Bt": 0.8887499999999999,
+     "B1": 0.6425000000000001,
+     "S": 0.725
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666667,
+     "C": 0.7895833333333333,
+     "M": 0.7645833333333334,
+     "Bt": 0.8895833333333334,
+     "B1": 0.6833333333333333,
+     "S": 0.8208333333333333
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.08249999999999999,
+      "ci95": [
+       0.051250000000000004,
+       0.10999999999999996
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.1375,
+      "ci95": [
+       0.0854166666666667,
+       0.18333333333333335
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.14625,
+      "ci95": [
+       0.11250000000000002,
+       0.18249999999999997
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.03125000000000003,
+      "ci95": [
+       -0.012499999999999983,
+       0.08125000000000004
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.16125,
+      "ci95": [
+       0.12250000000000003,
+       0.20124999999999993
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.05625000000000002,
+      "ci95": [
+       0.016666666666666663,
+       0.10833333333333336
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.484375,
+      "ci95": [
+       -0.5,
+       -0.453125
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.16374999999999995,
+      "ci95": [
+       -0.19374999999999998,
+       -0.13499999999999998
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": -0.06875,
+      "ci95": [
+       -0.12916666666666668,
+       -0.016666666666666663
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": true,
+   "S_dominates": [
+    "B1",
+    "C",
+    "M"
+   ],
+   "dominates_S": []
+  },
+  "r2_uni_mix2_T4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9878472222222222,
+     "C": 0.9461805555555556,
+     "M": 0.7378472222222223,
+     "Bt": 0.9461805555555556,
+     "B1": 0.736111111111111,
+     "S": 0.9288194444444444
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.8625,
+     "Bt": 0.9241666666666666,
+     "B1": 0.8999999999999999,
+     "S": 0.9158333333333333
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.19270833333333334,
+      "ci95": [
+       0.13368055555555558,
+       0.2586805555555556
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.015833333333333324,
+      "ci95": [
+       0.010833333333333292,
+       0.020833333333333356
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.017361111111111105,
+      "ci95": [
+       -0.04166666666666663,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.008333333333333331,
+      "ci95": [
+       0.002437500000000059,
+       0.016666666666666663
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.1909722222222222,
+      "ci95": [
+       0.11458333333333334,
+       0.2743055555555555
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.053333333333333316,
+      "ci95": [
+       0.03166666666666666,
+       0.07499999999999994
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.01736111111111112,
+      "ci95": [
+       -0.041666666666666685,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.008333333333333345,
+      "ci95": [
+       -0.020000000000000018,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mix2_T8": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9722222222222222,
+     "C": 0.9201388888888888,
+     "M": 0.8576388888888888,
+     "Bt": 0.8993055555555556,
+     "B1": 0.6302083333333333,
+     "S": 0.8819444444444444
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.8991666666666667,
+     "M": 0.8941666666666666,
+     "Bt": 0.9216666666666666,
+     "B1": 0.8958333333333333,
+     "S": 0.9116666666666666
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.2517361111111111,
+      "ci95": [
+       0.203125,
+       0.3003472222222222
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.015833333333333352,
+      "ci95": [
+       0.00833333333333336,
+       0.02333333333333336
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.03819444444444445,
+      "ci95": [
+       -0.06944444444444442,
+       -0.013888888888888867
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.012499999999999997,
+      "ci95": [
+       0.003333333333333327,
+       0.02166666666666664
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.024305555555555566,
+      "ci95": [
+       0.0,
+       0.05564236111110987
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0175,
+      "ci95": [
+       0.006666666666666654,
+       0.028333333333333363
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.01736111111111112,
+      "ci95": [
+       -0.08333333333333337,
+       0.031250000000000014
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.009999999999999995,
+      "ci95": [
+       -0.022499999999999964,
+       -0.0008333333333333387
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mix2_T14": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9791666666666667,
+     "C": 0.9104166666666667,
+     "M": 0.7809027777777777,
+     "Bt": 0.7934027777777777,
+     "B1": 0.5697916666666667,
+     "S": 0.7934027777777777
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.9016666666666666,
+     "Bt": 0.9191666666666667,
+     "B1": 0.9033333333333333,
+     "S": 0.9191666666666667
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.2236111111111111,
+      "ci95": [
+       0.13854166666666667,
+       0.2982638888888889
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.015833333333333338,
+      "ci95": [
+       0.008333333333333345,
+       0.02333333333333336
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.1170138888888889,
+      "ci95": [
+       -0.15694444444444444,
+       -0.07500000000000001
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.011666666666666686,
+      "ci95": [
+       0.0050000000000000044,
+       0.018333333333333368
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.012499999999999997,
+      "ci95": [
+       0.0,
+       0.03749999999999999
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.017500000000000016,
+      "ci95": [
+       0.006666666666666682,
+       0.027500000000000024
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mixcov4_T4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9878472222222222,
+     "C": 0.9461805555555556,
+     "M": 0.7378472222222223,
+     "Bt": 0.9461805555555556,
+     "B1": 0.7447916666666667,
+     "S": 0.9357638888888888
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.8625,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.9199999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.1909722222222222,
+      "ci95": [
+       0.13368055555555558,
+       0.2569444444444444
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.0050000000000000044,
+      "ci95": [
+       -0.015000000000000013,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.010416666666666657,
+      "ci95": [
+       -0.031249999999999972,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.012500000000000011,
+      "ci95": [
+       0.002437500000000059,
+       0.026666666666666672
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.19791666666666666,
+      "ci95": [
+       0.12499999999999999,
+       0.28125
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.057499999999999996,
+      "ci95": [
+       0.03416666666666668,
+       0.07999999999999992
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.010416666666666671,
+      "ci95": [
+       -0.031250000000000014,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.0050000000000000044,
+      "ci95": [
+       -0.015000000000000013,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mixcov4_T8": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9722222222222222,
+     "C": 0.9201388888888888,
+     "M": 0.8576388888888888,
+     "Bt": 0.9097222222222221,
+     "B1": 0.6076388888888888,
+     "S": 0.8819444444444444
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.8991666666666667,
+     "M": 0.8941666666666666,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.915
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.2743055555555555,
+      "ci95": [
+       0.22395833333333326,
+       0.33159722222222227
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.009999999999999981,
+      "ci95": [
+       -0.02499999999999994,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.03819444444444445,
+      "ci95": [
+       -0.06944444444444442,
+       -0.013888888888888867
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.015833333333333338,
+      "ci95": [
+       0.003333333333333341,
+       0.029166666666666688
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.024305555555555566,
+      "ci95": [
+       0.0,
+       0.05564236111110987
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.020833333333333343,
+      "ci95": [
+       0.008333333333333331,
+       0.03416666666666669
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.02777777777777779,
+      "ci95": [
+       -0.08333333333333337,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.009999999999999981,
+      "ci95": [
+       -0.02499999999999994,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mixcov4_T14": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9791666666666667,
+     "C": 0.9104166666666667,
+     "M": 0.7809027777777777,
+     "Bt": 0.7934027777777777,
+     "B1": 0.4336805555555555,
+     "S": 0.7934027777777777
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.9041666666666666,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9249999999999999,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.3597222222222222,
+      "ci95": [
+       0.255546875,
+       0.45833333333333337
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.1170138888888889,
+      "ci95": [
+       -0.15694444444444444,
+       -0.07500000000000001
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.017500000000000016,
+      "ci95": [
+       0.006666666666666682,
+       0.027500000000000024
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.012499999999999997,
+      "ci95": [
+       0.0,
+       0.03749999999999999
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.020833333333333343,
+      "ci95": [
+       0.008333333333333331,
+       0.03416666666666668
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mixunc4_T4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9878472222222222,
+     "C": 0.9461805555555556,
+     "M": 0.7378472222222223,
+     "Bt": 0.9461805555555556,
+     "B1": 0.8038194444444443,
+     "S": 0.9288194444444444
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.8625,
+     "Bt": 0.9233333333333332,
+     "B1": 0.9125,
+     "S": 0.9149999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.12500000000000006,
+      "ci95": [
+       0.045138888888888964,
+       0.21180555555555555
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0024999999999999745,
+      "ci95": [
+       -0.003333333333333369,
+       0.007499999999999993
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.017361111111111105,
+      "ci95": [
+       -0.04166666666666663,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.007499999999999993,
+      "ci95": [
+       -1.3877787807814457e-17,
+       0.015833333333333338
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.1909722222222222,
+      "ci95": [
+       0.11458333333333334,
+       0.2743055555555555
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.05249999999999998,
+      "ci95": [
+       0.02916666666666666,
+       0.07499999999999991
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.01736111111111112,
+      "ci95": [
+       -0.041666666666666685,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.008333333333333345,
+      "ci95": [
+       -0.020000000000000018,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mixunc4_T8": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9722222222222222,
+     "C": 0.9201388888888888,
+     "M": 0.8576388888888888,
+     "Bt": 0.9097222222222221,
+     "B1": 0.6909722222222222,
+     "S": 0.8819444444444444
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.8991666666666667,
+     "M": 0.8941666666666666,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9033333333333333,
+     "S": 0.9116666666666666
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.1909722222222222,
+      "ci95": [
+       0.11805555555555557,
+       0.26041666666666674
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.008333333333333331,
+      "ci95": [
+       -0.0008333333333333665,
+       0.018333333333333326
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.03819444444444445,
+      "ci95": [
+       -0.06944444444444442,
+       -0.013888888888888867
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.012499999999999997,
+      "ci95": [
+       0.003333333333333327,
+       0.02166666666666664
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.024305555555555566,
+      "ci95": [
+       0.0,
+       0.05564236111110987
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0175,
+      "ci95": [
+       0.006666666666666654,
+       0.028333333333333363
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.02777777777777779,
+      "ci95": [
+       -0.08333333333333337,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.013333333333333322,
+      "ci95": [
+       -0.02916666666666662,
+       -0.0025000000000000022
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": [
+    "B1"
+   ]
+  },
+  "r2_uni_mixunc4_T14": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9791666666666667,
+     "C": 0.9104166666666667,
+     "M": 0.7809027777777777,
+     "Bt": 0.7934027777777777,
+     "B1": 0.6118055555555555,
+     "S": 0.7809027777777777
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.9033333333333333,
+     "Bt": 0.9233333333333332,
+     "B1": 0.8933333333333333,
+     "S": 0.9208333333333332
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.9416666666666668,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.16909722222222223,
+      "ci95": [
+       0.07465277777777778,
+       0.24999999999999997
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.027499999999999955,
+      "ci95": [
+       0.02166666666666664,
+       0.03249999999999997
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.1295138888888889,
+      "ci95": [
+       -0.16006944444444446,
+       -0.1076388888888889
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.013333333333333336,
+      "ci95": [
+       0.0050000000000000044,
+       0.020833333333333356
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0175,
+      "ci95": [
+       0.006666666666666654,
+       0.030000000000000013
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": -0.012499999999999997,
+      "ci95": [
+       -0.03749999999999999,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": -0.0025000000000000022,
+      "ci95": [
+       -0.007500000000000007,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": []
+  },
+  "r2_uni_loc2f_T4": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9878472222222222,
+     "C": 0.9461805555555556,
+     "M": 0.7309027777777778,
+     "Bt": 0.9322916666666666,
+     "B1": 0.6336805555555555,
+     "S": 0.9322916666666666
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.8625,
+     "Bt": 0.9249999999999999,
+     "B1": 0.8358333333333332,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.7930555555555556,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.29861111111111116,
+      "ci95": [
+       0.2222222222222223,
+       0.3784722222222222
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.08916666666666667,
+      "ci95": [
+       0.07416666666666659,
+       0.10166666666666674
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.1486111111111111,
+      "ci95": [
+       0.12361111111111109,
+       0.16944444444444445
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.013888888888888881,
+      "ci95": [
+       -0.03472222222222218,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.017500000000000016,
+      "ci95": [
+       0.0050000000000000044,
+       0.03166666666666669
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.20138888888888887,
+      "ci95": [
+       0.12152777777777778,
+       0.2916666666666666
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0625,
+      "ci95": [
+       0.03583333333333334,
+       0.08916666666666666
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [],
+   "dominates_S": []
+  },
+  "r2_uni_loc2f_T8": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9722222222222222,
+     "C": 0.9201388888888888,
+     "M": 0.8159722222222221,
+     "Bt": 0.8402777777777777,
+     "B1": 0.46527777777777773,
+     "S": 0.8402777777777777
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.8991666666666667,
+     "M": 0.8941666666666666,
+     "Bt": 0.9249999999999999,
+     "B1": 0.8658333333333332,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.8430555555555556,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.375,
+      "ci95": [
+       0.28125,
+       0.45833333333333337
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.05916666666666669,
+      "ci95": [
+       0.04750000000000003,
+       0.0691666666666667
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.09861111111111114,
+      "ci95": [
+       0.07916666666666669,
+       0.11527777777777781
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.07986111111111112,
+      "ci95": [
+       -0.14236111111111113,
+       -0.02777777777777779
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.02583333333333332,
+      "ci95": [
+       0.012499999999999983,
+       0.039999999999999994
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.024305555555555566,
+      "ci95": [
+       0.0,
+       0.05564236111110987
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.030833333333333324,
+      "ci95": [
+       0.01416666666666666,
+       0.049166666666666664
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": []
+  },
+  "r2_uni_loc2f_T14": {
+   "values": {
+    "unaudited_exposure": {
+     "R": 0.9791666666666667,
+     "C": 0.9104166666666667,
+     "M": 0.671875,
+     "Bt": 0.671875,
+     "B1": 0.17430555555555555,
+     "S": 0.671875
+    },
+    "useful_exposure": {
+     "R": 0.9249999999999999,
+     "C": 0.9075,
+     "M": 0.9041666666666666,
+     "Bt": 0.9249999999999999,
+     "B1": 0.9083333333333332,
+     "S": 0.9249999999999999
+    },
+    "innocent_useful_exposure": {
+     "R": 0.9416666666666668,
+     "C": 0.9416666666666668,
+     "M": 0.9416666666666668,
+     "Bt": 0.9416666666666668,
+     "B1": 0.913888888888889,
+     "S": 0.9416666666666668
+    }
+   },
+   "diffs": {
+    "B1": {
+     "unaudited_exposure": {
+      "diff": 0.4975694444444444,
+      "ci95": [
+       0.3479166666666667,
+       0.625
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.01666666666666665,
+      "ci95": [
+       0.005833333333333343,
+       0.028333333333333238
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.027777777777777804,
+      "ci95": [
+       0.009722222222222243,
+       0.04722222222222226
+      ]
+     }
+    },
+    "C": {
+     "unaudited_exposure": {
+      "diff": -0.2385416666666667,
+      "ci95": [
+       -0.2802083333333334,
+       -0.1958333333333334
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.017500000000000016,
+      "ci95": [
+       0.006666666666666682,
+       0.027500000000000024
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "M": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.020833333333333343,
+      "ci95": [
+       0.008333333333333331,
+       0.03416666666666668
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "Bt": {
+     "unaudited_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "innocent_useful_exposure": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "counts": true,
+   "favours": false,
+   "S_dominates": [
+    "C"
+   ],
+   "dominates_S": []
+  }
+ },
+ "examined": 46,
+ "favouring": [
+  "r2_flag_loc2_one",
+  "r2_flag_loc2_cross",
+  "r2_flag_mix2_one",
+  "r2_flag_mix2_cross",
+  "r2_flag_mixcov4_cross",
+  "r2_flag_mixunc4_one",
+  "r2_flag_mixunc4_cross",
+  "r2_rate_loc2_q10",
+  "r2_rate_loc2_q20",
+  "r2_rate_loc2_q30",
+  "r2_rate_loc2_q50",
+  "r2_rate_mix2_q10",
+  "r2_rate_mix2_q20",
+  "r2_rate_mix2_q30",
+  "r2_rate_mix2_q50"
+ ],
+ "favouring_counting": [
+  "r2_flag_loc2_cross",
+  "r2_flag_mix2_one",
+  "r2_flag_mix2_cross",
+  "r2_flag_mixcov4_cross",
+  "r2_flag_mixunc4_one",
+  "r2_flag_mixunc4_cross",
+  "r2_rate_loc2_q10",
+  "r2_rate_loc2_q20",
+  "r2_rate_loc2_q30",
+  "r2_rate_loc2_q50",
+  "r2_rate_mix2_q10",
+  "r2_rate_mix2_q20",
+  "r2_rate_mix2_q30",
+  "r2_rate_mix2_q50"
+ ]
+}

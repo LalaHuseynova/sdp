@@ -1,0 +1,32 @@
+{
+ "version": "f1-retrieval",
+ "bundle": "revision/confirmation/runs/bundle_r1",
+ "stage1": "revision/confirmation/runs/stage1_r1",
+ "f1_manifest_sha256": "e53045e790577b9d32c1b3ee7d4658587864f96204f3cc0ac7dd10f76fcf70e6",
+ "conditions": [
+  "r2_ora_loc2_d0",
+  "r2_ora_unc4_d0",
+  "r3_uni_loc2_e0_T7_d0",
+  "r3_uni_loc2_e0_T7_d1",
+  "r3_uni_loc2_e0_T7_d2",
+  "r3_uni_loc2_e0_T7_d3",
+  "r3_uni_unc4_e0_T7_d0",
+  "r3_uni_unc4_e0_T7_d1",
+  "r3_uni_unc4_e0_T7_d2",
+  "r3_uni_unc4_e0_T7_d3",
+  "r2_flag_loc2_one_d0",
+  "r2_flag_loc2_one_d1",
+  "r2_flag_unc4_one_d0",
+  "r2_flag_unc4_one_d1"
+ ],
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-H08"
+ ],
+ "jobs": [
+  "default",
+  "batchwide_tau",
+  "batchwide_one"
+ ],
+ "seconds": 208.4
+}
