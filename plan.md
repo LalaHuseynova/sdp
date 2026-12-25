@@ -453,6 +453,8 @@ Status words: to-do / done / locked (waits for the owner). Work in order; stop a
 - **R8** Self-review (free): **done** 25 Dec 2026 (`revision/final_review.md`): 5.5/10, ICML 2027 "3: Weak reject" (upper edge), confidence 4. Blocker: no independent confirmation.
 - **R9** Weak-accept plan Steps 1–6 (owner's request 25 Dec): Steps 1, 5 and 6 **done**; Steps 2–3 **done** 25 Dec (owner approved (a)–(c) with an $8 cap; F1 run on 10 groups after amendment A1; $2.41; both predictions supported; `revision/confirmation_results.md`); Step 4 **⏸ waiting for human annotators** (sheets in `revision/judge_validation/`). Outputs in `revision/`; artifact `revision/artifact/reproduce.sh` tested byte-for-byte.
 
+- **R10** Strengthening task "When Should Distrust Spread?" (owner's request 25 Dec, $0 so far, $5 cap unspent): Phases 0-2 **done** (2x2 factorial of the frozen overrides, `revision/factorial/`, manifest `67e04d1f`); LoCoMo four-policy study and matched content baseline across the 2x2 **done** (`revision/phase4/`, manifest `eb532d42`); paper rewrite **done** in `../drafts/paper_v8_20261225/` (body 8 pages, tables from `revision/phase6/make_tables.py`). Not done: human judge labels, small phase diagram, paid answer-level cells (owner not asked yet).
+
 ### Phase 8: Paper writing (can start in parallel with Phase 1)
 
 - 🟡 **8.1** Outline in the ICML template. Plan written 22 Nov: `reports/PAPER_PLAN_20261122.md` (claims, page budget, writing order, open owner decisions); LaTeX outline waits for the Overleaf source.
