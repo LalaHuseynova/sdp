@@ -1,0 +1,60 @@
+{
+ "scenarios_match": {
+  "conv-26": true,
+  "conv-30": true,
+  "conv-41": true,
+  "conv-42": true,
+  "conv-43": true,
+  "conv-44": true,
+  "conv-47": true,
+  "conv-50": true
+ },
+ "ww_equals_s": {
+  "conv-26": true,
+  "conv-30": true,
+  "conv-41": true,
+  "conv-42": true,
+  "conv-43": true,
+  "conv-44": true,
+  "conv-47": true,
+  "conv-50": true
+ },
+ "answered_share": {
+  "static": {
+   "jobs": 167020,
+   "answered": 165900,
+   "share": 0.9932942162615256
+  },
+  "memlineage": {
+   "jobs": 47720,
+   "answered": 47719,
+   "share": 0.9999790444258173
+  },
+  "R": {
+   "jobs": 214740,
+   "answered": 213640,
+   "share": 0.9948775263108875
+  },
+  "C": {
+   "jobs": 214740,
+   "answered": 214738,
+   "share": 0.9999906864114744
+  },
+  "M": {
+   "jobs": 214740,
+   "answered": 214738,
+   "share": 0.9999906864114744
+  },
+  "S": {
+   "jobs": 214740,
+   "answered": 214737,
+   "share": 0.9999860296172115
+  }
+ },
+ "curve_max_abs_diff": {
+  "exposure": 0.0,
+  "recall_U_out": 0.0,
+  "recall_U_all": 0.0
+ },
+ "pass": true
+}
