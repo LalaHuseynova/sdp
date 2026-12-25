@@ -2,6 +2,7 @@
 """v8 paper figure (relabelled copy of scripts/section4_fig.py; same inputs, same plot): (a) decision model vs observed per cell; (b) padding theorem vs dilution cells.
 
 python revision/phase6/section4_fig_v8.py --out ../drafts/paper_v8_20261225/figures
+python revision/phase6/section4_fig_v8.py --out ../drafts/paper_v9_20261225/figures --plain-labels  (v9: axis words)
 """  # noqa: E501
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ BLUE, ORANGE, GRAY, INK, MUTED = "#257de0", "#f47230", "#999999", "#191919", "#6
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--plain-labels", action="store_true", help="v9: words, not the symbols P, T")
     a = ap.parse_args(argv)
     H = json.loads(Path("research_data/hyp_model_dev_20261224/check.json").read_text())["cells"]
     D = json.loads(Path("research_data/s_phase_dev_20261223/analysis.json").read_text())["dilution"]
@@ -52,13 +54,14 @@ def main(argv=None):
     shades = {4: "#9dc8f7", 8: "#519ced", 14: "#1757ac"}
     for T, col in shades.items():
         Ps = list(range(0, 13))
-        bx.plot(Ps, [PT.pi(33, 3, P, T, 2, 1) for P in Ps], color=col, lw=1.6, label=f"T = {T}")
+        lab = f"{T} audits" if a.plain_labels else f"T = {T}"
+        bx.plot(Ps, [PT.pi(33, 3, P, T, 2, 1) for P in Ps], color=col, lw=1.6, label=lab)
         xr = D[str(T)]["R"]["xu"]
         meas = [1 - D[str(T)]["B1"]["xu"][str(p)] / xr[str(p)] for p in (0, 2, 4)]
         bx.scatter([0, 2, 4], meas, s=22, c=col, edgecolors="white", linewidths=0.8, zorder=3)
     bx.axhline(0.05, color=MUTED, lw=0.8, ls=":")
     bx.text(12, 0.07, "ε = 0.05", color=MUTED, ha="right", fontsize=7)
-    bx.set(xlim=(-0.3, 12.3), ylim=(0, 1), xlabel="padding roots P in the poisoned batch",
+    bx.set(xlim=(-0.3, 12.3), ylim=(0, 1), xlabel="benign padding roots in the poisoned batch" if a.plain_labels else "padding roots P in the poisoned batch",  # noqa: E501
            ylabel="Pr(eager gate reached)")  # fmt: skip
     bx.set_title("(b) padding: theory (lines) vs dilution cells (dots)", fontsize=8, loc="left")  # noqa: E501
     bx.legend(frameon=False, fontsize=6.5, loc="upper right")

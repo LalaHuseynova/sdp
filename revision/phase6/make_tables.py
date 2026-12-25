@@ -32,6 +32,18 @@ EFF = [
     "gate | widen scope (WE - WW)",
 ]
 TIE = 2.0  # points: the protocols' near-tie margin
+# v9 presentation option (--loco-fact-loss record-only): on LoCoMo, fact loss is measured against Record-only's
+# evidence recall in the same setting, L' = Xu + (Xf_R - Xf) = L - (1 - Xf_R). The shift is one constant per setting,
+# so every difference, interval, ranking and near-tie judgement is unchanged. Default "absolute" reproduces v8.
+LOCO_REF = "absolute"
+
+
+def loss(r, src, p, k="L"):
+    """Loss of policy p in row r; on LoCoMo optionally shifted to Record-only's recall."""
+    v = r["means"][p][k]
+    if src == "loco" and LOCO_REF == "record-only":
+        v -= 1 - r["means"]["R"]["Xf"]
+    return v
 
 # (block, label shown, source, key)
 ROWS = [
@@ -97,7 +109,7 @@ def factorial(get) -> str:
                 out.append(r"\midrule")
             out.append(r"\multicolumn{9}{@{}l}{" + BLOCK[block] + r"}\\")
             last = block
-        m = {p: r["means"][p]["L"] for p in P4}
+        m = {p: loss(r, src, p) for p in P4}
         best = min(m.values())
         cells = [
             (r"\textbf{" + pct(m[p]) + "}") if 100 * (m[p] - best) <= TIE + 1e-9 else pct(m[p])
@@ -131,10 +143,10 @@ def weights(get) -> str:
         if last is not None and block != last:
             out.append(r"\midrule")
         last = block
-        m = get(src, key)["means"]
+        r = get(src, key)
         row = []
         for k in ("L_w0.25", "L", "L_w4"):
-            v = {p: m[p][k] for p in P4}
+            v = {p: loss(r, src, p, k) for p in P4}
             best = min(v.values())
             row += [
                 (r"\textbf{" + pct(v[p]) + "}") if 100 * (v[p] - best) <= TIE + 1e-9 else pct(v[p])
@@ -190,10 +202,16 @@ CF_COLS = [("localized", "unaudited_exposure"), ("distributed", "unaudited_expos
            ("distributed", "useful_exposure"), ("imp_localized_fp1", "innocent_useful_exposure")]  # fmt: skip
 
 
+CF_WORDS = "Content filter"  # threshold (0.7) stated in the captions (v9 presentation)
+PLAIN = False
+
+
 def matched(n_rows: int) -> str:
     c = json.loads(CF.read_text())["cells"]
     out = []
     for m, name in CF_POL[:n_rows]:
+        if PLAIN and m == "RL0.7":
+            name = CF_WORDS
         out.append(name + " & " + " & ".join(pct(c[cell][met][m]) for cell, met in CF_COLS) + r"\\")
         if m == "RL0.7":
             out.append(r"\midrule")
@@ -218,7 +236,12 @@ def locomo_answers() -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--loco-fact-loss", choices=("absolute", "record-only"), default="absolute")
+    ap.add_argument("--plain-labels", action="store_true", help="row labels in words instead of symbols")
     a = ap.parse_args()
+    global LOCO_REF, PLAIN
+    LOCO_REF = a.loco_fact_loss
+    PLAIN = a.plain_labels
     a.out.mkdir(parents=True, exist_ok=True)
     get = load()
     files = {
