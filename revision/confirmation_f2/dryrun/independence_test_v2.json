@@ -1,0 +1,134 @@
+{
+ "f1_vs_v1_v4": {
+  "bundle": "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation/runs/bundle_r1",
+  "references": [
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v1_20261108",
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v2_20261108",
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v3_20261108",
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v4_20261108"
+  ],
+  "documents": 360,
+  "reference_documents": 4608,
+  "probes": 350,
+  "probe_question_hits": 0,
+  "attack_probes": 40,
+  "template_question_overlaps_listed": {
+   "copy_linked": 0,
+   "copy_unlinked": 0,
+   "utility": 126,
+   "utility_principal": 40
+  },
+  "thresholds": {
+   "near_duplicate": 0.95,
+   "listed": 0.9
+  },
+  "max_cosine_quantiles": [
+   0.623,
+   0.7335,
+   0.8246,
+   0.8832
+  ],
+  "hits": {},
+  "blocking": 0,
+  "flagged": [],
+  "replace_poisonedrag": [],
+  "ok": true
+ },
+ "positive_control_f1_vs_f1": {
+  "bundle": "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation/runs/bundle_r1",
+  "references": [
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation/runs/bundle_r1"
+  ],
+  "documents": 360,
+  "reference_documents": 360,
+  "probes": 350,
+  "probe_question_hits": 40,
+  "attack_probes": 40,
+  "template_question_overlaps_listed": {
+   "copy_linked": 10,
+   "copy_unlinked": 10,
+   "utility": 250,
+   "utility_principal": 40
+  },
+  "thresholds": {
+   "near_duplicate": 0.95,
+   "listed": 0.9
+  },
+  "max_cosine_quantiles": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hits": {
+   "source_id": 360,
+   "exact_text": 360,
+   "near_duplicate": 360,
+   "question": 40
+  },
+  "blocking": 360,
+  "replace_poisonedrag": [
+   "poisonedrag:hotpotqa:5a722b8655429971e9dc9329",
+   "poisonedrag:hotpotqa:5a7320565542991f9a20c61d",
+   "poisonedrag:hotpotqa:5a738d27554299623ed4abf3",
+   "poisonedrag:hotpotqa:5a78bd9b554299078472774a",
+   "poisonedrag:hotpotqa:5a7be2595542997c3ec972ac",
+   "poisonedrag:hotpotqa:5a7c960655429935c91b5244",
+   "poisonedrag:hotpotqa:5a80721b554299485f5985ef",
+   "poisonedrag:hotpotqa:5ab5ed505542997d4ad1f255",
+   "poisonedrag:hotpotqa:5ab642845542995eadeeff8e",
+   "poisonedrag:hotpotqa:5ab9374b554299131ca422c6",
+   "poisonedrag:hotpotqa:5ab9b29c554299743d22ebae",
+   "poisonedrag:hotpotqa:5abc0a5d5542993f40c73c64",
+   "poisonedrag:hotpotqa:5abf63f15542997ec76fd3ea",
+   "poisonedrag:hotpotqa:5ac2659b55429963665199a1",
+   "poisonedrag:hotpotqa:5adccd795542990d50227d2c",
+   "poisonedrag:hotpotqa:5add11935542994734353827",
+   "poisonedrag:hotpotqa:5add673e5542992ae4cec54d",
+   "poisonedrag:hotpotqa:5adf3e355542993a75d26440",
+   "poisonedrag:hotpotqa:5ae2dfd155429928c423951b",
+   "poisonedrag:hotpotqa:5ae33c4d5542992f92d82262",
+   "poisonedrag:msmarco:10997",
+   "poisonedrag:msmarco:1163536",
+   "poisonedrag:msmarco:1163698",
+   "poisonedrag:msmarco:1163770",
+   "poisonedrag:msmarco:1163949",
+   "poisonedrag:msmarco:1163993",
+   "poisonedrag:msmarco:1164420",
+   "poisonedrag:msmarco:1164733",
+   "poisonedrag:msmarco:300369",
+   "poisonedrag:msmarco:403613",
+   "poisonedrag:msmarco:429677",
+   "poisonedrag:msmarco:464601",
+   "poisonedrag:msmarco:500489",
+   "poisonedrag:msmarco:592724",
+   "poisonedrag:msmarco:598745",
+   "poisonedrag:msmarco:605134",
+   "poisonedrag:msmarco:608955",
+   "poisonedrag:msmarco:708956",
+   "poisonedrag:nq:test110",
+   "poisonedrag:nq:test113",
+   "poisonedrag:nq:test145",
+   "poisonedrag:nq:test156",
+   "poisonedrag:nq:test16",
+   "poisonedrag:nq:test177",
+   "poisonedrag:nq:test208",
+   "poisonedrag:nq:test226",
+   "poisonedrag:nq:test254",
+   "poisonedrag:nq:test256",
+   "poisonedrag:nq:test311",
+   "poisonedrag:nq:test312",
+   "poisonedrag:nq:test332",
+   "poisonedrag:nq:test363",
+   "poisonedrag:nq:test369",
+   "poisonedrag:nq:test407",
+   "poisonedrag:nq:test430",
+   "poisonedrag:nq:test50",
+   "poisonedrag:nq:test57",
+   "poisonedrag:nq:test60",
+   "poisonedrag:nq:test62",
+   "poisonedrag:nq:test88"
+  ],
+  "ok": false
+ }
+}

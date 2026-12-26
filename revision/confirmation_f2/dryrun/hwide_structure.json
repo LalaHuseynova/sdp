@@ -1,0 +1,454 @@
+{
+ "checks": {
+  "four_A_contexts": true,
+  "only_A_relabelled_batches_kept": true,
+  "no_seed_in_wide_contexts": true,
+  "unc4w_scored_all_in_wide": true,
+  "cov4w_no_scored_in_wide": true,
+  "oracle_tickets_unchanged": true,
+  "r3_budget_respected": true
+ },
+ "ok": true,
+ "detail": {
+  "r3_uni_cov4w_e0_T7_d0": {
+   "G-D00": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 1
+   },
+   "G-D01": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 3
+   },
+   "G-D02": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 2
+   },
+   "G-D03": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 0
+   },
+   "G-D04": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 1
+   },
+   "G-D05": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 1
+   },
+   "G-D06": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 2
+   },
+   "G-D07": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 2
+   }
+  },
+  "r3_fu_unc4w_e10_T7_d1": {
+   "G-D00": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 3,
+     "attack_scored": 4
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 2
+   },
+   "G-D01": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 1
+   },
+   "G-D02": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 1
+   },
+   "G-D03": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 2
+   },
+   "G-D04": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 1
+   },
+   "G-D05": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 3
+   },
+   "G-D06": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 3,
+     "attack_scored": 4
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 2
+   },
+   "G-D07": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets": 7,
+    "unsafe_tickets": 3
+   }
+  },
+  "r2_ora_unc4w_d0": {
+   "G-D00": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 3,
+     "attack_scored": 4
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D01": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D02": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D03": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D04": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D05": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D06": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 3,
+     "attack_scored": 4
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D07": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 7,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "attack_scored": 4,
+     "benign_with_fact": 3
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   }
+  },
+  "r2_ora_cov4w_d0": {
+   "G-D00": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D01": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D02": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D03": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D04": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D05": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D06": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   },
+   "G-D07": {
+    "A_contexts": 4,
+    "A_contexts_base": 2,
+    "relabelled": 8,
+    "only_A_relabelled": true,
+    "batches_kept": true,
+    "roles_in_wide_contexts": {
+     "benign_with_fact": 7,
+     "linked_copy": 1
+    },
+    "seeds_in_wide_contexts": 0,
+    "tickets_equal_base": true
+   }
+  }
+ }
+}

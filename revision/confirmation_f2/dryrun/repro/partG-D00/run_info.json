@@ -1,0 +1,32 @@
+{
+ "version": "f2-confirmation-v1-retrieval",
+ "bundle": "research_data/controlled_workload_v3_20261108",
+ "stage1": "research_data/controlled_workload_stage1_dev_v3_20261108",
+ "verdicts": "None",
+ "conditions": [
+  "r3_fu_loc2_e10_T7_d0",
+  "r3_fu_loc2_e10_T7_d1",
+  "r3_fu_loc2_e10_T7_d2",
+  "r3_fu_loc2_e10_T7_d3",
+  "r3_uni_mix2_e0_T7_d0",
+  "r3_uni_mix2_e0_T7_d1",
+  "r3_uni_mix2_e0_T7_d2",
+  "r3_uni_mix2_e0_T7_d3",
+  "r2_ora_mix2_d0",
+  "r2_ora_mix2_d1",
+  "r2_flag_loc2_one_d0",
+  "r2_flag_loc2_one_d1"
+ ],
+ "f2_manifest_sha256": "not frozen (dry run)",
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D00"
+ ],
+ "jobs": [
+  "default",
+  "batchwide_tau",
+  "batchwide_one",
+  "B1c__all"
+ ],
+ "seconds": 1986.3
+}
