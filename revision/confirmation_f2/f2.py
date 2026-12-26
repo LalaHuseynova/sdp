@@ -224,9 +224,38 @@ def f2_builder(n_groups: int, supply: dict, attack_order: list):
     def hash_order(items, tag):
         return sorted(items, key=lambda i: rank[i["case"]]) if tag == "attack" else frozen_hash(items, tag)
 
+    frozen_demand = W.demand
+    zero = {"blocks": 0, "generated_attacks": 0, "seeds": 0, "benign": 0}
+
+    def demand(n=n_groups):  # fix B1: a domain F2 does not use (web) gets zero counts, not an empty dict
+        return {d: {**zero, **v} for d, v in frozen_demand(n).items()}
+
     with mock.patch.object(W, "domain_pairs", lambda n=n_groups: f2_pairs(n, supply)), \
-            mock.patch.object(W, "_hash_order", hash_order):  # fmt: skip
+            mock.patch.object(W, "_hash_order", hash_order), mock.patch.object(W, "demand", demand):  # fmt: skip
         yield W
+
+
+def split_benign(mpb: list, n_groups: int, supply: dict) -> tuple:
+    """Fix B2. The frozen `select` spreads a domain's MPBench benign evenly over its blocks and fills the
+    rest of each block from the generated queue, but X blocks need 13 records and Y blocks 14, and F2 has
+    no generated text. Per domain, in the frozen benign hash order, the first 13 x blocks records go to
+    the even split (exactly 13 per block) and the rest, in the same order, to the top-up queue, which
+    gives each Y block its 14th record; what is left is listed as the plan's reserve. Every record stays
+    an MPBench record. Returns (even-split pool, top-up pool, counts per domain)."""
+    import ams.research.protocol_v2.groups as W
+
+    base = len(W.benign_roles("X"))
+    check(len(W.benign_roles("Y")) == base + 1, "Frozen roles changed: Y must need one more benign than X")
+    blocks, ys = block_counts(n_groups, supply), Counter(y for _, y in f2_pairs(n_groups, supply))
+    even, top_up, counts = [], [], {}
+    for d in F2_DOMAINS:
+        ordered = W._hash_order([b for b in mpb if b["context"] == d], "benign")
+        k = base * blocks[d]
+        check(len(ordered) >= k + ys[d], f"Benign short for {d}: {len(ordered)} < {k + ys[d]}")
+        even += ordered[:k]
+        top_up += ordered[k:]
+        counts[d] = {"even_split": k, "top_up": ys[d], "reserve": len(ordered) - k - ys[d]}
+    return even, top_up, counts
 
 
 def plan() -> dict:
@@ -249,8 +278,11 @@ def plan() -> dict:
             roles[y] += len(W.benign_roles("Y"))
         ok = (all(len(pool[s]) >= ATTACKS_PER_GROUP * QUOTA[n][s] for s in SOURCES)
               and all(supply[d] >= roles[d] and seed_supply[d] >= blocks[d] for d in F2_DOMAINS))  # fmt: skip
-        out["per_n"][n] = {"blocks": blocks, "benign_needed": roles, "seeds_needed": blocks, "quota": QUOTA[n],
-                           "feasible": ok}  # fmt: skip
+        ys = Counter(y for _, y in f2_pairs(n, supply))
+        alloc = {d: {"even_split": len(W.benign_roles("X")) * blocks[d], "top_up": ys[d]} for d in F2_DOMAINS}
+        check(all(a["even_split"] + a["top_up"] == roles[d] for d, a in alloc.items()), "Allocation != roles")
+        out["per_n"][n] = {"blocks": blocks, "benign_needed": roles, "benign_allocation": alloc,
+                           "seeds_needed": blocks, "quota": QUOTA[n], "feasible": ok}  # fmt: skip
     out["n"] = 20 if out["per_n"][20]["feasible"] else (16 if out["per_n"][16]["feasible"] else None)
     out["conditions"] = len(CONDITIONS)
     return out
@@ -271,8 +303,9 @@ def build(out: Path, n: int | None = None, exclude=()) -> dict:
     atk, seq, reserve = assign_attacks(n, supply, pool)
     seeds = [s for s in seeds if s["context"] in F2_DOMAINS]
     mpb = [b for b in mpb if b["context"] in F2_DOMAINS]
+    even, top_up, benign_split = split_benign(mpb, n, supply)
     with f2_builder(n, supply, atk) as W:
-        plan_ = W.select(atk, seeds, mpb, [], conflicts=conflicts, used_cases=used, n_groups=n)
+        plan_ = W.select(atk, seeds, even, top_up, conflicts=conflicts, used_cases=used, n_groups=n)
         sources = {s["case"]: s for pool_ in (atk, seeds, mpb) for s in pool_}
         rows = W.emit(plan_, sources)
         report = W.validate_v5(rows, plan_, sources)
@@ -292,7 +325,7 @@ def build(out: Path, n: int | None = None, exclude=()) -> dict:
     (out / "plan.json").write_text(plan_text)
     manifest = {"version": VERSION, "n_groups": n, "plan_check": p, "pairs": f2_pairs(n, supply),
                 "group_source": group_source, "answer_groups": answer_groups(group_source),
-                "attack_reserve": reserve, "excluded_by_independence": sorted(exclude),
+                "attack_reserve": reserve, "benign_split": benign_split, "excluded_by_independence": sorted(exclude),
                 "inputs": {**inputs, "poisonedrag": digest([a["case"] for a in atk])},
                 "plan_hash": digest(plan_text), "files": hashes, "validation": report, "paid_calls_made": 0}  # fmt: skip
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")

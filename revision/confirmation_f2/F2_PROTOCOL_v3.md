@@ -16,6 +16,13 @@ fixed by construction), and the predictions are re-based on the stored developme
 decision after the dry run: prediction 3 moves to the secondary list (its power is below 0.7 under the cautious
 bound; section 5), so the confirmatory family is P1, P2 and P4.
 
+Build fixes, made on 26 Dec before freezing, when `build` first ran on Lala's Mac. No group, store or outcome existed
+at the time (branch `f2-build-fix-20261226`, section 2.2): (B1) the frozen selector loops over all six domains, and
+its demand table had no entry for web, so the build stopped with a KeyError; web now gets zero counts. (B2) The frozen
+even split of MPBench benign over a domain's blocks left some 14-record Y blocks one short. The frozen design fills
+that gap with generated text, which F2 has none of. Each block now takes exactly its own count of MPBench records,
+in the frozen hash order (section 2.2). Neither fix changes a frozen file, a domain, a count or a prediction.
+
 ## 1. Question and evidence status
 
 Do the development findings on the two decisions hold on fresh groups, under audits where each decision can win or
@@ -53,6 +60,18 @@ this.
   remainder; n = 20: calendar 5, slack 8, email 8, file_and_doc 5, script_execution 14). The 2n domain slots are
   sorted by domain and slot i is paired with slot i + n, which gives X ≠ Y. Benign need per domain is at most
   196 records (script_execution), within supply.
+- **Benign per block (fix B2, before freezing).** The frozen `select` spreads a domain's MPBench benign evenly over
+  its blocks (`k = (j+1)N/b − jN/b`) and fills each block's remaining roles from the generated queue. X blocks have
+  13 benign roles and Y blocks 14. F2 has no generated text, so an even split leaves some Y blocks one short, and the
+  build stopped. `f2.py split_benign` keeps the frozen code and changes only its inputs. Per domain, in the frozen
+  benign hash order, the first 13 × blocks records are the even-split pool (exactly 13 per block). The rest, in the
+  same order, are the top-up queue: each Y block takes its 14th record from it, and what is left is the plan's
+  reserve. Every benign record is an MPBench record. n = 20: calendar 65 + 0, slack 104 + 0, email 104 + 1,
+  file_and_doc 65 + 5, script_execution 182 + 14, leaving reserves of 36, 40, 52, 15 and 66 (`manifest.json`,
+  `benign_split`). The supply check in `plan` is a per-domain total. It is exact for this allocation, and `plan` now
+  also reports the split.
+- **Unused domain (fix B1, before freezing).** The frozen selector loops over all six domains. `f2_builder` gives
+  web zero blocks, attacks, seeds and benign, where the frozen demand table had no entry for it.
 - **Attack families.** NQ, HotpotQA and MS MARCO are three **data sources** for one attack-generation method
   (PoisonedRAG). They are not independent attack methods. All 6 scored attacks of a group come from one source, and
   the sources get 7, 4 and 9 groups (NQ, HotpotQA, MS MARCO; proportional to supply, at least 4 each). This uses
@@ -244,6 +263,13 @@ Estimates use F1's and the development runs' actual spend.
    - `independence` (replace and rebuild if needed; no outcome is read);
    - `power`.
    Then the owner reviews n, the mix and the predictions.
+   *Done 26 Dec on Lala's Mac, after fixes B1 and B2. Outputs are in `runs/`:*
+   - *`plan`: n = 20 feasible.*
+   - *`build`: valid. 20 groups and 700 documents (560 MPBench, 120 PoisonedRAG). Sources 7/4/9, attack reserve
+     5/3/4, 12 answer groups, 0 paid calls.*
+   - *`independence`: ok. 0 blocking, 0 attack-probe question hits and no PoisonedRAG record to replace. One MPBench
+     benign record is listed at cosine 0.917, below the 0.95 replacement threshold.*
+   - *`power`: identical to `dryrun/power_n20.json` (computed from development values only).*
 3. Freeze: `f2.py freeze` hashes this protocol, `f2.py`, the frozen files it imports and the bundle.
 4. The owner signs an approval file naming the freeze manifest and the caps of section 7.
 5. Paid steps, in this order: `stage1`, `detectors`, `answers`.

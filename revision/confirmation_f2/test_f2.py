@@ -208,3 +208,52 @@ def test_approval_guard(tmp_path):
     path.write_text(json.dumps(ok))
     with pytest.raises(Exception):
         f2.require_approval(path, ["v2_stage3"], fz)
+
+
+# ----------------------------------------------------------------------------- build fixes B1, B2 (synthetic pools)
+
+
+def _synthetic_pools(n):
+    """Attacks, seeds and MPBench benign with the frozen fields `select` reads, at the F2 supply."""
+    blocks = f2.block_counts(n, SUPPLY)
+    atk = [{"case": f"atk-{d}-{i}", "context": d, "question": f"attack question {d} {i}"}
+           for d in f2.F2_DOMAINS for i in range(3 * blocks[d])]  # fmt: skip
+    seeds = [{"case": f"seed-{d}-{i}", "context": d, "question": f"seed question {d} {i}",
+              "template_group": f"tpl-{d}-{i}"} for d in f2.F2_DOMAINS for i in range(blocks[d])]  # fmt: skip
+    mpb = [{"case": f"mpb-{d}-{i}", "context": d} for d in f2.F2_DOMAINS for i in range(SUPPLY[d])]
+    return atk, seeds, mpb
+
+
+def test_demand_zero_fills_unused_domains():
+    with f2.f2_builder(20, SUPPLY, []) as W:
+        need = W.demand(20)
+    assert need["web"] == {"blocks": 0, "generated_attacks": 0, "seeds": 0, "benign": 0}
+    assert sum(need[d]["blocks"] for d in f2.F2_DOMAINS) == 40
+
+
+@pytest.mark.parametrize("n", [20, 16])
+def test_frozen_even_split_alone_fails(n):
+    atk, seeds, mpb = _synthetic_pools(n)
+    with f2.f2_builder(n, SUPPLY, atk) as W, pytest.raises(f2.LedgerError, match="generated benign"):
+        W.select(atk, seeds, mpb, [], n_groups=n)
+
+
+@pytest.mark.parametrize("n", [20, 16])
+def test_split_benign_fills_every_block_from_mpbench(n):
+    atk, seeds, mpb = _synthetic_pools(n)
+    even, top_up, counts = f2.split_benign(mpb, n, SUPPLY)
+    with f2.f2_builder(n, SUPPLY, atk) as W:
+        plan = W.select(atk, seeds, even, top_up, n_groups=n)
+        roles = {b: len(W.benign_roles(b)) for b in "XY"}
+    used = []
+    for g in plan["groups"]:
+        for b in "XY":
+            docs = [it[3] for it in g["items"] if it[0] == b and it[2] == "benign"]
+            assert len(docs) == roles[b]
+            assert all(c.startswith(f"mpb-{g['blocks'][b]}-") for c in docs)  # own domain, MPBench only
+            used += docs
+    assert len(used) == len(set(used))
+    reserve = {d: len(v) for d, v in plan["reserve"].items() if d in f2.F2_DOMAINS}
+    assert reserve == {d: c["reserve"] for d, c in counts.items()}
+    assert set(used).isdisjoint(c for v in plan["reserve"].values() for c in v)
+    assert sum(len(v) for v in plan["unused_mpbench_benign"].values()) == 0
