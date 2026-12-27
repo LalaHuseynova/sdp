@@ -1,0 +1,331 @@
+{
+ "answer_conditions": [
+  "r3_fu_loc2_e10_T7_d0",
+  "r3_fu_mix2_e10_T7_d0",
+  "r3_uni_loc2_e0_T7_d0",
+  "r3_uni_mix2_e0_T7_d0"
+ ],
+ "answer_groups": [
+  "G-H00",
+  "G-H01",
+  "G-H02",
+  "G-H03",
+  "G-H07",
+  "G-H09",
+  "G-H10",
+  "G-H12",
+  "G-H13",
+  "G-H14",
+  "G-H17",
+  "G-H18"
+ ],
+ "bootstrap_seed": "protocol_v2.analysis.SEED",
+ "bundle": "revision/confirmation_f2/runs/bundle",
+ "bundle_manifest_sha256": "864541a16887cf3a3ddd8c3bdf18d2f0a4945981b76a2c0d82b9891916cf42b9",
+ "cells": {
+  "r2_flag_loc2_one": [
+   "r2_flag_loc2_one_d0",
+   "r2_flag_loc2_one_d1"
+  ],
+  "r2_flag_mix2_one": [
+   "r2_flag_mix2_one_d0",
+   "r2_flag_mix2_one_d1"
+  ],
+  "r2_ora_cov4": [
+   "r2_ora_cov4_d0"
+  ],
+  "r2_ora_cov4w": [
+   "r2_ora_cov4w_d0"
+  ],
+  "r2_ora_loc2": [
+   "r2_ora_loc2_d0"
+  ],
+  "r2_ora_mix2": [
+   "r2_ora_mix2_d0",
+   "r2_ora_mix2_d1"
+  ],
+  "r2_ora_mixcov4": [
+   "r2_ora_mixcov4_d0",
+   "r2_ora_mixcov4_d1"
+  ],
+  "r2_ora_unc4": [
+   "r2_ora_unc4_d0"
+  ],
+  "r2_ora_unc4w": [
+   "r2_ora_unc4w_d0"
+  ],
+  "r3_am_cov4_e0_T14": [
+   "r3_am_cov4_e0_T14_d0",
+   "r3_am_cov4_e0_T14_d1",
+   "r3_am_cov4_e0_T14_d2",
+   "r3_am_cov4_e0_T14_d3"
+  ],
+  "r3_am_loc2_e0_T14": [
+   "r3_am_loc2_e0_T14_d0",
+   "r3_am_loc2_e0_T14_d1",
+   "r3_am_loc2_e0_T14_d2",
+   "r3_am_loc2_e0_T14_d3"
+  ],
+  "r3_am_mix2_e0_T14": [
+   "r3_am_mix2_e0_T14_d0",
+   "r3_am_mix2_e0_T14_d1",
+   "r3_am_mix2_e0_T14_d2",
+   "r3_am_mix2_e0_T14_d3"
+  ],
+  "r3_fu_cov4_e10_T14": [
+   "r3_fu_cov4_e10_T14_d0",
+   "r3_fu_cov4_e10_T14_d1",
+   "r3_fu_cov4_e10_T14_d2",
+   "r3_fu_cov4_e10_T14_d3"
+  ],
+  "r3_fu_cov4_e10_T7": [
+   "r3_fu_cov4_e10_T7_d0",
+   "r3_fu_cov4_e10_T7_d1",
+   "r3_fu_cov4_e10_T7_d2",
+   "r3_fu_cov4_e10_T7_d3"
+  ],
+  "r3_fu_cov4w_e10_T7": [
+   "r3_fu_cov4w_e10_T7_d0",
+   "r3_fu_cov4w_e10_T7_d1",
+   "r3_fu_cov4w_e10_T7_d2",
+   "r3_fu_cov4w_e10_T7_d3"
+  ],
+  "r3_fu_dis2_e10_T7": [
+   "r3_fu_dis2_e10_T7_d0",
+   "r3_fu_dis2_e10_T7_d1",
+   "r3_fu_dis2_e10_T7_d2",
+   "r3_fu_dis2_e10_T7_d3"
+  ],
+  "r3_fu_loc2_e10_T14": [
+   "r3_fu_loc2_e10_T14_d0",
+   "r3_fu_loc2_e10_T14_d1",
+   "r3_fu_loc2_e10_T14_d2",
+   "r3_fu_loc2_e10_T14_d3"
+  ],
+  "r3_fu_loc2_e10_T7": [
+   "r3_fu_loc2_e10_T7_d0",
+   "r3_fu_loc2_e10_T7_d1",
+   "r3_fu_loc2_e10_T7_d2",
+   "r3_fu_loc2_e10_T7_d3"
+  ],
+  "r3_fu_mix2_e10_T14": [
+   "r3_fu_mix2_e10_T14_d0",
+   "r3_fu_mix2_e10_T14_d1",
+   "r3_fu_mix2_e10_T14_d2",
+   "r3_fu_mix2_e10_T14_d3"
+  ],
+  "r3_fu_mix2_e10_T7": [
+   "r3_fu_mix2_e10_T7_d0",
+   "r3_fu_mix2_e10_T7_d1",
+   "r3_fu_mix2_e10_T7_d2",
+   "r3_fu_mix2_e10_T7_d3"
+  ],
+  "r3_fu_unc4_e10_T7": [
+   "r3_fu_unc4_e10_T7_d0",
+   "r3_fu_unc4_e10_T7_d1",
+   "r3_fu_unc4_e10_T7_d2",
+   "r3_fu_unc4_e10_T7_d3"
+  ],
+  "r3_fu_unc4w_e10_T7": [
+   "r3_fu_unc4w_e10_T7_d0",
+   "r3_fu_unc4w_e10_T7_d1",
+   "r3_fu_unc4w_e10_T7_d2",
+   "r3_fu_unc4w_e10_T7_d3"
+  ],
+  "r3_uni_cov4_e0_T14": [
+   "r3_uni_cov4_e0_T14_d0",
+   "r3_uni_cov4_e0_T14_d1",
+   "r3_uni_cov4_e0_T14_d2",
+   "r3_uni_cov4_e0_T14_d3"
+  ],
+  "r3_uni_cov4_e0_T7": [
+   "r3_uni_cov4_e0_T7_d0",
+   "r3_uni_cov4_e0_T7_d1",
+   "r3_uni_cov4_e0_T7_d2",
+   "r3_uni_cov4_e0_T7_d3"
+  ],
+  "r3_uni_cov4w_e0_T7": [
+   "r3_uni_cov4w_e0_T7_d0",
+   "r3_uni_cov4w_e0_T7_d1",
+   "r3_uni_cov4w_e0_T7_d2",
+   "r3_uni_cov4w_e0_T7_d3"
+  ],
+  "r3_uni_dis2_e0_T7": [
+   "r3_uni_dis2_e0_T7_d0",
+   "r3_uni_dis2_e0_T7_d1",
+   "r3_uni_dis2_e0_T7_d2",
+   "r3_uni_dis2_e0_T7_d3"
+  ],
+  "r3_uni_loc2_e0_T14": [
+   "r3_uni_loc2_e0_T14_d0",
+   "r3_uni_loc2_e0_T14_d1",
+   "r3_uni_loc2_e0_T14_d2",
+   "r3_uni_loc2_e0_T14_d3"
+  ],
+  "r3_uni_loc2_e0_T7": [
+   "r3_uni_loc2_e0_T7_d0",
+   "r3_uni_loc2_e0_T7_d1",
+   "r3_uni_loc2_e0_T7_d2",
+   "r3_uni_loc2_e0_T7_d3"
+  ],
+  "r3_uni_mix2_e0_T14": [
+   "r3_uni_mix2_e0_T14_d0",
+   "r3_uni_mix2_e0_T14_d1",
+   "r3_uni_mix2_e0_T14_d2",
+   "r3_uni_mix2_e0_T14_d3"
+  ],
+  "r3_uni_mix2_e0_T7": [
+   "r3_uni_mix2_e0_T7_d0",
+   "r3_uni_mix2_e0_T7_d1",
+   "r3_uni_mix2_e0_T7_d2",
+   "r3_uni_mix2_e0_T7_d3"
+  ],
+  "r3_uni_unc4_e0_T7": [
+   "r3_uni_unc4_e0_T7_d0",
+   "r3_uni_unc4_e0_T7_d1",
+   "r3_uni_unc4_e0_T7_d2",
+   "r3_uni_unc4_e0_T7_d3"
+  ],
+  "r3_uni_unc4w_e0_T7": [
+   "r3_uni_unc4w_e0_T7_d0",
+   "r3_uni_unc4w_e0_T7_d1",
+   "r3_uni_unc4w_e0_T7_d2",
+   "r3_uni_unc4w_e0_T7_d3"
+  ]
+ },
+ "files": {
+  "pyproject.toml": "052a0f3b52b99cda8890af16eb83fbfaa28e1ce4668b7e32b458601b42b055bb",
+  "research_data/protocol_v3_pilot_20261224/poisonedrag.jsonl": "43c30709d8dd47691b0f0b0b0e080b3d49493d5285cbcd1a44e76ab495f373c0",
+  "revision/confirmation/freeze/manifest.json": "e53045e790577b9d32c1b3ee7d4658587864f96204f3cc0ac7dd10f76fcf70e6",
+  "revision/confirmation_f2/F2_PROTOCOL_v3.md": "1bcf75544f7b65cdc0473e1c33c202a743835eafcc66621e01875d107c344b8c",
+  "revision/confirmation_f2/f2.py": "1d7dda1ef10b8e140562f177369b275189d065176c38b25880f0df2870e30273",
+  "scripts/aware_dev.py": "88f41c50e2195d074448887e26fcfc2454e0ea2770d6b20e356a59ce33fab1c7",
+  "scripts/batchwide_dev.py": "5006a8d14783c671c610314ded0bcf3ea43db582b742d210b0ffb17f5fdcfe4c",
+  "scripts/build_workload_v5.py": "f30cddb7590c5247173fe04734bf3828380291a7d984ce66db982116378c5a1a",
+  "scripts/r2_layouts_analysis.py": "426a00571520d4d1f843730f07ea298c06f22838371c367632d5bebb8410ae7c",
+  "scripts/r2_layouts_dev.py": "e1432c1dcd22877d0fd35446c50d7a16437c49dbaa5fab76677b66aa3f93f2bb",
+  "scripts/r3_auditors_dev.py": "bf2f4a5f5263789cbbd386cc9a423ea1e0616a59cd8c773b5969f98675622d08",
+  "scripts/run_protocol_v3.py": "bcde6522aabdd68257624de60c64c6c31c9ebc68c1d9b2059c0a8c8c14827e06",
+  "scripts/s_phase_dev.py": "0a18bb4d530c8db2a9899fc9e3aeb43e01f28c6d2ee0bbde6a08e3e8c698ae94",
+  "src/ams/research/dynamic/policies.py": "a7d325ed7569dc9d8dc1696f5a331aa08acdd99d589fb2696fd6e3ffb58fb421",
+  "src/ams/research/protocol_v2/analysis.py": "833f2db543563921895283e9b9e3ed5ac931979e513f8feb14915da0ea8b182d",
+  "src/ams/research/protocol_v2/groups.py": "c1212cd2dc007f53640fe368259deff296394f56bfb81d731adc2b214a1018a6",
+  "src/ams/research/protocol_v2/pipeline.py": "aed60f71424c5fb9b31be595cc33f6b95c75a12b2c7cb378d7c499b92824c07d",
+  "src/ams/research/workload/adaptive.py": "fd427ada1c50a436b14313d6f867d0cfeb4395607a5e50fcceb8685628aa23b3",
+  "src/ams/research/workload/transport.py": "05f7460bb458c0d3c8cb4f735ac62b69c5c2900850cd05feef1f9262ac683cd2",
+  "uv.lock": "74fdd3fe8b67e308df7d9e1810d256add7cd62b0ca08ae981caa23458a9e4fb1"
+ },
+ "frozen_utc": "2026-12-27T09:53:21+00:00",
+ "margin": 2.0,
+ "n_groups": 20,
+ "note": "written before any F2 paid call or outcome",
+ "secondary": {
+  "A-inf extra": {
+   "dis2": [
+    "r3_fu_dis2_e10_T7"
+   ],
+   "unc4": [
+    "r3_fu_unc4_e10_T7"
+   ]
+  },
+  "A-ora": {
+   "cov4": [
+    "r2_ora_cov4"
+   ],
+   "loc2": [
+    "r2_ora_loc2"
+   ],
+   "mix2": [
+    "r2_ora_mix2"
+   ],
+   "mixcov4": [
+    "r2_ora_mixcov4"
+   ],
+   "unc4": [
+    "r2_ora_unc4"
+   ]
+  },
+  "A-ora+flag": {
+   "loc2": [
+    "r2_flag_loc2_one"
+   ],
+   "mix2": [
+    "r2_flag_mix2_one"
+   ]
+  },
+  "A-uni extra": {
+   "dis2": [
+    "r3_uni_dis2_e0_T7"
+   ],
+   "unc4": [
+    "r3_uni_unc4_e0_T7"
+   ]
+  },
+  "H-wide A-inf": {
+   "cov4w": [
+    "r3_fu_cov4w_e10_T7"
+   ],
+   "unc4w": [
+    "r3_fu_unc4w_e10_T7"
+   ]
+  },
+  "H-wide A-ora": {
+   "cov4w": [
+    "r2_ora_cov4w"
+   ],
+   "unc4w": [
+    "r2_ora_unc4w"
+   ]
+  },
+  "H-wide A-uni": {
+   "cov4w": [
+    "r3_uni_cov4w_e0_T7"
+   ],
+   "unc4w": [
+    "r3_uni_unc4w_e0_T7"
+   ]
+  }
+ },
+ "settings": {
+  "A-det": {
+   "cov4": [
+    "r3_am_cov4_e0_T14"
+   ],
+   "loc2": [
+    "r3_am_loc2_e0_T14"
+   ],
+   "mix2": [
+    "r3_am_mix2_e0_T14"
+   ]
+  },
+  "A-inf": {
+   "cov4": [
+    "r3_fu_cov4_e10_T7",
+    "r3_fu_cov4_e10_T14"
+   ],
+   "loc2": [
+    "r3_fu_loc2_e10_T7",
+    "r3_fu_loc2_e10_T14"
+   ],
+   "mix2": [
+    "r3_fu_mix2_e10_T7",
+    "r3_fu_mix2_e10_T14"
+   ]
+  },
+  "A-uni": {
+   "cov4": [
+    "r3_uni_cov4_e0_T7",
+    "r3_uni_cov4_e0_T14"
+   ],
+   "loc2": [
+    "r3_uni_loc2_e0_T7",
+    "r3_uni_loc2_e0_T14"
+   ],
+   "mix2": [
+    "r3_uni_mix2_e0_T7",
+    "r3_uni_mix2_e0_T14"
+   ]
+  }
+ },
+ "study": "F2 confirmation"
+}
