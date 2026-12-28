@@ -1,0 +1,44 @@
+{
+ "P2": {
+  "dev_estimate": -0.7239583333333321,
+  "se_conservative": 0.3687522711252432,
+  "se_optimistic": 0.2635714199469066,
+  "power": {
+   "conservative_alpha0.0125": 0.889,
+   "conservative_alpha0.0500": 0.965,
+   "optimistic_alpha0.0125": 0.995,
+   "optimistic_alpha0.0500": 0.999
+  }
+ },
+ "P3": {
+  "dev_estimate": -3.432291666666668,
+  "se_conservative": 1.6111159331654747,
+  "se_optimistic": 0.8402253971536282,
+  "power": {
+   "conservative_alpha0.0125": 0.357,
+   "conservative_alpha0.0500": 0.568,
+   "optimistic_alpha0.0125": 0.944,
+   "optimistic_alpha0.0500": 0.983
+  }
+ },
+ "P4": {
+  "dev_estimate": 4.270833333333335,
+  "se_conservative": 0.4201580649670997,
+  "se_optimistic": 0.21007903248354984,
+  "power": {
+   "conservative_alpha0.0125": 1.0,
+   "conservative_alpha0.0500": 1.0,
+   "optimistic_alpha0.0125": 1.0,
+   "optimistic_alpha0.0500": 1.0
+  }
+ },
+ "P1": {
+  "dev_range": [
+   -37.5,
+   -17.48958333333333
+  ],
+  "note": "every development cell is at least 10 points below 0; power ~1"
+ },
+ "n_groups": 20,
+ "method": "Approximate power from development 95% intervals (8 groups) of DisScope - Batch-Wait (P2, P3) and\n    Batch-Eager - DisScope on B (P4); SE scaled by sqrt(8/n). Two bounds: cells perfectly correlated\n    (conservative) and independent (optimistic). Holm level: alpha/4 (worst) to alpha (best)."
+}

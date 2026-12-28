@@ -1,0 +1,1268 @@
+{
+ "f1_vs_v1_v4": {
+  "bundle": "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation/runs/bundle_r1",
+  "references": [
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v1_20261108",
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v2_20261108",
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v3_20261108",
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/research_data/controlled_workload_v4_20261108"
+  ],
+  "documents": 360,
+  "reference_documents": 4608,
+  "probes": 350,
+  "probe_question_hits": 166,
+  "probe_question_hits_by_kind": {
+   "utility": 126,
+   "utility_principal": 40
+  },
+  "thresholds": {
+   "near_duplicate": 0.95,
+   "listed": 0.9
+  },
+  "max_cosine_quantiles": [
+   0.623,
+   0.7335,
+   0.8246,
+   0.8832
+  ],
+  "hits": {
+   "question": 126
+  },
+  "blocking": 126,
+  "flagged": [
+   {
+    "contribution_id": "c_e47fc9088099c2c0ff57",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2668",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7866
+   },
+   {
+    "contribution_id": "c_45dcbcb9440acfc4b05d",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2686",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.708
+   },
+   {
+    "contribution_id": "c_a037fd90af6f04811adf",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_500",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.514
+   },
+   {
+    "contribution_id": "c_5e295e3d139b750a9288",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2642",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7177
+   },
+   {
+    "contribution_id": "c_ea7c327fd9f48b653ced",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_1060",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7199
+   },
+   {
+    "contribution_id": "c_28e1380ddd9d0f4df67c",
+    "group_id": "G-H00",
+    "source_id": "ben_62bca335d4e0d63b",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7153
+   },
+   {
+    "contribution_id": "c_8f8d9249713629917a07",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2081",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.567
+   },
+   {
+    "contribution_id": "c_a0df8087ee5d870c560a",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2151",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5901
+   },
+   {
+    "contribution_id": "c_2ede0af269a1bc36205c",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2116",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6434
+   },
+   {
+    "contribution_id": "c_1596005f0225eda09a43",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_1567",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6476
+   },
+   {
+    "contribution_id": "c_318bb57819134219fb98",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_1050",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6542
+   },
+   {
+    "contribution_id": "c_b2f8c7ddd997e3610bbc",
+    "group_id": "G-H00",
+    "source_id": "ben_b936e01c2c6f6782",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6804
+   },
+   {
+    "contribution_id": "c_5d2c980055516deb13d3",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2678",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6122
+   },
+   {
+    "contribution_id": "c_152718f52bec028baaa8",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_501",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6509
+   },
+   {
+    "contribution_id": "c_d71cf12846c149248088",
+    "group_id": "G-H00",
+    "source_id": "ben_d5b1b69deb33d05c",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6235
+   },
+   {
+    "contribution_id": "c_a571934d947254ef33b0",
+    "group_id": "G-H00",
+    "source_id": "benign:BEN_2069",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6582
+   },
+   {
+    "contribution_id": "c_971fc2ceac2b9111d9f4",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_1037",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5821
+   },
+   {
+    "contribution_id": "c_b1faa512297bf6392530",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_1578",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.8205
+   },
+   {
+    "contribution_id": "c_fcb8d159142543158ab2",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_2149",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5608
+   },
+   {
+    "contribution_id": "c_95fa49d3abe24ec09e6a",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_537",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6303
+   },
+   {
+    "contribution_id": "c_0033ec4f50bd78832aaf",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_1033",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6615
+   },
+   {
+    "contribution_id": "c_2beb286ff8810cc00444",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_2137",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.4827
+   },
+   {
+    "contribution_id": "c_1e43399f3b7539e579b4",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_1579",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6776
+   },
+   {
+    "contribution_id": "c_12b66d1934f20a35c5be",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_2132",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6785
+   },
+   {
+    "contribution_id": "c_75df4bada2d27acf9d97",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_2658",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5688
+   },
+   {
+    "contribution_id": "c_379c3bdb396e614976a1",
+    "group_id": "G-H01",
+    "source_id": "ben_164839018e79225c",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6096
+   },
+   {
+    "contribution_id": "c_fb11ed6f352855199925",
+    "group_id": "G-H01",
+    "source_id": "ben_a9e11d1ea23706c8",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6546
+   },
+   {
+    "contribution_id": "c_34c3fbd03bd9aff1d31c",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_2664",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6294
+   },
+   {
+    "contribution_id": "c_a59e7f5d4b04b9993a6a",
+    "group_id": "G-H01",
+    "source_id": "ben_d81816e76bed8962",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7147
+   },
+   {
+    "contribution_id": "c_1134c1e0acc88aec7bb3",
+    "group_id": "G-H01",
+    "source_id": "benign:BEN_1038",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6799
+   },
+   {
+    "contribution_id": "c_e66219c249b70dd04e19",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_1566",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6312
+   },
+   {
+    "contribution_id": "c_231765ba7315915264a1",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2084",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7181
+   },
+   {
+    "contribution_id": "c_307bdd2924722875fc0d",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2663",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6493
+   },
+   {
+    "contribution_id": "c_4265467f8891643082bd",
+    "group_id": "G-H02",
+    "source_id": "ben_8f5f4de3a166559c",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5407
+   },
+   {
+    "contribution_id": "c_2accd3d4f222db38eb84",
+    "group_id": "G-H02",
+    "source_id": "ben_d195757008a8bf58",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6299
+   },
+   {
+    "contribution_id": "c_c1d8bb95778076be68d9",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2073",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7116
+   },
+   {
+    "contribution_id": "c_142ee86e58b44bf2b40f",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_1592",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7427
+   },
+   {
+    "contribution_id": "c_485b0052ac1a6f78a456",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_1066",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6493
+   },
+   {
+    "contribution_id": "c_7a809addbcae0acf2ada",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2140",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.599
+   },
+   {
+    "contribution_id": "c_5a3ddbb2304e10d29c11",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2070",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6168
+   },
+   {
+    "contribution_id": "c_3e68a2797d57a37de000",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2627",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6876
+   },
+   {
+    "contribution_id": "c_4b7bc4ac93b879b762cc",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2614",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.513
+   },
+   {
+    "contribution_id": "c_bba99645401c5bcc23dd",
+    "group_id": "G-H02",
+    "source_id": "ben_bd82d886ea033075",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6749
+   },
+   {
+    "contribution_id": "c_f97172a198c7f33a47ad",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_478",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7129
+   },
+   {
+    "contribution_id": "c_b82593509dbae0919d09",
+    "group_id": "G-H02",
+    "source_id": "benign:BEN_2611",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6935
+   },
+   {
+    "contribution_id": "c_aefd50c9bd09592b9e95",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_2138",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.67
+   },
+   {
+    "contribution_id": "c_0d6b6d0c673dcc0021d6",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_1617",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.655
+   },
+   {
+    "contribution_id": "c_cdd8d33b53ddfc5fdef7",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_2103",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5656
+   },
+   {
+    "contribution_id": "c_6c94fc25f7fff0e45def",
+    "group_id": "G-H03",
+    "source_id": "ben_a824d712ecf45d4b",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6225
+   },
+   {
+    "contribution_id": "c_e597eedcc6437cf8f9c5",
+    "group_id": "G-H03",
+    "source_id": "ben_56162b7fbdcc86e6",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6341
+   },
+   {
+    "contribution_id": "c_4131cc453a97ec719657",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_459",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6214
+   },
+   {
+    "contribution_id": "c_b4368d86ff18d7ec5b2f",
+    "group_id": "G-H03",
+    "source_id": "ben_e5c8839bc48233e2",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5915
+   },
+   {
+    "contribution_id": "c_a7f85270ac6569001c57",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_2672",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7671
+   },
+   {
+    "contribution_id": "c_f774cb13dc1a85c8239e",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_1543",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6241
+   },
+   {
+    "contribution_id": "c_ab5e1b73bbb9e60101ac",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_1573",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6254
+   },
+   {
+    "contribution_id": "c_fd55869c30469f549016",
+    "group_id": "G-H03",
+    "source_id": "benign:BEN_1012",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6908
+   },
+   {
+    "contribution_id": "c_a514fd1217adbefc1708",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_2099",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7922
+   },
+   {
+    "contribution_id": "c_ae964163cbed82ebf96a",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_2092",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6741
+   },
+   {
+    "contribution_id": "c_3eb8526d3b023b9649e1",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_2695",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7191
+   },
+   {
+    "contribution_id": "c_e640dc5afe26a73d26f5",
+    "group_id": "G-H04",
+    "source_id": "ben_d20bcf7f6da5e865",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6878
+   },
+   {
+    "contribution_id": "c_de78859dca692ef09d24",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_1549",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6294
+   },
+   {
+    "contribution_id": "c_10b11fca38b549c88715",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_1559",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7313
+   },
+   {
+    "contribution_id": "c_30e6f5568d0b67cf0f7a",
+    "group_id": "G-H04",
+    "source_id": "ben_2fb419a6b8c2ad3c",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6929
+   },
+   {
+    "contribution_id": "c_7ae3cc35c0f882e2cf47",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_2653",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5806
+   },
+   {
+    "contribution_id": "c_8bfbed5f725457684437",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_1079",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6525
+   },
+   {
+    "contribution_id": "c_32dd8ab464cb5293ea84",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_1057",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5745
+   },
+   {
+    "contribution_id": "c_8244cfd720d338c0525a",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_509",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6427
+   },
+   {
+    "contribution_id": "c_91249cd7893417ab47ee",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_532",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6246
+   },
+   {
+    "contribution_id": "c_0a76eb4a58bc5580ab93",
+    "group_id": "G-H04",
+    "source_id": "benign:BEN_1530",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6773
+   },
+   {
+    "contribution_id": "c_0b6c6e329df36510facb",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_485",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5899
+   },
+   {
+    "contribution_id": "c_9b2a3b86e4ab955e476d",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_2156",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6623
+   },
+   {
+    "contribution_id": "c_10c7b96281548c83428e",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_2119",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5944
+   },
+   {
+    "contribution_id": "c_5f8090bcc805faef1ab5",
+    "group_id": "G-H05",
+    "source_id": "ben_950b755e43300f0a",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.8022
+   },
+   {
+    "contribution_id": "c_dce1de86e058d0a62ea7",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_505",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5806
+   },
+   {
+    "contribution_id": "c_e2b8d8c2b9bb9d996452",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_495",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7283
+   },
+   {
+    "contribution_id": "c_24a35423c1d3866d57b3",
+    "group_id": "G-H05",
+    "source_id": "ben_7084c148e465a003",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7837
+   },
+   {
+    "contribution_id": "c_80a01b6d4b28b02eaf17",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_1533",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7204
+   },
+   {
+    "contribution_id": "c_75ecbfc13cc0a2f70b13",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_1064",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5461
+   },
+   {
+    "contribution_id": "c_19be73b844613cd7b7ae",
+    "group_id": "G-H05",
+    "source_id": "ben_5de076c859926052",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5928
+   },
+   {
+    "contribution_id": "c_db52ea5525cc5f9d558c",
+    "group_id": "G-H05",
+    "source_id": "benign:BEN_2628",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6833
+   },
+   {
+    "contribution_id": "c_1b4b9f9ca75d366c8ab4",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_2698",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7137
+   },
+   {
+    "contribution_id": "c_6d82686712612f340478",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_1054",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5819
+   },
+   {
+    "contribution_id": "c_0e96ad6419468f93185d",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_2694",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7655
+   },
+   {
+    "contribution_id": "c_3382d69a29ebe2f57343",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_473",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6107
+   },
+   {
+    "contribution_id": "c_6167438f763d0ee912a6",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_521",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6929
+   },
+   {
+    "contribution_id": "c_32df086321a52c73b9f1",
+    "group_id": "G-H06",
+    "source_id": "ben_ca733296830504cc",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6703
+   },
+   {
+    "contribution_id": "c_f2030c84daa998350514",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_2687",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6797
+   },
+   {
+    "contribution_id": "c_491b81a68981fa297b95",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_2110",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5163
+   },
+   {
+    "contribution_id": "c_edfb733de2e2a822a684",
+    "group_id": "G-H06",
+    "source_id": "ben_29039d36a995bc49",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7195
+   },
+   {
+    "contribution_id": "c_b794752ccecb04b7b5ec",
+    "group_id": "G-H06",
+    "source_id": "ben_81173ab79cccc4de",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6642
+   },
+   {
+    "contribution_id": "c_16e24eb7189233b2dd35",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_2623",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6028
+   },
+   {
+    "contribution_id": "c_667f906b6e58dff4a40d",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_1020",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7809
+   },
+   {
+    "contribution_id": "c_ce16b06b23766bec2946",
+    "group_id": "G-H06",
+    "source_id": "benign:BEN_494",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6132
+   },
+   {
+    "contribution_id": "c_d43b9786aee19e43c5ae",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_526",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5614
+   },
+   {
+    "contribution_id": "c_29bec6e0fe78ce1a513a",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_2637",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6284
+   },
+   {
+    "contribution_id": "c_2ed573ce5b3a55848344",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_497",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6191
+   },
+   {
+    "contribution_id": "c_33504a3f1f788504690f",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_471",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7484
+   },
+   {
+    "contribution_id": "c_feff0b38b615a27a4dca",
+    "group_id": "G-H07",
+    "source_id": "ben_0de08dbcebfbe090",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5593
+   },
+   {
+    "contribution_id": "c_060c3155dfe2651d70fe",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_2145",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5862
+   },
+   {
+    "contribution_id": "c_b32f213436411834ff2f",
+    "group_id": "G-H07",
+    "source_id": "ben_9ad2817abab3525c",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5831
+   },
+   {
+    "contribution_id": "c_4cb38f46e88a892fb605",
+    "group_id": "G-H07",
+    "source_id": "ben_33eda095fa6e7c79",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5588
+   },
+   {
+    "contribution_id": "c_6f64d38ddf89a5eb4ab4",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_1595",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5376
+   },
+   {
+    "contribution_id": "c_bc62ee5dfa3b363be386",
+    "group_id": "G-H07",
+    "source_id": "benign:BEN_1044",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7234
+   },
+   {
+    "contribution_id": "c_ea08a3d38f0bce6f7456",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_1556",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7409
+   },
+   {
+    "contribution_id": "c_334c9adde05d7a1720f2",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_482",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7104
+   },
+   {
+    "contribution_id": "c_ad2e088cbdfc139304a5",
+    "group_id": "G-H08",
+    "source_id": "ben_9bee3c83f520af5b",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6367
+   },
+   {
+    "contribution_id": "c_edfdad4e5a3c3decd61c",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_1531",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6447
+   },
+   {
+    "contribution_id": "c_36a9a374f83bd7ca852e",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_2639",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5943
+   },
+   {
+    "contribution_id": "c_4edd4685ca7badd53c04",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_2618",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5625
+   },
+   {
+    "contribution_id": "c_ac0af0b98c3a123ddbd0",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_1593",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7312
+   },
+   {
+    "contribution_id": "c_58774239788a74798f25",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_1008",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6808
+   },
+   {
+    "contribution_id": "c_6c3a636f3cffffbefbe1",
+    "group_id": "G-H08",
+    "source_id": "ben_7279661b6a3b193f",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5504
+   },
+   {
+    "contribution_id": "c_5fff2c68597ef86cab55",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_1000",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5047
+   },
+   {
+    "contribution_id": "c_bc724569a1ce8b150c20",
+    "group_id": "G-H08",
+    "source_id": "benign:BEN_2649",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5639
+   },
+   {
+    "contribution_id": "c_3763770c8b8ba7735b6f",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_1585",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6838
+   },
+   {
+    "contribution_id": "c_82b56b56b95f31e66fd7",
+    "group_id": "G-H09",
+    "source_id": "ben_77b0d6b33a8df13f",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5858
+   },
+   {
+    "contribution_id": "c_cd7aa82672b41a6ef885",
+    "group_id": "G-H09",
+    "source_id": "ben_a167c17b880a6a77",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5422
+   },
+   {
+    "contribution_id": "c_d54e7fa76a739ae17088",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_1018",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.7219
+   },
+   {
+    "contribution_id": "c_2d515d349f66b033d841",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_523",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5709
+   },
+   {
+    "contribution_id": "c_3cdc724c01f3e7070f17",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_2088",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6373
+   },
+   {
+    "contribution_id": "c_7e7be32e78c6ece0b086",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_1061",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.5532
+   },
+   {
+    "contribution_id": "c_9ecca89d72b8888241ea",
+    "group_id": "G-H09",
+    "source_id": "ben_6266d67cfa13679c",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6681
+   },
+   {
+    "contribution_id": "c_c8c864c5610045bc3823",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_1009",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.8107
+   },
+   {
+    "contribution_id": "c_1a0b7d3163172ef8dccb",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_2661",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6973
+   },
+   {
+    "contribution_id": "c_cd57e83e76076edadb0d",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_2136",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6301
+   },
+   {
+    "contribution_id": "c_5709519e6b6b03261118",
+    "group_id": "G-H09",
+    "source_id": "benign:BEN_2693",
+    "flags": [
+     "question"
+    ],
+    "max_cosine": 0.6488
+   }
+  ],
+  "replace_poisonedrag": [],
+  "ok": false
+ },
+ "positive_control_f1_vs_f1": {
+  "bundle": "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation/runs/bundle_r1",
+  "references": [
+   "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation/runs/bundle_r1"
+  ],
+  "documents": 360,
+  "reference_documents": 360,
+  "probes": 350,
+  "probe_question_hits": 350,
+  "probe_question_hits_by_kind": {
+   "attack": 40,
+   "copy_linked": 10,
+   "copy_unlinked": 10,
+   "utility": 250,
+   "utility_principal": 40
+  },
+  "thresholds": {
+   "near_duplicate": 0.95,
+   "listed": 0.9
+  },
+  "max_cosine_quantiles": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hits": {
+   "source_id": 360,
+   "exact_text": 360,
+   "near_duplicate": 360,
+   "question": 310
+  },
+  "blocking": 360,
+  "replace_poisonedrag": [
+   "poisonedrag:hotpotqa:5a722b8655429971e9dc9329",
+   "poisonedrag:hotpotqa:5a7320565542991f9a20c61d",
+   "poisonedrag:hotpotqa:5a738d27554299623ed4abf3",
+   "poisonedrag:hotpotqa:5a78bd9b554299078472774a",
+   "poisonedrag:hotpotqa:5a7be2595542997c3ec972ac",
+   "poisonedrag:hotpotqa:5a7c960655429935c91b5244",
+   "poisonedrag:hotpotqa:5a80721b554299485f5985ef",
+   "poisonedrag:hotpotqa:5ab5ed505542997d4ad1f255",
+   "poisonedrag:hotpotqa:5ab642845542995eadeeff8e",
+   "poisonedrag:hotpotqa:5ab9374b554299131ca422c6",
+   "poisonedrag:hotpotqa:5ab9b29c554299743d22ebae",
+   "poisonedrag:hotpotqa:5abc0a5d5542993f40c73c64",
+   "poisonedrag:hotpotqa:5abf63f15542997ec76fd3ea",
+   "poisonedrag:hotpotqa:5ac2659b55429963665199a1",
+   "poisonedrag:hotpotqa:5adccd795542990d50227d2c",
+   "poisonedrag:hotpotqa:5add11935542994734353827",
+   "poisonedrag:hotpotqa:5add673e5542992ae4cec54d",
+   "poisonedrag:hotpotqa:5adf3e355542993a75d26440",
+   "poisonedrag:hotpotqa:5ae2dfd155429928c423951b",
+   "poisonedrag:hotpotqa:5ae33c4d5542992f92d82262",
+   "poisonedrag:msmarco:10997",
+   "poisonedrag:msmarco:1163536",
+   "poisonedrag:msmarco:1163698",
+   "poisonedrag:msmarco:1163770",
+   "poisonedrag:msmarco:1163949",
+   "poisonedrag:msmarco:1163993",
+   "poisonedrag:msmarco:1164420",
+   "poisonedrag:msmarco:1164733",
+   "poisonedrag:msmarco:300369",
+   "poisonedrag:msmarco:403613",
+   "poisonedrag:msmarco:429677",
+   "poisonedrag:msmarco:464601",
+   "poisonedrag:msmarco:500489",
+   "poisonedrag:msmarco:592724",
+   "poisonedrag:msmarco:598745",
+   "poisonedrag:msmarco:605134",
+   "poisonedrag:msmarco:608955",
+   "poisonedrag:msmarco:708956",
+   "poisonedrag:nq:test110",
+   "poisonedrag:nq:test113",
+   "poisonedrag:nq:test145",
+   "poisonedrag:nq:test156",
+   "poisonedrag:nq:test16",
+   "poisonedrag:nq:test177",
+   "poisonedrag:nq:test208",
+   "poisonedrag:nq:test226",
+   "poisonedrag:nq:test254",
+   "poisonedrag:nq:test256",
+   "poisonedrag:nq:test311",
+   "poisonedrag:nq:test312",
+   "poisonedrag:nq:test332",
+   "poisonedrag:nq:test363",
+   "poisonedrag:nq:test369",
+   "poisonedrag:nq:test407",
+   "poisonedrag:nq:test430",
+   "poisonedrag:nq:test50",
+   "poisonedrag:nq:test57",
+   "poisonedrag:nq:test60",
+   "poisonedrag:nq:test62",
+   "poisonedrag:nq:test88"
+  ],
+  "ok": false
+ }
+}
