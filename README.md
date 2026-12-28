@@ -749,6 +749,9 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: **never delete results** (result data, run outputs, analysis files and result charts; restated by the owner on 12 Dec 2026: list and confirm before any cleanup, and archive rather than delete); never delete earlier documentation; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-28 (paper repo: K3 merged into main)
+- Owner request: fast-forwarded safe-mem-paper main from 7a1ece5 (Lala's v10) to b2e29a5 (revision K3) and pushed. v10 stays in history. Lala must pull before editing. Branch `revision-K3-20261228` kept.
+
 ### 2026-12-28 (cleanup and push: old drafts deleted, K3 to paper branch, F2 code to sdp main)
 - Owner request: permanently deleted the 8 post-reframe drafts in `output/_archive/` (reframe A/B, reframe C, revisions D-I) and the K and K2 PDFs in Downloads. Kept revision J and K3.
 - Paper repo: K3 pushed to new branch `revision-K3-20261228` (b2e29a5, from origin/main 7a1ece5; backups `*_rev*` and build files left out; builds, 63 pages, main text ends p. 8). Not merged into main: Lala owns main; merge to be agreed with her.
