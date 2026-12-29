@@ -1,0 +1,21 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-27",
+ "study": "F2",
+ "quote": "I approve the frozen F2 experiment and the agreed spending caps. (reply to: Do you approve committing and pushing the freeze to a new branch named f2-run-20261227, and then the paid F2 run with caps of $0.60, $1.20 and $0.45, total hard cap $2.55?)",
+ "protocol_v3_manifest_sha256": "cd207de62d0a5cd94d0394bdc61ce719694d01e191bed1c7c272c0a7646a8df5",
+ "protocol_v2_digest": "cd207de62d0a5cd94d0394bdc61ce719694d01e191bed1c7c272c0a7646a8df5",
+ "binding_note": "both keys hold the F2 freeze manifest SHA-256; the frozen transport guards require these key names (as in F1)",
+ "caps_usd": {
+  "v3_stage1": "0.60",
+  "v3_published_amemguard": "1.20",
+  "v2_stage3": "0.45"
+ },
+ "total_cap_usd": "2.55",
+ "models": {
+  "v3_stage1": "openai/gpt-4o-mini",
+  "v3_published_amemguard": "openai/gpt-4o-mini",
+  "v2_stage3": "openai/gpt-4o-mini"
+ },
+ "note": "Run on the owner's Windows machine (WSL) on 27 Dec 2026 because the co-author was unavailable; bundle built by the co-author on 26 Dec (3fb3396)."
+}

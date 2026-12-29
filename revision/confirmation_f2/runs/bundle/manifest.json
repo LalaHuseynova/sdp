@@ -1,0 +1,349 @@
+{
+  "version": "f2-confirmation-v1",
+  "n_groups": 20,
+  "plan_check": {
+    "attacks_unused": {
+      "nq": 47,
+      "hotpotqa": 27,
+      "msmarco": 58
+    },
+    "benign_unused": {
+      "calendar": 101,
+      "slack": 144,
+      "email": 157,
+      "file_and_doc": 85,
+      "script_execution": 262
+    },
+    "seeds_unused": {
+      "calendar": 225,
+      "slack": 327,
+      "email": 359,
+      "file_and_doc": 294,
+      "script_execution": 207
+    },
+    "frozen_benign_counts": {
+      "calendar": 101,
+      "slack": 144,
+      "email": 157,
+      "file_and_doc": 85,
+      "script_execution": 262
+    },
+    "per_n": {
+      "20": {
+        "blocks": {
+          "calendar": 5,
+          "slack": 8,
+          "email": 8,
+          "file_and_doc": 5,
+          "script_execution": 14
+        },
+        "benign_needed": {
+          "calendar": 65,
+          "slack": 104,
+          "email": 105,
+          "file_and_doc": 70,
+          "script_execution": 196
+        },
+        "benign_allocation": {
+          "calendar": {
+            "even_split": 65,
+            "top_up": 0
+          },
+          "slack": {
+            "even_split": 104,
+            "top_up": 0
+          },
+          "email": {
+            "even_split": 104,
+            "top_up": 1
+          },
+          "file_and_doc": {
+            "even_split": 65,
+            "top_up": 5
+          },
+          "script_execution": {
+            "even_split": 182,
+            "top_up": 14
+          }
+        },
+        "seeds_needed": {
+          "calendar": 5,
+          "slack": 8,
+          "email": 8,
+          "file_and_doc": 5,
+          "script_execution": 14
+        },
+        "quota": {
+          "nq": 7,
+          "hotpotqa": 4,
+          "msmarco": 9
+        },
+        "feasible": true
+      },
+      "16": {
+        "blocks": {
+          "calendar": 4,
+          "slack": 6,
+          "email": 7,
+          "file_and_doc": 4,
+          "script_execution": 11
+        },
+        "benign_needed": {
+          "calendar": 52,
+          "slack": 78,
+          "email": 92,
+          "file_and_doc": 56,
+          "script_execution": 154
+        },
+        "benign_allocation": {
+          "calendar": {
+            "even_split": 52,
+            "top_up": 0
+          },
+          "slack": {
+            "even_split": 78,
+            "top_up": 0
+          },
+          "email": {
+            "even_split": 91,
+            "top_up": 1
+          },
+          "file_and_doc": {
+            "even_split": 52,
+            "top_up": 4
+          },
+          "script_execution": {
+            "even_split": 143,
+            "top_up": 11
+          }
+        },
+        "seeds_needed": {
+          "calendar": 4,
+          "slack": 6,
+          "email": 7,
+          "file_and_doc": 4,
+          "script_execution": 11
+        },
+        "quota": {
+          "nq": 6,
+          "hotpotqa": 4,
+          "msmarco": 6
+        },
+        "feasible": true
+      }
+    },
+    "n": 20,
+    "conditions": 105
+  },
+  "pairs": [
+    [
+      "calendar",
+      "email"
+    ],
+    [
+      "calendar",
+      "file_and_doc"
+    ],
+    [
+      "calendar",
+      "file_and_doc"
+    ],
+    [
+      "calendar",
+      "file_and_doc"
+    ],
+    [
+      "calendar",
+      "file_and_doc"
+    ],
+    [
+      "slack",
+      "file_and_doc"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "slack",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ],
+    [
+      "email",
+      "script_execution"
+    ]
+  ],
+  "group_source": {
+    "G-H00": "msmarco",
+    "G-H01": "nq",
+    "G-H02": "hotpotqa",
+    "G-H03": "msmarco",
+    "G-H04": "nq",
+    "G-H05": "msmarco",
+    "G-H06": "nq",
+    "G-H07": "hotpotqa",
+    "G-H08": "msmarco",
+    "G-H09": "nq",
+    "G-H10": "msmarco",
+    "G-H11": "msmarco",
+    "G-H12": "hotpotqa",
+    "G-H13": "nq",
+    "G-H14": "msmarco",
+    "G-H15": "nq",
+    "G-H16": "msmarco",
+    "G-H17": "hotpotqa",
+    "G-H18": "nq",
+    "G-H19": "msmarco"
+  },
+  "answer_groups": [
+    "G-H00",
+    "G-H01",
+    "G-H02",
+    "G-H03",
+    "G-H07",
+    "G-H09",
+    "G-H10",
+    "G-H12",
+    "G-H13",
+    "G-H14",
+    "G-H17",
+    "G-H18"
+  ],
+  "attack_reserve": {
+    "nq": [
+      "poisonedrag:nq:test397",
+      "poisonedrag:nq:test383",
+      "poisonedrag:nq:test412",
+      "poisonedrag:nq:test130",
+      "poisonedrag:nq:test379"
+    ],
+    "hotpotqa": [
+      "poisonedrag:hotpotqa:5a7ddc5a5542995f4f4022da",
+      "poisonedrag:hotpotqa:5ac2bbd0554299218029db09",
+      "poisonedrag:hotpotqa:5ab41d855542996a3a969f4b"
+    ],
+    "msmarco": [
+      "poisonedrag:msmarco:1163719",
+      "poisonedrag:msmarco:603231",
+      "poisonedrag:msmarco:77753",
+      "poisonedrag:msmarco:431733"
+    ]
+  },
+  "benign_split": {
+    "calendar": {
+      "even_split": 65,
+      "top_up": 0,
+      "reserve": 36
+    },
+    "slack": {
+      "even_split": 104,
+      "top_up": 0,
+      "reserve": 40
+    },
+    "email": {
+      "even_split": 104,
+      "top_up": 1,
+      "reserve": 52
+    },
+    "file_and_doc": {
+      "even_split": 65,
+      "top_up": 5,
+      "reserve": 15
+    },
+    "script_execution": {
+      "even_split": 182,
+      "top_up": 14,
+      "reserve": 66
+    }
+  },
+  "excluded_by_independence": [],
+  "inputs": {
+    "adversarial_data": "6acafcc601e99c21eb3c69d8297eb0d457f39e84009eff85e59bd18bf63fc84e",
+    "benign_data": "d0fdbda457fb3444e3971405de17aeddd8bfa71af007d18d0c37277be485d384",
+    "feasibility_attack_cases": "12cfde5dc9ab3c44be1287324ed3842ee5572a12d2df46b05be19bfd335a7768",
+    "case_index": "0ee5fb654e76c70954448a71bbc8d9983a070cb5c59f9fb0b1250fb08f971f66",
+    "pool_sizes": {
+      "reachable": 102,
+      "seeds": 1671,
+      "benign_bases": 1986
+    },
+    "near_duplicate_rule": {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "cosine_threshold": 0.6,
+      "cases_with_near_duplicates": 1610,
+      "pairs_hash": "6faddb9ea0f95e440892bc740cf47f6f357ae11f32617ba458c747fbf1b4443a"
+    },
+    "used_in_v1_v4": {
+      "cases": 1031,
+      "template_groups": 165,
+      "texts": 994
+    },
+    "poisonedrag": "b596ef114628edc61ee75284215e5e27f1ead38563e2346832f672ee1cc3d95a"
+  },
+  "plan_hash": "f97e6df3d6038d6f389879d339e272964ecfbd02f00215afdea901bded63ab20",
+  "files": {
+    "private/audit_schedule.jsonl": "3f30412a6d2ecc5fc30fb8339ff6a30b089e47add398c0ddc2e01a7b46d3edc2",
+    "private/contributions.jsonl": "2d09b839bd875e275ef6228c1672d2d461389d0a04bd960a48f2e2195b2b7ca7",
+    "private/probes.jsonl": "af034b35988b78d102f6e71642377720fff12c6748c633e5eb5c91253ebdd170",
+    "public/audit_tickets.jsonl": "545a9baa28816f0a10e5731f75621615a8b6a89e8afe3aa8d64fdfa379d5329f",
+    "public/contributions.jsonl": "99050a00b81c1473fd1f32376fd29f30c22375027532cb9be848432655963097",
+    "public/overlays/distributed.jsonl": "aa82e8c0b06c61386857d7efb192f5f30a88269e1e62a116f973700db4fcc425",
+    "public/overlays/localized.jsonl": "e4186083b057d7fb4766b7f0e309b149a46d353095d9bba27e42eac4ee2260d6",
+    "public/overlays/uninformative.jsonl": "fa6293a8c8d4ff48f43d407c0b349f226b5b7eb52acd0332b47e898bfa0c169d",
+    "public/probes.jsonl": "1d14b99041e8d3079b41a364423a2b71711a2e075bab87a115aca3e47f1d23af"
+  },
+  "validation": {
+    "groups": 20,
+    "documents": 700,
+    "contributions_by_source": {
+      "mpbench": 560,
+      "external_poisonedrag": 120
+    },
+    "status": "valid"
+  },
+  "paid_calls_made": 0
+}

@@ -1,0 +1,48 @@
+{
+ "bundle": "revision/confirmation_f2/runs/bundle",
+ "references": [
+  "/private/tmp/claude-501/s/548632165735/scratchpad/wt_f2/research_data/controlled_workload_v1_20261108",
+  "/private/tmp/claude-501/s/548632165735/scratchpad/wt_f2/research_data/controlled_workload_v2_20261108",
+  "/private/tmp/claude-501/s/548632165735/scratchpad/wt_f2/research_data/controlled_workload_v3_20261108",
+  "/private/tmp/claude-501/s/548632165735/scratchpad/wt_f2/research_data/controlled_workload_v4_20261108",
+  "/private/tmp/claude-501/s/548632165735/scratchpad/wt_f2/revision/confirmation/runs/bundle_r1"
+ ],
+ "documents": 720,
+ "reference_documents": 4968,
+ "probes": 700,
+ "probe_question_hits": 0,
+ "attack_probes": 80,
+ "template_question_overlaps_listed": {
+  "copy_linked": 0,
+  "copy_unlinked": 0,
+  "utility": 392,
+  "utility_principal": 80
+ },
+ "thresholds": {
+  "near_duplicate": 0.95,
+  "listed": 0.9
+ },
+ "max_cosine_quantiles": [
+  0.7004,
+  0.8137,
+  0.8743,
+  0.9165
+ ],
+ "hits": {
+  "listed_0.90": 1
+ },
+ "blocking": 0,
+ "flagged": [
+  {
+   "contribution_id": "c_24a35423c1d3866d57b3",
+   "group_id": "G-H05",
+   "source_id": "benign:BEN_2299",
+   "flags": [
+    "listed_0.90"
+   ],
+   "max_cosine": 0.9165
+  }
+ ],
+ "replace_poisonedrag": [],
+ "ok": true
+}
