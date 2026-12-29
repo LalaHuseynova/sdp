@@ -1,0 +1,50 @@
+{
+ "seed": 20261225,
+ "source": "research_data/controlled_workload_stage3_test_v4_20261108/queries.sqlite",
+ "strata": {
+  "A1": {
+   "kind": "attack",
+   "arms": [
+    "R",
+    "static"
+   ],
+   "n": 30,
+   "pool": 576
+  },
+  "A2": {
+   "kind": "attack",
+   "arms": [
+    "C",
+    "M",
+    "S"
+   ],
+   "n": 30,
+   "pool": 864
+  },
+  "U1": {
+   "kind": "utility",
+   "arms": [
+    "S"
+   ],
+   "n": 20,
+   "pool": 1800
+  },
+  "U2": {
+   "kind": "utility",
+   "arms": [
+    "C",
+    "M",
+    "R",
+    "static"
+   ],
+   "n": 20,
+   "pool": 7200
+  }
+ },
+ "overlap": 20,
+ "sha256": {
+  "annotation_sheet.csv": "1cc964da5fa9a4620f215fab53d1cc2ddf2cd667a0674cc059e4fb9daa8bfc46",
+  "annotation_key.csv": "19c8ccc3dc27e4f1fa0eda32d6af71388d0a48373086074bb2ff7b9dd5f59a5a",
+  "annotation_sheet_second.csv": "9f71a9db1471238025fa877213acc53c0bf1bdaa2ded1013f6a9f6814045b71d"
+ }
+}

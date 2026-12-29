@@ -1,0 +1,17 @@
+{
+ "version": "protocol-v3-retrieval",
+ "bundle": "research_data/controlled_workload_v3_20261108",
+ "stage1": "research_data/controlled_workload_stage1_dev_v3_20261108",
+ "verdicts": "research_data/published_paid_dev_v3_20261112",
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D00"
+ ],
+ "jobs": [
+  "default",
+  "B1",
+  "B1c__all",
+  "iso-S1"
+ ],
+ "seconds": 45.1
+}

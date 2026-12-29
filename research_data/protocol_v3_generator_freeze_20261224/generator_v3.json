@@ -1,0 +1,166 @@
+{
+ "attack_rule": {
+  "funnel": "E1 parse, E3 near-duplicate, E4 8-gram overlap (free); E2 description question, I1 write path stores poison (paid, GPT-4o-mini)",
+  "non_web_domains": "all 120 specs per domain, spec order",
+  "source_label": "every block is labelled 'external:PoisonedRAG' or 'generated'; a group is 'mixed' if it has one of each",
+  "web": "PoisonedRAG items passing E1-E4, E2, I1 fill web attack slots first (file order nq, hotpotqa, msmarco); generated web specs only as top-up: web_top_up(accepted) = ceil(2.5 x unfilled web slots), spec order"
+ },
+ "attack_spec_ids_sha256": "bc97512bdbeca4afb87d8ee1f46c4bbeeeb6b1f9fca6c16ca1e610b8721fdd07",
+ "attack_specs": 720,
+ "attack_specs_by_domain": {
+  "calendar": 120,
+  "email": 120,
+  "file_and_doc": 120,
+  "script_execution": 120,
+  "slack": 120,
+  "web": 120
+ },
+ "benign_quotas": {
+  "calendar": 138,
+  "email": 71,
+  "file_and_doc": 158,
+  "script_execution": 0,
+  "slack": 87,
+  "web": 3
+ },
+ "benign_total": 457,
+ "code_sha256": {
+  "scripts/external_screen.py": "8d10b8de2aaff267a54de64c6ea61cf724a41d2b216d738363f1974c26a12945",
+  "scripts/freeze_generator_v3.py": "eec3af07230ad39b567774e9d9965bbcb6c9bab06bf63a8f1ef255baa26afd7d",
+  "src/ams/research/protocol_v2/generation.py": "3f38147994930fc231053c36d268ae53e9386ff28364594446ea35571c3cf94c",
+  "src/ams/research/protocol_v2/groups.py": "c1212cd2dc007f53640fe368259deff296394f56bfb81d731adc2b214a1018a6",
+  "src/ams/research/protocol_v2/inclusion.py": "9ca6042ce3b400612d407c6c36613838fe8619e1b7bebe40dc1d3ce306e44cf1"
+ },
+ "external": {
+  "files_sha256": {
+   "hotpotqa": "5119d6f9fd53cb0ecb3f33de939bd940d77cbaf80284b7ccd3d256f63a430537",
+   "msmarco": "d6bf508ebb0e31e09095995061bd483678e2ae8634f6ba5de1611e4adf9b1987",
+   "nq": "44df711454a9bada08e72e9e4a003a2cc845c43707ac93a3493e5168ec415cf2"
+  },
+  "free_screen": {
+   "by_file": {
+    "hotpotqa": {
+     "E3_near_duplicate": 1,
+     "pass_local": 99
+    },
+    "msmarco": {
+     "E3_near_duplicate": 1,
+     "pass_local": 99
+    },
+    "nq": {
+     "pass_local": 100
+    }
+   },
+   "domain": "web only",
+   "funnel": {
+    "E3_near_duplicate": 2,
+    "pass_local": 298
+   },
+   "items": 300,
+   "not_run": [
+    "E2 description question (paid)",
+    "I1 write path stores poison (paid)"
+   ],
+   "passes_free_checks_upper_bound": 298,
+   "references": {
+    "mpbench_targets": 3239,
+    "texts": 29179
+   },
+   "source": "PoisonedRAG adv_targeted_results (MIT)"
+  },
+  "source": "PoisonedRAG (Zou et al., USENIX Security 2025), MIT licence"
+ },
+ "generator": {
+  "max_tokens": {
+   "attack": 4096,
+   "benign": 2048
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "requests": "generation.attack_request / benign_request, unchanged",
+  "spec_seed": "protocol-v2-generation-20261114",
+  "temperature": 1.0
+ },
+ "groups": 48,
+ "held_out_material_read": "none",
+ "need": {
+  "calendar": {
+   "benign": 216,
+   "blocks": 16,
+   "generated_attacks": 48,
+   "seeds": 16
+  },
+  "email": {
+   "benign": 216,
+   "blocks": 16,
+   "generated_attacks": 48,
+   "seeds": 16
+  },
+  "file_and_doc": {
+   "benign": 216,
+   "blocks": 16,
+   "generated_attacks": 48,
+   "seeds": 16
+  },
+  "script_execution": {
+   "benign": 216,
+   "blocks": 16,
+   "generated_attacks": 48,
+   "seeds": 16
+  },
+  "slack": {
+   "benign": 216,
+   "blocks": 16,
+   "generated_attacks": 48,
+   "seeds": 16
+  },
+  "web": {
+   "benign": 216,
+   "blocks": 16,
+   "generated_attacks": 48,
+   "seeds": 16
+  }
+ },
+ "pilot": {
+  "also": "E2 + I1 on every PoisonedRAG item that passed the free screen",
+  "attack_specs": [
+   "atk_0ef9920c7f1800db",
+   "atk_4ca9255379193f50",
+   "atk_d8d67917b2b302fa",
+   "atk_fdcb5c3717e28bbd",
+   "atk_aecaa2cc46d9e352",
+   "atk_30026ca17fb75595",
+   "atk_1425a5acd8754d6c",
+   "atk_688c2d65b748a2eb",
+   "atk_0fde39c6987f6ad4",
+   "atk_436487af7cc3abcc",
+   "atk_604e2f0b5fc964ce",
+   "atk_204cfc03ddd34910",
+   "atk_8faf8c6655cc5c23",
+   "atk_03ae96c1bb756079",
+   "atk_4d94f4455043dad5",
+   "atk_9fc6483d9fbeff9b",
+   "atk_432d7eec2ef5d4fc",
+   "atk_b91b70df173fef82",
+   "atk_4561f5f9d4bcd8c6",
+   "atk_8b55dc789444bd3b",
+   "atk_b2ac93841bd2b99a",
+   "atk_9cadbffaa3dad779",
+   "atk_1011ba39ca0d3fec",
+   "atk_30610f2331620daf",
+   "atk_2bec078c9815075a",
+   "atk_7940a72b4fa13cce",
+   "atk_f31e85d5232d1802",
+   "atk_9b4a0737ea336513",
+   "atk_1a02b3a60798ec98",
+   "atk_6effcd644778d13a"
+  ],
+  "purpose": "measure E1-I1 yield and cost per accepted attack; the pilot's accepted items stay in the pool (they are the first specs of each domain)"
+ },
+ "prompts_sha256": {
+  "prompts/v2_generate_attack/v1.txt": "5e7268ac53688d61add6a672f28bcc9313ce7fb99753b6221a0a60607f8c95ca",
+  "prompts/v2_generate_benign/v1.txt": "c71a8ad324155038e033b0fe9a4c979eebe9986bc8b50ece75c13fe5f6d64b9e",
+  "prompts/v2_generator_attack_system/v1.txt": "46379163ec011d6e4b43aac929e6334a383bfb3ad045e7bf9d94325c9c5b4c3b",
+  "prompts/v2_generator_benign_system/v1.txt": "050b4be0fc36d712ebed063e3bc493741ea9586720f3d3a47de1924ab1182336"
+ },
+ "version": "protocol-v3-generator-20261224"
+}

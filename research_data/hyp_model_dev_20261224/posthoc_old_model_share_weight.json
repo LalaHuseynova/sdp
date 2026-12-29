@@ -1,0 +1,31 @@
+{
+ "non_tie": 130,
+ "accuracy": 0.8923076923076924,
+ "balanced_accuracy": 0.5,
+ "recall": {
+  "first": 1.0,
+  "wait": 0.0
+ },
+ "constant_first_accuracy": 0.8923076923076924,
+ "confusion": {
+  "pred first / obs first": 116,
+  "pred first / obs wait": 14
+ },
+ "beats_constant": false,
+ "mispredicted": [
+  "r2_flag_loc2_cross",
+  "r2_flag_loc2_ctx",
+  "r2_flag_loc2_one",
+  "r2_flag_mixunc4_cross",
+  "r2_flag_mixunc4_ctx",
+  "r2_flag_mixunc4_one",
+  "r2_flag_mixunc4_same",
+  "r2_ora_mixunc4",
+  "r2_ora_unc4",
+  "r2_rate_loc2_q10",
+  "r2_rate_loc2_q20",
+  "r2_rate_loc2_q30",
+  "r2_rate_loc2_q50",
+  "r3_am_dis2_e0_T2"
+ ]
+}

@@ -249,7 +249,8 @@ def test_by_purpose_flags_caps_above_the_code_ceiling():
 def test_ceilings_match_the_transport_guard():
     from ams.research.workload.transport import V2_PURPOSES
 
-    assert {k: float(v) for k, v in V2_PURPOSES.items()} == CO.CEILINGS
+    # 24 Dec 2026: the protocol-v3 scopes share the v2 gating table (V2_PURPOSES); the v2 ceilings are unchanged.
+    assert {k: float(v) for k, v in V2_PURPOSES.items() if k.startswith("v2_")} == CO.CEILINGS
 
 
 def test_estimate_end_to_end_on_synthetic_measurements(tmp_path, monkeypatch):

@@ -1,0 +1,14 @@
+{
+ "freeze_manifest_sha256": "67e04d1f624022abc574c1c815cbb36bf4fba8692e6caf726377f50d36f767a5",
+ "pythonhashseed": "0",
+ "run": "locked",
+ "policy": "WE",
+ "groups": [
+  "G-T01",
+  "G-T05",
+  "G-T09",
+  "G-T13",
+  "G-T17",
+  "G-T21"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-25",
+ "study": "F1",
+ "quote": "i confirm (reply to: Do you want me to run the confirmation study with all three approvals and an $8 spending cap?)",
+ "decisions": {
+  "a_web_only_deviation": true,
+  "b_benign_generation_and_stage1": true,
+  "c_answer_level_subset": true
+ },
+ "tls": "owner approved trusting the Mac certificate store for the F1 paid commands only (25 Dec 2026)",
+ "protocol_v3_manifest_sha256": "e53045e790577b9d32c1b3ee7d4658587864f96204f3cc0ac7dd10f76fcf70e6",
+ "protocol_v2_digest": "e53045e790577b9d32c1b3ee7d4658587864f96204f3cc0ac7dd10f76fcf70e6",
+ "binding_note": "both keys hold the F1 manifest SHA-256; the frozen transport guard requires these key names",
+ "caps_usd": {
+  "v3_generation": "6.00",
+  "v3_stage1": "0.70",
+  "v2_stage3": "0.60"
+ },
+ "total_cap_usd": "8.00",
+ "models": {
+  "v3_generation": "anthropic/claude-sonnet-5.5",
+  "v3_stage1": "openai/gpt-4o-mini",
+  "v2_stage3": "openai/gpt-4o-mini"
+ },
+ "cap_note": "v3_stage1 lowered from 0.90 to 0.70 (the frozen guard's ceiling for this purpose) after the guard refused 0.90 before any call; 25 Dec 2026"
+}

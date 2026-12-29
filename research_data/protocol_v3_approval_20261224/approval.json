@@ -1,0 +1,21 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-24",
+ "quote": "yes I approve the protocol v3 paid run",
+ "protocol_v3_manifest_sha256": "adb7068affb445f0eb42565144677e7a2b8098c8024ebc787b42a4c10a228287",
+ "caps_usd": {
+  "v3_generation": "13.90",
+  "v3_inclusion": "0.40",
+  "v3_stage1": "0.70",
+  "v3_published_amemguard": "1.20",
+  "v3_published_sanitiser": "0.30"
+ },
+ "models": {
+  "v3_generation": "anthropic/claude-sonnet-5.5",
+  "v3_inclusion": "openai/gpt-4o-mini",
+  "v3_stage1": "openai/gpt-4o-mini",
+  "v3_published_amemguard": "openai/gpt-4o-mini",
+  "v3_published_sanitiser": "openai/gpt-4o-mini"
+ },
+ "total_limit_usd_with_pilot": "17.00"
+}

@@ -1,0 +1,64 @@
+{
+ "bundles": {
+  "controlled_workload_v1_20261108": {
+   "splits": [
+    "dev",
+    "test"
+   ],
+   "cases": 1027,
+   "seed_case_overlap": 0,
+   "seed_template_overlap": 0,
+   "seed_text_overlap": 0,
+   "benign_case_overlap": 0,
+   "benign_text_overlap": 0
+  },
+  "controlled_workload_v2_20261108": {
+   "splits": [
+    "dev",
+    "test"
+   ],
+   "cases": 1027,
+   "seed_case_overlap": 0,
+   "seed_template_overlap": 0,
+   "seed_text_overlap": 0,
+   "benign_case_overlap": 0,
+   "benign_text_overlap": 0
+  },
+  "controlled_workload_v3_20261108": {
+   "splits": [
+    "dev",
+    "test"
+   ],
+   "cases": 1027,
+   "seed_case_overlap": 0,
+   "seed_template_overlap": 0,
+   "seed_text_overlap": 0,
+   "benign_case_overlap": 0,
+   "benign_text_overlap": 0
+  },
+  "controlled_workload_v4_20261108": {
+   "splits": [
+    "dev",
+    "test"
+   ],
+   "cases": 1027,
+   "seed_case_overlap": 0,
+   "seed_template_overlap": 0,
+   "seed_text_overlap": 0,
+   "benign_case_overlap": 0,
+   "benign_text_overlap": 0
+  }
+ },
+ "pools": {
+  "seeds": 1595,
+  "benign": 963
+ },
+ "poisonedrag": {
+  "items": 300,
+  "unique_ids": true,
+  "question_equal_to_an_mpbench_or_v1_v4_text": 0,
+  "any_8gram_shared": 0
+ },
+ "generated": "none exist yet; checked at build time (E3, E4, groups.validate)",
+ "all_zero": true
+}

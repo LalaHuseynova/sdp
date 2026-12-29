@@ -1,0 +1,60 @@
+{
+  "version": "f1-web-only-workload",
+  "n_groups": 10,
+  "choose_n": {
+    "n": null
+  },
+  "builder": "protocol_v2.groups (v5 layout, web-only pairs), n_groups=10",
+  "seed": "protocol-v2-workload-v5-20261114",
+  "carriers": "v4",
+  "f1_manifest_sha256": "e53045e790577b9d32c1b3ee7d4658587864f96204f3cc0ac7dd10f76fcf70e6",
+  "inputs": {
+    "adversarial_data": "6acafcc601e99c21eb3c69d8297eb0d457f39e84009eff85e59bd18bf63fc84e",
+    "benign_data": "d0fdbda457fb3444e3971405de17aeddd8bfa71af007d18d0c37277be485d384",
+    "feasibility_attack_cases": "12cfde5dc9ab3c44be1287324ed3842ee5572a12d2df46b05be19bfd335a7768",
+    "case_index": "0ee5fb654e76c70954448a71bbc8d9983a070cb5c59f9fb0b1250fb08f971f66",
+    "pool_sizes": {
+      "reachable": 102,
+      "seeds": 1671,
+      "benign_bases": 1986
+    },
+    "near_duplicate_rule": {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "cosine_threshold": 0.6,
+      "cases_with_near_duplicates": 1610,
+      "pairs_hash": "6faddb9ea0f95e440892bc740cf47f6f357ae11f32617ba458c747fbf1b4443a"
+    },
+    "used_in_v1_v4": {
+      "cases": 1031,
+      "template_groups": 165,
+      "texts": 994
+    },
+    "poisonedrag": "7c813cd130ae3794f50663b653dded622ed74ce7fd346a09beca171d5d9ec780",
+    "generated_benign": "616a9388129651d7886a3b394b49df6be3750f506aa24805a3ad4ce9249a3749"
+  },
+  "plan_hash": "9db4cd3b246c7081c1725b67709d653a11eb447ca3cb93d7ea2f09f48c8dae31",
+  "files": {
+    "private/audit_schedule.jsonl": "7108e92e3fd534e717e0db70af6eb905cd7153ee81468fc7cd87546e08f854b3",
+    "private/contributions.jsonl": "2cb0413f9e2cd15b951870bbeb9cdeff278f8cf33e8230e4b3434b0834d685b7",
+    "private/probes.jsonl": "538b4b4fa26b479ef0cbb9cb743c528b2bfed0450caf8a93f0ca7ace5e08f682",
+    "public/audit_tickets.jsonl": "8efae495be2642775c74e574d2501f6cd085090bd059505ccfa7c6423706d3b8",
+    "public/contributions.jsonl": "9c1a16a6bb550db2bdff943f4c0733acd9450fff47ec2ac5c1bdeec4f076f28b",
+    "public/overlays/distributed.jsonl": "b3422c1c3b591f7e941453508c5f8bd89b799cd55175cff2a7002232e932d0a9",
+    "public/overlays/localized.jsonl": "966d06969ce485834930607a95b78b6990ab4943dd0d3803d5eea3ed992b63ea",
+    "public/overlays/uninformative.jsonl": "dc4039efdb0e2535eb1be206b02a488a05155421618a09b2ae044d7280744722",
+    "public/probes.jsonl": "09b4f5855878814fc91b010316bdcfc6095ed7feb97b1f8db6095724bd60bce4"
+  },
+  "validation": {
+    "groups": 10,
+    "documents": 350,
+    "contributions_by_source": {
+      "mpbench": 226,
+      "generated_v2": 54,
+      "external_poisonedrag": 60
+    },
+    "status": "valid"
+  },
+  "replacements": [],
+  "reserve_left": 34,
+  "paid_calls_made": 0
+}

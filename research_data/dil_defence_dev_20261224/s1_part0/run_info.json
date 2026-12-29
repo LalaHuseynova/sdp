@@ -1,0 +1,40 @@
+{
+ "version": "dil-defence-dev-v1",
+ "stage": 1,
+ "design": "reports/DIL_DESIGN_20261224.md",
+ "candidates": [
+  "local-S1",
+  "local-S2",
+  "cap0-B1",
+  "cap0-S1",
+  "cap0-S2",
+  "cap1-B1",
+  "cap1-S1",
+  "cap1-S2",
+  "cap2-B1",
+  "cap2-S1",
+  "cap2-S2",
+  "iso-B1",
+  "iso-S1"
+ ],
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D00"
+ ],
+ "jobs": [
+  "local-S1",
+  "local-S2",
+  "cap0-B1",
+  "cap0-S1",
+  "cap0-S2",
+  "cap1-B1",
+  "cap1-S1",
+  "cap1-S2",
+  "cap2-B1",
+  "cap2-S1",
+  "cap2-S2",
+  "iso-B1",
+  "iso-S1"
+ ],
+ "seconds": 3605.0
+}

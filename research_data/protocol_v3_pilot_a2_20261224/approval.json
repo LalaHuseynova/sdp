@@ -1,0 +1,14 @@
+{
+ "approved_by": "owner",
+ "approved_on": "2026-12-24",
+ "scope": "protocol v3 pilot re-run under amendment A2 (no temperature); pilot total USD 0.80",
+ "protocol_v3_digest": "82e34596906d2d184b4654302ed9e661e191429607f958414c72810a0671ac2b",
+ "caps_usd": {
+  "v3_pilot_generation_a2": "0.65",
+  "v3_pilot_inclusion_a2": "0.07"
+ },
+ "models": {
+  "v3_pilot_generation_a2": "anthropic/claude-sonnet-5.5",
+  "v3_pilot_inclusion_a2": "openai/gpt-4o-mini"
+ }
+}

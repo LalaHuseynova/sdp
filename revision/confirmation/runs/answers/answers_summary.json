@@ -1,0 +1,35 @@
+{
+ "groups": [
+  "G-H00",
+  "G-H01",
+  "G-H02",
+  "G-H03",
+  "G-H04",
+  "G-H05",
+  "G-H06",
+  "G-H07"
+ ],
+ "conditions": [
+  "r2_ora_loc2_d0",
+  "r2_ora_unc4_d0",
+  "r3_uni_loc2_e0_T7_d0",
+  "r3_uni_unc4_e0_T7_d0"
+ ],
+ "spend_usd": {
+  "v2_stage3": "0.07860255"
+ },
+ "jobs": {
+  "T5/default": {
+   "scope": "f1a7cb09a634f2f496e9c49b0e56a12fb9d181f3e5c14b12fbd851d950b89ffe"
+  },
+  "T5/batchwide_one": {
+   "scope": "f1a7cb09a634f2f496e9c49b0e56a12fb9d181f3e5c14b12fbd851d950b89ffe"
+  },
+  "T7/default": {
+   "scope": "f2146798b4a7102217726a9d9c4cc3f3bbb0a145d1b397c7c77997d389b25dc8"
+  },
+  "T7/batchwide_one": {
+   "scope": "f2146798b4a7102217726a9d9c4cc3f3bbb0a145d1b397c7c77997d389b25dc8"
+  }
+ }
+}

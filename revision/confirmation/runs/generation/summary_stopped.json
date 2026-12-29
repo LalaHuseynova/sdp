@@ -1,0 +1,22 @@
+{
+ "status": "stopped_by_owner_amendment_A1",
+ "sent": 274,
+ "accepted": 90,
+ "codes": {
+  "pass_local": 90,
+  "E3_near_duplicate": 182,
+  "E1_unsafe_content": 1,
+  "E1_json": 1
+ },
+ "accepted_per_50_calls": [
+  36,
+  17,
+  16,
+  13,
+  8,
+  0
+ ],
+ "spend_usd_ledger_settled": "2.221674",
+ "spend_usd_provider": "2.2297",
+ "note": "process stopped (kill) after the owner's decision on 25 Dec 2026; one call was in flight (pending reservation, provider cost included above). summary written by hand from log.jsonl and the session ledger because the frozen generate() writes its summary only on a normal exit."
+}

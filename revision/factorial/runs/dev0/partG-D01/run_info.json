@@ -1,0 +1,16 @@
+{
+ "version": "factorial-dev-weight0",
+ "conditions": 508,
+ "weight": 0.0,
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D01"
+ ],
+ "jobs": [
+  "BE_w0",
+  "BW_w0",
+  "WE_w0",
+  "WW_w0"
+ ],
+ "seconds": 11824.3
+}

@@ -1,0 +1,14 @@
+{
+ "freeze_manifest_sha256": "67e04d1f624022abc574c1c815cbb36bf4fba8692e6caf726377f50d36f767a5",
+ "pythonhashseed": "0",
+ "run": "check-locked",
+ "policy": "WW",
+ "result": {
+  "check": "Widen-Wait rerun = stored S on G-T00",
+  "rows_new": 525,
+  "rows_stored": 525,
+  "mismatches": 0,
+  "missing_in_stored": 0,
+  "passed": true
+ }
+}

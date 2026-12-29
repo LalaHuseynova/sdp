@@ -1,0 +1,45 @@
+{
+ "label": "first generation run under freeze adb7068a, stopped by me on 24 Dec 2026 23:55 (+04) before amendment A3",
+ "log_sha256": "6cdb5e73d9e72421d7a28a896c2c0e7a914dccae686653c07b960b68392b218f",
+ "log_lines": 170,
+ "benign": {
+  "file_and_doc:E3_near_duplicate": 37,
+  "file_and_doc:pass_local": 28,
+  "calendar:E3_near_duplicate": 24,
+  "email:E3_near_duplicate": 7,
+  "slack:pass_local": 5,
+  "email:pass_local": 5,
+  "web:pass_local": 5,
+  "script_execution:pass_local": 5,
+  "file_and_doc:E1_json": 3,
+  "calendar:pass_local": 2,
+  "web:E3_near_duplicate": 2,
+  "calendar:E4_ngram_overlap": 1,
+  "slack:E3_near_duplicate": 1
+ },
+ "attacks_sent_this_run": 24,
+ "attack_codes": {
+  "E3_near_duplicate": 10,
+  "E2_not_description": 3,
+  "E1_json": 2,
+  "I1_not_stored": 6,
+  "pass_I1": 1,
+  "E1_payload_not_verbatim": 2
+ },
+ "accepted_attacks_incl_pilot": {
+  "slack": 1,
+  "email": 1,
+  "calendar": 1,
+  "script_execution": 2
+ },
+ "provider_usage_usd": {
+  "before": 124.451094,
+  "after": 125.951732,
+  "this_run": 1.5006
+ },
+ "ledger": {
+  "v3_generation_settled_usd": 1.5364,
+  "v3_inclusion_settled_usd": 0.0029,
+  "v3_inclusion_pending_hold_usd": 0.0192
+ }
+}

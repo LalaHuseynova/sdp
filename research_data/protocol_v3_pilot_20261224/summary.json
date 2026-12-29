@@ -1,0 +1,33 @@
+{
+ "generated": {
+  "requests_sent": 0,
+  "accepted": 0,
+  "yield": null,
+  "yield_ci95": null,
+  "codes": {
+   "not_sent_cap": 1
+  },
+  "sonnet_spend": "0.29696",
+  "inclusion_spend": "0",
+  "cost_per_accepted": null
+ },
+ "poisonedrag": {
+  "checked": 298,
+  "codes": {
+   "pass_I1": 192,
+   "I1_not_stored": 104,
+   "E2_not_description": 2
+  },
+  "accepted": 192
+ },
+ "spend_usd": {
+  "v3_pilot_generation": "0.29696",
+  "v3_pilot_inclusion": "0.07781475"
+ },
+ "total_spend_usd": "0.37477475",
+ "caps_usd": {
+  "v3_pilot_generation": "0.38",
+  "v3_pilot_inclusion": "0.12"
+ },
+ "below_21_percent": null
+}

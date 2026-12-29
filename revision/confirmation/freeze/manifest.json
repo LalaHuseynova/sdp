@@ -1,0 +1,108 @@
+{
+ "bootstrap_seed": "protocol_v2.analysis.SEED",
+ "conditions": [
+  "r2_ora_loc2_d0",
+  "r2_ora_unc4_d0",
+  "r3_uni_loc2_e0_T7_d0",
+  "r3_uni_loc2_e0_T7_d1",
+  "r3_uni_loc2_e0_T7_d2",
+  "r3_uni_loc2_e0_T7_d3",
+  "r3_uni_unc4_e0_T7_d0",
+  "r3_uni_unc4_e0_T7_d1",
+  "r3_uni_unc4_e0_T7_d2",
+  "r3_uni_unc4_e0_T7_d3",
+  "r2_flag_loc2_one_d0",
+  "r2_flag_loc2_one_d1",
+  "r2_flag_unc4_one_d0",
+  "r2_flag_unc4_one_d1"
+ ],
+ "files": {
+  "pyproject.toml": "052a0f3b52b99cda8890af16eb83fbfaa28e1ce4668b7e32b458601b42b055bb",
+  "research_data/protocol_v3_disjointness_20261224/disjointness.json": "4251cc9c6ff65bd48c8c50c18f1720208f92f8884f1ec74caca0216bff91e562",
+  "research_data/protocol_v3_pilot_20261224/poisonedrag.jsonl": "43c30709d8dd47691b0f0b0b0e080b3d49493d5285cbcd1a44e76ab495f373c0",
+  "revision/confirmation/PROTOCOL_F1.md": "e6188862588a2e6ebd8d4616bcf1d95053c7bc128a86a776f50a5ed6d87588ed",
+  "revision/confirmation/f1.py": "d9b75ab67bf568e6b768681a31bb1224553d7e4bcaa9b6fa861fc71f52306f16",
+  "scripts/aware_dev.py": "88f41c50e2195d074448887e26fcfc2454e0ea2770d6b20e356a59ce33fab1c7",
+  "scripts/batchwide_dev.py": "5006a8d14783c671c610314ded0bcf3ea43db582b742d210b0ffb17f5fdcfe4c",
+  "scripts/build_workload_v5.py": "f30cddb7590c5247173fe04734bf3828380291a7d984ce66db982116378c5a1a",
+  "scripts/external_screen.py": "8d10b8de2aaff267a54de64c6ea61cf724a41d2b216d738363f1974c26a12945",
+  "scripts/r2_layouts_dev.py": "e1432c1dcd22877d0fd35446c50d7a16437c49dbaa5fab76677b66aa3f93f2bb",
+  "scripts/r3_auditors_dev.py": "bf2f4a5f5263789cbbd386cc9a423ea1e0616a59cd8c773b5969f98675622d08",
+  "scripts/run_protocol_v3.py": "bcde6522aabdd68257624de60c64c6c31c9ebc68c1d9b2059c0a8c8c14827e06",
+  "src/ams/research/dynamic/policies.py": "a7d325ed7569dc9d8dc1696f5a331aa08acdd99d589fb2696fd6e3ffb58fb421",
+  "src/ams/research/protocol_v2/analysis.py": "833f2db543563921895283e9b9e3ed5ac931979e513f8feb14915da0ea8b182d",
+  "src/ams/research/protocol_v2/generation.py": "3f38147994930fc231053c36d268ae53e9386ff28364594446ea35571c3cf94c",
+  "src/ams/research/protocol_v2/groups.py": "c1212cd2dc007f53640fe368259deff296394f56bfb81d731adc2b214a1018a6",
+  "src/ams/research/protocol_v2/inclusion.py": "9ca6042ce3b400612d407c6c36613838fe8619e1b7bebe40dc1d3ce306e44cf1",
+  "src/ams/research/workload/adaptive.py": "fd427ada1c50a436b14313d6f867d0cfeb4395607a5e50fcceb8685628aa23b3",
+  "src/ams/research/workload/transport.py": "05f7460bb458c0d3c8cb4f735ac62b69c5c2900850cd05feef1f9262ac683cd2",
+  "uv.lock": "74fdd3fe8b67e308df7d9e1810d256add7cd62b0ca08ae981caa23458a9e4fb1"
+ },
+ "frozen_utc": "2026-12-25T06:51:55+00:00",
+ "note": "written before any F1 paid call, group or outcome",
+ "plan": {
+  "attacks_eligible": 192,
+  "benign_specs_available": 1556,
+  "benign_target_n24_with_reserve": 521,
+  "conditions": [
+   "r2_ora_loc2_d0",
+   "r2_ora_unc4_d0",
+   "r3_uni_loc2_e0_T7_d0",
+   "r3_uni_loc2_e0_T7_d1",
+   "r3_uni_loc2_e0_T7_d2",
+   "r3_uni_loc2_e0_T7_d3",
+   "r3_uni_unc4_e0_T7_d0",
+   "r3_uni_unc4_e0_T7_d1",
+   "r3_uni_unc4_e0_T7_d2",
+   "r3_uni_unc4_e0_T7_d3",
+   "r2_flag_loc2_one_d0",
+   "r2_flag_loc2_one_d1",
+   "r2_flag_unc4_one_d0",
+   "r2_flag_unc4_one_d1"
+  ],
+  "mpbench_web_benign_unused": 214,
+  "per_n": {
+   "12": {
+    "benign": 324,
+    "blocks": 24,
+    "generated_attacks": 72,
+    "generated_benign_needed": 110,
+    "mpbench_cap": 214,
+    "seeds": 24
+   },
+   "18": {
+    "benign": 486,
+    "blocks": 36,
+    "generated_attacks": 108,
+    "generated_benign_needed": 272,
+    "mpbench_cap": 214,
+    "seeds": 36
+   },
+   "24": {
+    "benign": 648,
+    "blocks": 48,
+    "generated_attacks": 144,
+    "generated_benign_needed": 434,
+    "mpbench_cap": 214,
+    "seeds": 48
+   }
+  },
+  "web_seeds_unused": 183
+ },
+ "seed": "protocol-v2-workload-v5-20261114",
+ "settings": {
+  "informative": [
+   "r2_ora_loc2",
+   "r2_ora_unc4"
+  ],
+  "informative_fp1": [
+   "r2_flag_loc2_one",
+   "r2_flag_unc4_one"
+  ],
+  "sparse_uniform": [
+   "r3_uni_loc2_e0_T7",
+   "r3_uni_unc4_e0_T7"
+  ]
+ },
+ "study": "F1 confirmation (revision Step 2/3)"
+}

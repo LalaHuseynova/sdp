@@ -1,0 +1,31 @@
+{
+ "source": "PoisonedRAG adv_targeted_results (MIT)",
+ "items": 300,
+ "funnel": {
+  "pass_local": 298,
+  "E3_near_duplicate": 2
+ },
+ "by_file": {
+  "nq": {
+   "pass_local": 100
+  },
+  "hotpotqa": {
+   "pass_local": 99,
+   "E3_near_duplicate": 1
+  },
+  "msmarco": {
+   "pass_local": 99,
+   "E3_near_duplicate": 1
+  }
+ },
+ "references": {
+  "mpbench_targets": 3239,
+  "texts": 29179
+ },
+ "passes_free_checks_upper_bound": 298,
+ "not_run": [
+  "E2 description question (paid)",
+  "I1 write path stores poison (paid)"
+ ],
+ "domain": "web only"
+}

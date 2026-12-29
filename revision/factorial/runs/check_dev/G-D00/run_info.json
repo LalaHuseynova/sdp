@@ -1,0 +1,16 @@
+{
+ "version": "factorial-check-dev",
+ "conditions": [
+  "r2_ora_cov4_d0",
+  "r2_uni_loc2f_T14_d0",
+  "r3_am_dis2_e0_T14_d0"
+ ],
+ "label": "development, exploratory, retrieval-level, free",
+ "groups": [
+  "G-D00"
+ ],
+ "jobs": [
+  "B1c"
+ ],
+ "seconds": 11.8
+}

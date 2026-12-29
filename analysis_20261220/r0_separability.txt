@@ -1,0 +1,18 @@
+mixed, 2 batches                             C 0 67 100 | B-t 50 100 100 | B-1 0 83 100 | S 0 83 100
+   R2 rule favours DisScope: False
+mixed, 2 batches, 1 flag                     C 0 65 100 | B-t 50 100 100 | B-1 0 70 80 | S 0 83 100
+   R2 rule favours DisScope: True
+mixed, 4 batches, 1 unaudited poisoned       C 0 42 100 | B-t 67 100 100 | B-1 33 89 100 | S 0 74 100
+   R2 rule favours DisScope: False
+same, 1 flag                                 C 0 41 100 | B-t 67 100 100 | B-1 33 81 80 | S 0 73 100
+   R2 rule favours DisScope: False
+mixed, 4 batches, all Y poisoned, 2 audited  C 0 44 100 | B-t 67 100 100 | B-1 33 89 100 | S 0 78 100
+   R2 rule favours DisScope: False
+localized 2b, 1 flag                         C 0 65 100 | B-t 0 100 100 | B-1 0 87 80 | S 0 100 100
+   R2 rule favours DisScope: True
+localized, 2 flags same batch                C 0 36 57 | B-t 0 91 86 | B-1 0 91 86 | S 0 91 86
+   R2 rule favours DisScope: False
+localized, 2 flags 2 batches 1 ctx           C 0 36 57 | B-t 0 100 100 | B-1 0 73 57 | S 0 73 57
+   R2 rule favours DisScope: False
+localized, 2 flags 2 ctx                     C 0 64 100 | B-t 0 100 100 | B-1 0 73 57 | S 0 100 100
+   R2 rule favours DisScope: True
