@@ -1,0 +1,25 @@
+{
+ "groups": [
+  "G-H00",
+  "G-H01",
+  "G-H02",
+  "G-H03",
+  "G-H07",
+  "G-H09",
+  "G-H10",
+  "G-H12",
+  "G-H13",
+  "G-H14",
+  "G-H17",
+  "G-H18"
+ ],
+ "conditions": [
+  "r3_fu_loc2_e10_T7_d0",
+  "r3_fu_mix2_e10_T7_d0",
+  "r3_uni_loc2_e0_T7_d0",
+  "r3_uni_mix2_e0_T7_d0"
+ ],
+ "spend_usd": {
+  "v2_stage3": "0.0818307"
+ }
+}
