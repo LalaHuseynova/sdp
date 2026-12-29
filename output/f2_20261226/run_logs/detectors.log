@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/HP/Documents/sdp/output/f2_20261226/run_f2.py", line 121, in <module>
+    {"stage1": stage1, "detectors": detectors, "answers": answers, "worker": worker, "analyse": analyse}[sys.argv[1]]()
+  File "/mnt/c/Users/HP/Documents/sdp/output/f2_20261226/run_f2.py", line 47, in detectors
+    s = f2.detectors(BUNDLE, STAGE1, VERDICTS, f2.require_approval(APPROVAL, ["v3_published_amemguard"]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation_f2/f2.py", line 574, in detectors
+    return RV.detectors(Path(bundle), Path(stage1_dir), Path(out), "amemguard", appr, transport)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/scripts/run_protocol_v3.py", line 463, in detectors
+    defence = AMemGuard(model=CHAT_MODEL, client=client) if method == "amemguard" else LLMSanitiser(client, model=CHAT_MODEL)  # noqa: E501
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/src/ams/baselines/amemguard.py", line 83, in __init__
+    upstream = _load_upstream(upstream_root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/src/ams/baselines/amemguard.py", line 27, in _load_upstream
+    raise FileNotFoundError(
+FileNotFoundError: A-MemGuard not vendored at /mnt/c/Users/HP/Documents/sdp_f2_wt/third_party/AMemGuard/ReAct. Run scripts/fetch_third_party.sh first.

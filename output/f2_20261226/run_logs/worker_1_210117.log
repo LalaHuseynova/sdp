@@ -1,0 +1,11 @@
+2026-12-27 21:01:22 recovered interrupted claim G-H00
+2026-12-27 21:01:22 retrieval G-H00 start
+done /home/zhalat/f2_run/retrieval/partG-H00 9804.7 s
+2026-12-27 23:44:48 retrieval G-H00 done in 9806 s
+2026-12-27 23:44:48 retrieval G-H10 start
+done /home/zhalat/f2_run/retrieval/partG-H10 8035.9 s
+2026-12-28 01:58:44 retrieval G-H10 done in 8037 s
+2026-12-28 03:14:45 retrieval G-H17 start
+done /home/zhalat/f2_run/retrieval/partG-H17 4532.9 s
+2026-12-28 04:30:18 retrieval G-H17 done in 4533 s
+2026-12-28 04:30:18 worker: nothing left to claim

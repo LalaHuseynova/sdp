@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/HP/Documents/sdp/output/f2_20261226/run_f2.py", line 121, in <module>
+    {"stage1": stage1, "detectors": detectors, "answers": answers, "worker": worker, "analyse": analyse}[sys.argv[1]]()
+  File "/mnt/c/Users/HP/Documents/sdp/output/f2_20261226/run_f2.py", line 53, in answers
+    s = f2.answers(BUNDLE, STAGE1, ANSWERS, f2.require_approval(APPROVAL, ["v2_stage3"]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/revision/confirmation_f2/f2.py", line 623, in answers
+    raw.append(AB.checkpoint_prompts(R2.local_root(json.load(f)), out / "prompt_mirror"))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/scripts/r2_layouts_dev.py", line 159, in local_root
+    return {**store, "snapshots": {c: {**s, "libraries": [
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/scripts/r2_layouts_dev.py", line 159, in <dictcomp>
+    return {**store, "snapshots": {c: {**s, "libraries": [
+                                                         ^
+  File "/mnt/c/Users/HP/Documents/sdp_f2_wt/scripts/r2_layouts_dev.py", line 160, in <listcomp>
+    {**b, "root": root + b["root"].split("/SAFE-Mem", 1)[1]} for b in s.get("libraries", [])]}
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

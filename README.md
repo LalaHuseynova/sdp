@@ -749,6 +749,11 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: **never delete results** (result data, run outputs, analysis files and result charts; restated by the owner on 12 Dec 2026: list and confirm before any cleanup, and archive rather than delete); never delete earlier documentation; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-29 (F2 results pushed)
+- External review: F2 `analysis.json` was missing from GitHub. Committed the F2 result files to branch `f2-run-20261227` (e4c443f: analysis.json, answer_metrics.json, independence/power/plan, stage-1 and answer summaries, recorded answers; 43 files). Copied the 7 summary JSONs to `output/f2_20261226/results/runs/` on main. Raw retrieval, stage-1 stores and verdicts (~770 MB) stay local.
+- Correction: the 28 Dec push of `output/f2_20261226/` had silently left out `results/` (ignored by `.gitignore` rule `results/`) and `run_logs/` (rule `*.log`). Force-added both now (75 KB + 33 KB, no keys).
+- Review points checked against analysis.json (6 valid, 2 partly): abstract audit wording; P4 is an average under 10% wrong verdicts (one definite false flag: 24.3 [23.2, 25.5], secondary); widening exception holds only at the eager gate (LoCoMo 2 sessions: +10.6 eager, -32.6 wait); P2 components +1.05 eager, -1.51 [-2.67, -0.58] wait; secondary F2 settings unreported; 28.1 used for two quantities; 0/100 judge labels. Paper text fixes not yet made (awaiting owner).
+
 ### 2026-12-28 (paper repo: K3 merged into main)
 - Owner request: fast-forwarded safe-mem-paper main from 7a1ece5 (Lala's v10) to b2e29a5 (revision K3) and pushed. v10 stays in history. Lala must pull before editing. Branch `revision-K3-20261228` kept.
 

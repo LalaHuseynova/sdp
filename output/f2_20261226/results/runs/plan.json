@@ -1,0 +1,134 @@
+{
+ "attacks_unused": {
+  "nq": 47,
+  "hotpotqa": 27,
+  "msmarco": 58
+ },
+ "benign_unused": {
+  "calendar": 101,
+  "slack": 144,
+  "email": 157,
+  "file_and_doc": 85,
+  "script_execution": 262
+ },
+ "seeds_unused": {
+  "calendar": 225,
+  "slack": 327,
+  "email": 359,
+  "file_and_doc": 294,
+  "script_execution": 207
+ },
+ "frozen_benign_counts": {
+  "calendar": 101,
+  "slack": 144,
+  "email": 157,
+  "file_and_doc": 85,
+  "script_execution": 262
+ },
+ "per_n": {
+  "20": {
+   "blocks": {
+    "calendar": 5,
+    "slack": 8,
+    "email": 8,
+    "file_and_doc": 5,
+    "script_execution": 14
+   },
+   "benign_needed": {
+    "calendar": 65,
+    "slack": 104,
+    "email": 105,
+    "file_and_doc": 70,
+    "script_execution": 196
+   },
+   "benign_allocation": {
+    "calendar": {
+     "even_split": 65,
+     "top_up": 0
+    },
+    "slack": {
+     "even_split": 104,
+     "top_up": 0
+    },
+    "email": {
+     "even_split": 104,
+     "top_up": 1
+    },
+    "file_and_doc": {
+     "even_split": 65,
+     "top_up": 5
+    },
+    "script_execution": {
+     "even_split": 182,
+     "top_up": 14
+    }
+   },
+   "seeds_needed": {
+    "calendar": 5,
+    "slack": 8,
+    "email": 8,
+    "file_and_doc": 5,
+    "script_execution": 14
+   },
+   "quota": {
+    "nq": 7,
+    "hotpotqa": 4,
+    "msmarco": 9
+   },
+   "feasible": true
+  },
+  "16": {
+   "blocks": {
+    "calendar": 4,
+    "slack": 6,
+    "email": 7,
+    "file_and_doc": 4,
+    "script_execution": 11
+   },
+   "benign_needed": {
+    "calendar": 52,
+    "slack": 78,
+    "email": 92,
+    "file_and_doc": 56,
+    "script_execution": 154
+   },
+   "benign_allocation": {
+    "calendar": {
+     "even_split": 52,
+     "top_up": 0
+    },
+    "slack": {
+     "even_split": 78,
+     "top_up": 0
+    },
+    "email": {
+     "even_split": 91,
+     "top_up": 1
+    },
+    "file_and_doc": {
+     "even_split": 52,
+     "top_up": 4
+    },
+    "script_execution": {
+     "even_split": 143,
+     "top_up": 11
+    }
+   },
+   "seeds_needed": {
+    "calendar": 4,
+    "slack": 6,
+    "email": 7,
+    "file_and_doc": 4,
+    "script_execution": 11
+   },
+   "quota": {
+    "nq": 6,
+    "hotpotqa": 4,
+    "msmarco": 6
+   },
+   "feasible": true
+  }
+ },
+ "n": 20,
+ "conditions": 105
+}
