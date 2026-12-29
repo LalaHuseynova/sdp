@@ -749,6 +749,13 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: **never delete results** (result data, run outputs, analysis files and result charts; restated by the owner on 12 Dec 2026: list and confirm before any cleanup, and archive rather than delete); never delete earlier documentation; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-29 - merged Lala's branch and the F2 branch into sdp main
+
+- F2 rows release committed and pushed on f2-run-20261227 (cbcf324).
+- Merged `origin/protocol-v2-option-b-freeze` into main (25413bf; 2,928 files added: research_data, revision/, analysis_20261220/, scripts, tests; `src/ams/research/workload/transport.py`, plan.md, .gitignore, tests/test_v2_cost.py changed). Lala's cleanup commit 0927d07 would have deleted 112 files on main (CLAUDE_MEMORY_TRANSFER.md, IMPLEMENTATION.md, RESEARCH_OVERVIEW.md, brainstorm.md, old paper copies, output folders); all were kept, as the owner asked. The 3 conflicting draft files under output/weakness_fixes_20261220/ keep main's version. README: both sides kept; Lala's 18 entries are inserted between the 2026-12-26 and 2026-12-13 entries, between two marker comments.
+- Merged `origin/f2-run-20261227` (also contains f2-build-fix and f2-confirmation): adds 419 files under revision/confirmation_f2/, no conflicts.
+- Checked: no file of the pre-merge main is missing. Tell Lala to pull main.
+
 ### 2026-12-29 - branch survey before merging into main
 
 - sdp: f2-run-20261227 (6 ahead; contains f2-build-fix and f2-confirmation) and Lala's protocol-v2-option-b-freeze (8 ahead) are not in main; other branches are already in main. Both carry Lala's 0927d07 cleanup, which deletes CLAUDE_MEMORY_TRANSFER.md, IMPLEMENTATION.md, RESEARCH_OVERVIEW.md, brainstorm.md and ~275 old paper/output files. Test merges: 4 conflicts with main (README.md, 3 files in output/weakness_fixes_20261220/); the two branches merge with each other cleanly.
