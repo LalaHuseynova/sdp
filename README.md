@@ -749,6 +749,34 @@ The original project is credited in the [upstream README](UPSTREAM_README.md), i
 
 Newest entry first. **Future sessions: read this section first, then add an entry after every task.** Each entry records what was done, what was found, which files changed, what is completed or remaining, and the next step. Standing rules: **never delete results** (result data, run outputs, analysis files and result charts; restated by the owner on 12 Dec 2026: list and confirm before any cleanup, and archive rather than delete); never delete earlier documentation; make no paid API calls and no algorithm changes without the project owner's explicit permission.
 
+### 2026-12-29 - branch survey before merging into main
+
+- sdp: f2-run-20261227 (6 ahead; contains f2-build-fix and f2-confirmation) and Lala's protocol-v2-option-b-freeze (8 ahead) are not in main; other branches are already in main. Both carry Lala's 0927d07 cleanup, which deletes CLAUDE_MEMORY_TRANSFER.md, IMPLEMENTATION.md, RESEARCH_OVERVIEW.md, brainstorm.md and ~275 old paper/output files. Test merges: 4 conflicts with main (README.md, 3 files in output/weakness_fixes_20261220/); the two branches merge with each other cleanly.
+- Paper repo: abstract-k5 and revision-K3 already in main; revision-D is superseded by K3 (merging it would bring back older text).
+- Not merged; asked the owner.
+
+### 2026-12-29 - F2 retrieval rows exported and analysis reproduced
+
+- New in `sdp_f2_wt/revision/confirmation_f2/rows_release/` (not yet committed): `f2_retrieval_rows.jsonl.gz` (28.9 MB, 514,500 rows from 240 queries.sqlite files), `export_rows.py`, `recompute_from_rows.py`, `README.md`.
+- Recomputing with the frozen `f2.analyse` (WSL, ~/venvs/sdp) gives output identical to the stored `runs/analysis.json`. analysis.json and answer_metrics.json were already on GitHub (sdp main `output/f2_20261226/results/runs/`, branch f2-run-20261227 `revision/confirmation_f2/runs/`).
+- Left: owner approval to commit and push to f2-run-20261227; optional pointer in the paper repo.
+
+### 2026-12-29 - status of the 8 review inconsistencies on paper main (1dccf8d, K3 body + Lala's K5 abstract)
+
+- Fixed: (1) F2 results pushed; (2) and (3) by Lala's K5 abstract ("same audit results"; no 3.7 claim). K5's "78% to 47%" and "about 2 points" checked: gate averages of Xu (77.8 vs 47.4) and Xf (94.4 vs 92.1) over A-uni/A-inf/A-det in `output/f2_20261226/results/runs/analysis.json`.
+- Not fixed: (4) intro l.62 and discussion l.8 still state the all-poison exception without the eager-gate qualifier; (5) results l.154 reports only P2 = -0.2; (6) Appendix T has no secondary-setting numbers and discussion l.19 still says the contributor level is only simulated; (7) 28.1 in tab_f2.tex (loss) and tab_f2_answers.tex (answer ASR gap) unlabelled; (8) 0/100 judge labels (disclosed in Limitations).
+
+### 2026-12-29 - pulled all repos; checked F2 raw files for upload
+
+- Pulled: paper repo main fast-forwarded to Lala's 1dccf8d "Abstract K5" (also on branch `abstract-k5`); sdp, sdp_f2_wt, K3 and revD worktrees already up to date.
+- F2 raw files (786 MB, 1,099 files): no API keys found; largest file 21.8 MB; gzip shrinks them only to 473 MB (stores are already .gz, rest is sqlite). sdp repo pack is already 1.13 GiB. Not pushed; asked the owner how to store them.
+
+### 2026-12-29 - status check: what is pushed, what is only local
+
+- All commits in sdp, sdp_f2_wt (f2-run-20261227), safe-mem-paper and its K3/revD worktrees are pushed; no modified tracked files.
+- Local only: F2 raw run files in `sdp_f2_wt/revision/confirmation_f2/runs/` (retrieval 356 MB, stage1/stores 367 MB, verdicts 44 MB, sessions 19 MB; 1,099 files); `output/revision_J_20261228/`, `output/revision_K_20261228/`, `output/_archive/`; `CLAUDE_MEMORY_TRANSFER.local.md` and the SDP report (kept local by rule).
+- Paper repo: Lala pushed 1dccf8d "Abstract K5" (abstract and main.pdf); not pulled yet.
+
 ### 2026-12-29 (F2 results pushed)
 - External review: F2 `analysis.json` was missing from GitHub. Committed the F2 result files to branch `f2-run-20261227` (e4c443f: analysis.json, answer_metrics.json, independence/power/plan, stage-1 and answer summaries, recorded answers; 43 files). Copied the 7 summary JSONs to `output/f2_20261226/results/runs/` on main. Raw retrieval, stage-1 stores and verdicts (~770 MB) stay local.
 - Correction: the 28 Dec push of `output/f2_20261226/` had silently left out `results/` (ignored by `.gitignore` rule `results/`) and `run_logs/` (rule `*.log`). Force-added both now (75 KB + 33 KB, no keys).
